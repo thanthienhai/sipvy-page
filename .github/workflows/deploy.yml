@@ -27,6 +27,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Validate blog content
+        run: npm run test:blog
+
       - name: Build static site
         env:
           # Đặt trong Settings → Secrets and variables → Actions → Variables (xem README)

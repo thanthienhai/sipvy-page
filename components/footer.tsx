@@ -33,6 +33,8 @@ const SUPPORT_LINKS = [
 const ABOUT_LINKS = [
   { href: "/gioi-thieu", label: "Về SIPVY" },
   { href: "/hieu-ve-tra", label: "Văn hoá trà" },
+  { href: "/tin-tuc", label: "Blog về trà" },
+  { href: "/nguon-anh", label: "Nguồn ảnh" },
 ]
 
 const SOCIAL_LINKS = [

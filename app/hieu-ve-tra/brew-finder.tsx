@@ -4,12 +4,15 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Clock, Droplet, Repeat, Thermometer } from "lucide-react"
 
+import TeaLeaf from "@/components/storefront/tea-leaf"
+import { TEA_META, type TeaId } from "@/lib/data/tea-visuals"
 import { cn } from "@/lib/utils"
 
 interface Tea {
   id: string
   name: string
-  swatch: string
+  /** Which tea-leaf picture and tint to show. */
+  visual: TeaId
   minTemp: number
   maxTemp: number
   temp: string
@@ -25,63 +28,77 @@ const TEAS: Tea[] = [
   {
     id: "xanh",
     name: "Trà xanh",
-    swatch: "bg-green-700",
+    visual: "tra-xanh",
     minTemp: 75,
     maxTemp: 85,
     temp: "75–85°C",
     time: "1–2 phút",
     timeNote: "Hãm quá lâu dễ chát",
     ratio: "3g / 150ml",
-    description: "Không lên men, giữ hương vị tươi mát, vị thanh. Hợp pha nóng hoặc ủ lạnh.",
+    description: "Diệt men sớm bằng sao hoặc hấp nên giữ màu xanh và hương cỏ non, vị thanh. Hợp pha nóng hoặc ủ lạnh; nước quá nóng sẽ làm trà đắng.",
     shopLabel: "trà xanh",
     shopHref: "/san-pham?category=tra-xanh",
   },
   {
     id: "oolong-nhe",
     name: "Oolong nhẹ",
-    swatch: "bg-amber-600",
+    visual: "o-long",
     minTemp: 85,
     maxTemp: 90,
     temp: "85–90°C",
     time: "2–3 phút",
     timeNote: "Lần pha đầu",
     ratio: "5g / 150ml",
-    description: "Bán lên men (15–70%), hương vị phức tạp giữa trà xanh và trà đen.",
+    description: "Oxy hoá nhẹ, lá cuộn viên xanh: hương hoa tươi, vị thanh. Hợp hãm ngắn với nước chưa sôi hẳn.",
     shopLabel: "trà oolong",
     shopHref: "/san-pham?category=tra-oolong",
   },
   {
     id: "oolong-dam",
     name: "Oolong đậm",
-    swatch: "bg-amber-700",
+    visual: "o-long",
     minTemp: 90,
     maxTemp: 95,
     temp: "90–95°C",
     time: "2–3 phút",
     timeNote: "Lần pha đầu",
     ratio: "5g / 150ml",
-    description: "Bán lên men (15–70%), hương vị phức tạp giữa trà xanh và trà đen.",
+    description: "Oxy hoá nhiều hơn hoặc nướng than: hương nướng, vị đậm và ấm. Chịu được nước nóng hơn và pha được nhiều nước.",
     shopLabel: "trà oolong",
     shopHref: "/san-pham?category=tra-oolong",
   },
   {
+    id: "trang",
+    name: "Trà trắng",
+    visual: "tra-trang",
+    minTemp: 80,
+    maxTemp: 85,
+    temp: "80–85°C",
+    time: "2–3 phút",
+    timeNote: "Lần pha đầu",
+    ratio: "4g / 150ml",
+    description: "Chỉ làm héo và sấy nhẹ nên vị dịu, hậu ngọt. Dùng nước dưới điểm sôi để không át hương nhẹ của búp.",
+    shopLabel: "trà",
+    shopHref: "/san-pham",
+  },
+  {
     id: "den",
     name: "Trà đen",
-    swatch: "bg-stone-700",
+    visual: "tra-den",
     minTemp: 95,
     maxTemp: 100,
     temp: "95–100°C",
     time: "3–5 phút",
     timeNote: "Hợp pha trà sữa",
     ratio: "3g / 200ml",
-    description: "Lên men hoàn toàn, vị đậm đà, hậu ngọt. Hợp với sữa và đường nâu (trà sữa).",
+    description: "Oxy hoá hoàn toàn: nước đỏ nâu, vị đậm và hậu ngọt. Hợp với sữa và đường nâu (trà sữa).",
     shopLabel: "sản phẩm",
     shopHref: "/san-pham",
   },
   {
     id: "co-thu",
     name: "Trà cổ thụ",
-    swatch: "bg-lime-800",
+    visual: "shan-tuyet",
     minTemp: 94,
     maxTemp: 96,
     temp: "95°C",
@@ -93,9 +110,23 @@ const TEAS: Tea[] = [
     shopHref: "/san-pham?category=tra-co-thu",
   },
   {
+    id: "pho-nhi",
+    name: "Phổ nhĩ",
+    visual: "pho-nhi",
+    minTemp: 95,
+    maxTemp: 100,
+    temp: "95–100°C",
+    time: "10–30 giây",
+    timeNote: "Pha công phu, tăng dần",
+    ratio: "6g / 100ml",
+    description: "Trà hậu lên men hoặc để già: dùng nước sôi, tráng trà trước, hãm ngắn rồi tăng dần giây ở các nước sau.",
+    shopLabel: "trà",
+    shopHref: "/san-pham",
+  },
+  {
     id: "hoa",
     name: "Trà hương hoa",
-    swatch: "bg-orange-700",
+    visual: "tra-nhai",
     minTemp: 80,
     maxTemp: 90,
     temp: "80–90°C",
@@ -136,7 +167,9 @@ export default function BrewFinder() {
               )}
             >
               <span className="flex items-center gap-3">
-                <span className={cn("h-3 w-3 rounded", t.swatch)} aria-hidden="true" />
+                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", TEA_META[t.visual].panel)} aria-hidden="true">
+                  <TeaLeaf id={t.visual} variant={t.id === "oolong-dam" ? 1 : 0} size={30} />
+                </span>
                 {t.name}
               </span>
               <span className={cn("text-[13px] font-medium", active ? "text-green-100" : "text-stone-500")}>{t.temp}</span>
@@ -146,12 +179,14 @@ export default function BrewFinder() {
       </div>
 
       <div className="flex min-w-0 flex-col gap-6 rounded-3xl border border-stone-200 bg-white p-5 sm:p-7 md:p-9" aria-live="polite">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className={cn("h-3.5 w-3.5 rounded-[5px]", tea.swatch)} aria-hidden="true" />
+        <div className="flex items-start justify-between gap-5">
+          <div className="min-w-0">
             <h3 className="text-[26px] font-semibold tracking-tight text-stone-950">{tea.name}</h3>
+            <p className="mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-stone-600">{tea.description}</p>
           </div>
-          <p className="mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-stone-600">{tea.description}</p>
+          <div className={cn("hidden h-28 w-28 shrink-0 items-center justify-center rounded-3xl sm:flex", TEA_META[tea.visual].panel)} aria-hidden="true">
+            <TeaLeaf id={tea.visual} variant={tea.id === "oolong-dam" ? 1 : 0} size={92} />
+          </div>
         </div>
 
         <dl className="grid gap-3 sm:grid-cols-3">

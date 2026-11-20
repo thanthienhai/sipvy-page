@@ -35,6 +35,7 @@ const NAV_ITEMS = [
   { href: "/qua-tang", label: "Quà tặng" },
   { href: "/qua-tet", label: "Quà Tết" },
   { href: "/hieu-ve-tra", label: "Hiểu về trà" },
+  { href: "/tin-tuc", label: "Blog" },
   { href: "/lien-he", label: "Liên hệ" },
 ]
 
@@ -53,6 +54,7 @@ const MOBILE_NAV_GROUPS = [
       { href: "/", label: "Trang chủ" },
       { href: "/tra-cho-genz", label: "Trà cho người trẻ" },
       { href: "/hieu-ve-tra", label: "Hiểu về trà" },
+      { href: "/tin-tuc", label: "Blog về trà" },
         ],
   },
   {

@@ -12,7 +12,9 @@ import {
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
-import { getRecentArticles } from "@/lib/data/articles"
+import { getArticlesBySlugs, getRecentArticles } from "@/lib/data/articles"
+import { TEA_META, type TeaId } from "@/lib/data/tea-visuals"
+import TeaLeaf from "@/components/storefront/tea-leaf"
 import Breadcrumb from "@/components/storefront/breadcrumb"
 import StorefrontContainer from "@/components/storefront/storefront-container"
 import SupportNav from "@/components/storefront/support-nav"
@@ -22,7 +24,7 @@ import BrewFinder from "./brew-finder"
 export const metadata: Metadata = {
   title: "Hiểu về trà - Cách pha trà dễ, đúng vị",
   description:
-    "Hướng dẫn pha trà dễ hiểu cho người mới: phân loại trà (xanh, oolong, đen, hương hoa), nhiệt độ nước, thời gian hãm, tỉ lệ trà và cách thưởng thức hằng ngày.",
+    "Hướng dẫn pha trà dễ hiểu cho người mới: 6 nhóm trà (xanh, trắng, ô long, đen, phổ nhĩ, hương hoa), nhiệt độ nước, thời gian hãm, tỉ lệ trà và cách thưởng thức hằng ngày.",
   alternates: { canonical: "/hieu-ve-tra" },
   openGraph: {
     title: "Hiểu về trà — Pha trà dễ, đúng vị",
@@ -31,34 +33,64 @@ export const metadata: Metadata = {
   },
 }
 
-const TEA_TYPES = [
+interface TeaTypeCard {
+  tea: TeaId
+  name: string
+  desc: string
+  temp: string
+  time: string
+  /** Blog article that goes deeper on this group. */
+  slug: string
+}
+
+const TEA_TYPES: TeaTypeCard[] = [
   {
-    name: "Trà Xanh",
-    desc: "Không lên men, giữ hương vị tươi mát, vị thanh. Hợp pha nóng hoặc ủ lạnh.",
+    tea: "tra-xanh",
+    name: "Trà xanh",
+    desc: "Diệt men sớm bằng sao hoặc hấp nên gần như không oxy hoá: nước xanh vàng, hương cỏ non, vị chát nhẹ.",
     temp: "75–85°C",
     time: "1–2 phút",
-    swatch: "bg-green-700",
+    slug: "tra-xanh-hap-va-tra-xanh-sao",
   },
   {
-    name: "Trà Oolong",
-    desc: "Bán lên men (15–70%), hương vị phức tạp giữa trà xanh và trà đen.",
+    tea: "tra-trang",
+    name: "Trà trắng",
+    desc: "Chỉ làm héo và sấy nhẹ, búp còn phủ lông tơ trắng. Nước vàng nhạt, vị dịu và hậu ngọt.",
+    temp: "80–85°C",
+    time: "2–3 phút",
+    slug: "bach-tra-tra-trang-la-gi",
+  },
+  {
+    tea: "o-long",
+    name: "Trà ô long",
+    desc: "Oxy hoá một phần, nằm giữa trà xanh và trà đen: từ hương hoa thanh đến hương nướng đậm.",
     temp: "85–95°C",
     time: "2–3 phút",
-    swatch: "bg-amber-700",
+    slug: "phan-biet-oolong-thuong-hang",
   },
   {
-    name: "Trà Đen",
-    desc: "Lên men hoàn toàn, vị đậm, hậu ngọt. Hợp pha cùng sữa để làm trà sữa tại nhà.",
+    tea: "tra-den",
+    name: "Trà đen",
+    desc: "Oxy hoá hoàn toàn, nước đỏ nâu, vị đậm và hậu ngọt. Hợp uống nóng, uống đá hoặc pha trà sữa.",
     temp: "95–100°C",
     time: "3–5 phút",
-    swatch: "bg-stone-700",
+    slug: "tra-den-hong-tra-la-gi",
   },
   {
-    name: "Trà Hương Hoa",
-    desc: "Ướp hương sen, lài, hoa cúc. Thơm nhẹ, dễ uống, hợp cho người mới.",
+    tea: "pho-nhi",
+    name: "Phổ nhĩ",
+    desc: "Trà hậu lên men (vi sinh vật) hoặc để già nhiều năm; vị trầm, ngọt sâu, thường pha công phu.",
+    temp: "95–100°C",
+    time: "10–30 giây",
+    slug: "pho-nhi-song-va-chin",
+  },
+  {
+    tea: "tra-nhai",
+    name: "Trà hương hoa",
+    desc: "Trà nền ướp hoa nhài, sen… cho hương thơm tự nhiên của hoa. Sen Tây Hồ là món truyền thống của Hà Nội.",
     temp: "80–90°C",
     time: "2–3 phút",
-    swatch: "bg-orange-700",
+    slug: "cach-uop-tra-sen-truyen-thong",
   },
 ]
 
@@ -92,10 +124,12 @@ const BENEFITS = [
 
 const TEMPERATURE_TABLE = [
   ["Trà xanh", "75–85°C", "1–2 phút", "3g / 150ml"],
+  ["Trà trắng", "80–85°C", "2–3 phút", "4g / 150ml"],
   ["Trà oolong nhẹ", "85–90°C", "2–3 phút", "5g / 150ml"],
   ["Trà oolong đậm", "90–95°C", "2–3 phút", "5g / 150ml"],
   ["Trà đen", "95–100°C", "3–5 phút", "3g / 200ml"],
   ["Trà cổ thụ", "95°C", "20–30 giây (công phu)", "8g / 100ml"],
+  ["Phổ nhĩ", "95–100°C", "10–30 giây (công phu)", "6g / 100ml"],
   ["Trà hương hoa", "80–90°C", "2–3 phút", "3g / 150ml"],
 ]
 
@@ -111,13 +145,19 @@ const eyebrowClass = "text-xs font-semibold uppercase tracking-[0.16em] text-gre
 const headingClass = "mt-2 text-[clamp(1.75rem,3vw,2.25rem)] font-semibold leading-tight tracking-tight text-stone-950"
 
 export default function TeaKnowledgePage() {
-  const articles = getRecentArticles(3)
+  const featured = getArticlesBySlugs(["6-dong-tra-tu-mot-cay-che", "cach-pha-tra-tai-nha", "cach-chon-mua-tra-lan-dau"])
+  const articles = featured.length === 3 ? featured : getRecentArticles(3)
   return (
     <div className="bg-stone-50/70">
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden bg-green-950 text-stone-100">
         <Image src="/banner/hieu-ve-tra.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" priority />
         <div className="absolute inset-0 bg-green-950/55" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] lg:block" aria-hidden="true">
+          <TeaLeaf id="o-long" variant={0} size={230} priority className="absolute right-[22%] top-[14%] rotate-[-12deg] opacity-95" />
+          <TeaLeaf id="tra-xanh" variant={0} size={260} priority className="absolute bottom-[8%] right-[4%] rotate-[8deg] opacity-95" />
+          <TeaLeaf id="tra-trang" variant={0} size={150} className="absolute bottom-[34%] right-[46%] rotate-[18deg] opacity-90" />
+        </div>
 
         <StorefrontContainer className="relative pb-14 pt-8 md:pb-20">
           <Breadcrumb tone="dark" className="mb-10 md:mb-12" items={[{ href: "/", label: "Trang chủ" }, { label: "Hiểu về trà" }]} />
@@ -230,24 +270,43 @@ export default function TeaKnowledgePage() {
       {/* ============ TEA TYPES ============ */}
       <StorefrontContainer className="pt-16 md:pt-20">
         <section id="phan-loai" aria-labelledby="types-heading" className="scroll-mt-24">
-          <p className={eyebrowClass}>4 dòng trà chính</p>
-          <h2 id="types-heading" className={headingClass}>Phân loại trà Việt</h2>
+          <p className={eyebrowClass}>6 nhóm trà thường gặp</p>
+          <h2 id="types-heading" className={headingClass}>Phân loại trà</h2>
           <p className="mt-2.5 max-w-[64ch] text-base leading-relaxed text-stone-600">
-            Tất cả trà đều từ một loài cây <em>Camellia sinensis</em>, nhưng cách chế biến tạo ra hương vị hoàn toàn khác.
+            Trà xanh, trắng, ô long, đen và phổ nhĩ đều từ một loài cây <em>Camellia sinensis</em>; điểm khác nhau nằm ở cách chế biến. Chọn một nhóm để đọc sâu hơn.
           </p>
-          <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TEA_TYPES.map((t) => (
-              <li key={t.name} className="flex flex-col gap-2.5 rounded-[20px] border border-stone-200 bg-white p-6">
-                <span className={`h-10 w-10 rounded-xl ${t.swatch}`} aria-hidden="true" />
-                <h3 className="mt-1.5 text-[19px] font-semibold text-stone-950">{t.name}</h3>
-                <p className="flex-1 text-sm leading-relaxed text-stone-600">{t.desc}</p>
-                <p className="flex gap-3.5 border-t border-stone-100 pt-3 text-[13px] font-medium text-stone-700">
-                  <span>{t.temp}</span>
-                  <span>{t.time}</span>
-                </p>
+          <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TEA_TYPES.map((t, i) => (
+              <li key={t.name}>
+                <Link
+                  href={`/tin-tuc/${t.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-stone-200 bg-white transition-all hover:border-green-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+                >
+                  <div className={`relative flex h-40 items-center justify-center overflow-hidden ${TEA_META[t.tea].panel}`}>
+                    <TeaLeaf id={t.tea} variant={i} size={150} className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2.5 p-6">
+                    <h3 className="text-[19px] font-semibold text-stone-950">{t.name}</h3>
+                    <p className="flex-1 text-sm leading-relaxed text-stone-600">{t.desc}</p>
+                    <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-stone-100 pt-3 text-[13px] font-medium text-stone-700">
+                      <span>{t.temp}</span>
+                      <span>{t.time}</span>
+                      <span className="ml-auto inline-flex items-center gap-1 text-green-800 transition-all group-hover:gap-2">
+                        Đọc thêm <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </p>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-sm leading-relaxed text-stone-600">
+            Hoa cúc, atiso, gừng… là thảo mộc chứ không phải trà thật.{" "}
+            <Link href="/tin-tuc/tra-thao-moc-khong-phai-tra" className="font-medium text-green-800 underline-offset-2 hover:underline">
+              Xem sự khác nhau
+            </Link>
+            .
+          </p>
         </section>
       </StorefrontContainer>
 

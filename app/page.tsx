@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { getFeaturedProducts, getCategories, toProductCardData } from "@/lib/data/products"
+import { getArticlesBySlugs, getRecentArticles } from "@/lib/data/articles"
 import { SITE_URL } from "@/lib/config"
 import HeroSearch from "@/components/storefront/hero-search"
 import { SITE_CONTACT, TESTIMONIALS, publishable } from "@/lib/site-config"
@@ -88,6 +89,8 @@ const knowledgeSteps = [
 export default function Home() {
   const featuredProducts = getFeaturedProducts(8)
   const categories = getCategories()
+  const picked = getArticlesBySlugs(["6-dong-tra-tu-mot-cay-che", "cach-pha-tra-tai-nha", "cach-chon-mua-tra-lan-dau"])
+  const blogPosts = picked.length === 3 ? picked : getRecentArticles(3)
 
   const visibleCategories = categories.slice(0, 4)
   // Only verified testimonials are shown (see lib/site-config.ts).
@@ -365,6 +368,54 @@ export default function Home() {
           </div>
         </StorefrontContainer>
       </section>
+
+      {/* ============ 5b. FROM THE BLOG ============ */}
+      {blogPosts.length > 0 && (
+        <section className="storefront-section border-t border-stone-200 bg-stone-50" aria-labelledby="home-blog-heading">
+          <StorefrontContainer>
+            <SectionHeading
+              eyebrow="Blog SIPVY"
+              title="Đọc trước khi chọn trà"
+              description="Kiến thức về chế biến, vùng trà và cách pha — được tra cứu từ nguồn đáng tin cậy, không quảng cáo công dụng."
+              action={
+                <Button asChild variant="outline" className="rounded-full border-stone-300 text-stone-800">
+                  <Link href="/tin-tuc">
+                    Xem tất cả bài viết <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+              }
+            />
+            <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
+              {blogPosts.map((post) => (
+                <li key={post.slug}>
+                  <Link
+                    href={`/tin-tuc/${post.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition-all hover:border-green-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
+                      <Image
+                        src={post.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-xs text-stone-600">{post.category} · {post.readTime}</p>
+                      <h3 className="mt-2 line-clamp-2 text-[17px] font-semibold leading-snug text-stone-950 transition-colors group-hover:text-green-800">{post.title}</h3>
+                      <p className="mt-2 line-clamp-2 flex-1 text-sm text-stone-600">{post.excerpt}</p>
+                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-green-800 transition-all group-hover:gap-2">
+                        Đọc tiếp <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </StorefrontContainer>
+        </section>
+      )}
 
       {/* ============ 6. SEASONAL BANNER (Quà Tết) ============ */}
       <section className="storefront-section bg-green-900 text-white">
