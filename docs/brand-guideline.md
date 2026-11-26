@@ -79,7 +79,7 @@ Tên "SIPVY" gợi chữ "sip" (nhấp một ngụm): nhẹ, thong thả, không
 
 **Tuyên bố kỹ thuật/môi trường trên `/tra-cho-genz`:** túi lọc làm từ sợi bắp/PLA, "0% vi nhựa", chịu nước sôi 120°C; sản phẩm matcha, cold brew, trà sữa mộc, hồng trà cổ thụ, thảo mộc hoa cúc có thật trong danh mục không. Cần xác nhận với nhà cung cấp.
 
-**Khẳng định trên `/lien-he` (FAQ):** "tem chống giả, mã QR truy xuất nguồn gốc", "nhận đơn từ 50 hộp", "đang xây dựng cửa hàng trải nghiệm tại Hà Nội". Chưa sửa, cần xác nhận còn đúng.
+**Khẳng định trên `/lien-he` (FAQ):** đã gỡ "tem chống giả, mã QR truy xuất nguồn gốc", "nhận đơn từ 50 hộp, in logo, giao nhiều địa chỉ" và "đang xây dựng cửa hàng trải nghiệm tại Hà Nội" (giả định chưa có, xem `docs/giai-doan-0-quyet-dinh.md`). Nếu SIPVY thật sự có, cần hồ sơ chứng minh trước khi đưa lại.
 
 **Nhãn trên ảnh, chip, mạng xã hội:** liên kết Instagram `instagram.com` chưa trỏ tới tài khoản thật; hashtag #SipVyDeskClub và hoạt động tặng combo hàng tháng cần xác nhận có thực hiện không (đã gỡ cam kết tặng combo).
 

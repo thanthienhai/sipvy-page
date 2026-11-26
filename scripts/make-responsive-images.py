@@ -1,0 +1,56 @@
+"""Tạo bản WebP nhiều kích cỡ cho các ảnh JPG/PNG đang dùng trên trang, để trình duyệt tải đúng cỡ cần.
+
+Site xuất tĩnh không có máy chủ tối ưu ảnh, nên làm trước và commit kết quả.
+Chạy: python scripts/make-responsive-images.py   (cần Pillow: pip install pillow)
+
+Đầu ra:
+  public/_r/<đường-dẫn-ảnh>-<rộng>.webp
+  lib/responsive-images.json   { "/đường/dẫn/anh.jpg": [480, 800], ... }  (đọc bởi lib/image-loader.ts)
+"""
+import json
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+OUT = PUBLIC / "_r"
+
+# Ảnh nguồn -> các độ rộng muốn có (bị cắt nếu lớn hơn ảnh gốc).
+SOURCES = {
+    "san-pham-noi-bat/co-thu.jpg": [480, 800],
+    "san-pham-noi-bat/o-long.jpg": [480, 800],
+    "san-pham-noi-bat/sen-tay-ho.jpeg": [480, 800],
+    "san-pham-noi-bat/tra-lai.jpg": [480, 800],
+    "banner/hieu-ve-tra.jpg": [480, 800, 1200],
+    "logo.png": [96, 192],
+}
+
+manifest = {}
+for rel, widths in SOURCES.items():
+    src = PUBLIC / rel
+    if not src.exists():
+        print("bỏ qua (không có):", rel)
+        continue
+    img = Image.open(src)
+    img.load()
+    has_alpha = img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info)
+    img = img.convert("RGBA" if has_alpha else "RGB")
+    made = []
+    for w in widths:
+        if w > img.width:
+            w = img.width
+        if w in made:
+            continue
+        h = round(img.height * w / img.width)
+        resized = img.resize((w, h), Image.LANCZOS)
+        stem = rel.rsplit(".", 1)[0]
+        target = OUT / f"{stem}-{w}.webp"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        resized.save(target, "WEBP", quality=80, method=6)
+        made.append(w)
+        print(f"{rel} -> {target.relative_to(PUBLIC)} ({target.stat().st_size // 1024} KB)")
+    manifest["/" + rel] = sorted(made)
+
+(ROOT / "lib" / "responsive-images.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print("OK:", len(manifest), "ảnh")

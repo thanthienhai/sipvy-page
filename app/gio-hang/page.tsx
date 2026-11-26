@@ -9,14 +9,17 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCart } from '@/contexts/cart-context'
 import CartItem from '@/components/cart/cart-item'
-import OrderForm, { OrderSuccess } from '@/components/cart/order-form'
+import OrderForm, { OrderSuccess, type OrderResult } from '@/components/cart/order-form'
+import CrossSell from '@/components/product/cross-sell'
+import { getCrossSellItems } from '@/lib/data/cross-sell'
 import EmptyCart from '@/components/cart/empty-cart'
 import PageHeader from '@/components/storefront/page-header'
 import StorefrontContainer from '@/components/storefront/storefront-container'
 
 export default function CartPage() {
   const { cart } = useCart()
-  const [orderRef, setOrderRef] = useState<string | null>(null)
+  const [order, setOrder] = useState<OrderResult | null>(null)
+  const upsellItems = getCrossSellItems()
 
   return (
     // The mobile checkout bar below is sticky (not fixed): it rests above the footer at the end of
@@ -27,7 +30,7 @@ export default function CartPage() {
         icon={<ShoppingBag className="h-8 w-8" aria-hidden="true" />}
         title="Giỏ hàng & đặt hàng"
         actions={
-          !orderRef && cart.items.length > 0 ? (
+          !order && cart.items.length > 0 ? (
             <span className="inline-flex rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">
               {cart.items.length} sản phẩm
             </span>
@@ -36,9 +39,9 @@ export default function CartPage() {
       />
 
       <StorefrontContainer className="pb-8 pt-8">
-        {orderRef ? (
+        {order ? (
           <div className="mx-auto max-w-xl">
-            <OrderSuccess reference={orderRef} />
+            <OrderSuccess result={order} />
           </div>
         ) : cart.items.length === 0 ? (
           <EmptyCart />
@@ -59,6 +62,8 @@ export default function CartPage() {
                 </CardContent>
               </Card>
 
+              <CrossSell items={upsellItems} />
+
               {/* Continue Shopping */}
               <div className="flex justify-start">
                 <Button asChild variant="outline" className="text-green-700 border-green-200 hover:bg-green-50">
@@ -73,13 +78,13 @@ export default function CartPage() {
             {/* Cart Summary */}
             <div className="lg:col-span-1">
               <div className="lg:sticky lg:top-[calc(var(--storefront-compact-header-height)+1rem)]">
-                <OrderForm onDone={setOrderRef} />
+                <OrderForm onDone={setOrder} />
               </div>
             </div>
           </div>
         )}
       </StorefrontContainer>
-      {!orderRef && cart.items.length > 0 && <MobileCheckoutBar total={cart.total} />}
+      {!order && cart.items.length > 0 && <MobileCheckoutBar total={cart.total} />}
     </div>
   )
 }

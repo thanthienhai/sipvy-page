@@ -245,7 +245,7 @@ export default function TeaKnowledgePage() {
             <table className="w-full min-w-[520px] text-[15px]">
               <caption className="sr-only">Nhiệt độ nước, thời gian hãm và tỉ lệ trà theo từng loại trà</caption>
               <thead>
-                <tr className="border-b border-stone-200 text-left text-[13px] text-stone-500">
+                <tr className="border-b border-stone-200 text-left text-sm text-stone-500">
                   <th scope="col" className="px-5 py-4 font-semibold">Loại trà</th>
                   <th scope="col" className="px-5 py-4 font-semibold">Nhiệt độ</th>
                   <th scope="col" className="px-5 py-4 font-semibold">Thời gian</th>
@@ -288,7 +288,7 @@ export default function TeaKnowledgePage() {
                   <div className="flex flex-1 flex-col gap-2.5 p-6">
                     <h3 className="text-[19px] font-semibold text-stone-950">{t.name}</h3>
                     <p className="flex-1 text-sm leading-relaxed text-stone-600">{t.desc}</p>
-                    <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-stone-100 pt-3 text-[13px] font-medium text-stone-700">
+                    <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-stone-100 pt-3 text-sm font-medium text-stone-700">
                       <span>{t.temp}</span>
                       <span>{t.time}</span>
                       <span className="ml-auto inline-flex items-center gap-1 text-green-800 transition-all group-hover:gap-2">

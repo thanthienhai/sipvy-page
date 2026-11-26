@@ -2,15 +2,27 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import { formatVnd } from "@/lib/format"
-import { Share2, ShoppingCart } from "lucide-react"
+import { parseGrams, pricePerServing } from "@/lib/product-labels"
+import { useRouter } from "next/navigation"
+import { RefreshCw, Share2, ShoppingCart, Truck, Gift, Zap } from "lucide-react"
 
 import { useCart } from "@/contexts/cart-context"
 import { Product } from "@/lib/types"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import ChatLink from "@/components/storefront/chat-link"
 import { useToast } from "@/hooks/use-toast"
+import { track } from "@/lib/analytics"
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping"
+
+/** "100g", hoặc "100g · hộp quà" khi loại hộp khác mặc định "standard" (mã kỹ thuật không hiện cho khách). */
+function variantLabel(variant: { weight: string; boxType?: string | null }) {
+  return variant.boxType && variant.boxType !== "standard" ? `${variant.weight} · ${variant.boxType}` : variant.weight
+}
+
+/** Số còn lại chỉ hiện khi sắp hết; còn nhiều thì chỉ nói "Còn hàng". */
+const LOW_STOCK_NOTICE = 10
 
 interface ProductPurchaseControlsProps {
   product: Product
@@ -19,8 +31,9 @@ interface ProductPurchaseControlsProps {
 export default function ProductPurchaseControls({ product }: ProductPurchaseControlsProps) {
   const { addToCart } = useCart()
   const { toast } = useToast()
+  const router = useRouter()
   const variants = product.variants || product.weight
-  const firstAvailableWeight = variants.find((variant) => variant.inStock && variant.stockQuantity > 0) || variants[0]
+  const firstAvailableWeight = variants.find((variant) => variant.status === "ACTIVE" && variant.inStock && variant.stockQuantity > 0) || variants[0]
   const [selectedWeightId, setSelectedWeightId] = useState(firstAvailableWeight?.id || "")
   const [quantityInput, setQuantityInput] = useState("1")
   const [error, setError] = useState<string | null>(null)
@@ -40,6 +53,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
   const originalPrice =
     selectedWeight?.originalPrice && selectedWeight.originalPrice > selectedWeight.price ? selectedWeight.originalPrice : undefined
   const discountPercent = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0
+  const perServing = pricePerServing(parseGrams(selectedWeight?.weight ?? ""), product.servingGrams, price)
   const image = product.images.find((item) => item.isPrimary)?.url || product.images[0]?.url || "/placeholder.svg"
 
   useEffect(() => {
@@ -61,26 +75,26 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
     return () => observer.disconnect()
   }, [hasSeenPurchaseCta])
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (): boolean => {
     setError(null)
     setSuccess(false)
 
     const quantity = Number(quantityInput)
     if (!Number.isInteger(quantity) || quantity < 1) {
       setError("Số lượng phải là số nguyên lớn hơn 0.")
-      return
+      return false
     }
     if (!isInStock) {
       setError("Biến thể này hiện đã hết hàng.")
-      return
+      return false
     }
     if (!selectedWeight) {
       setError("Vui lòng chọn biến thể sản phẩm.")
-      return
+      return false
     }
     if (quantity > stockQuantity) {
       setError(`Sản phẩm chỉ còn ${stockQuantity} sản phẩm.`)
-      return
+      return false
     }
 
     addToCart({
@@ -97,6 +111,21 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
       quantity,
     })
     setSuccess(true)
+    track("add_to_cart", {
+      product: product.slug,
+      variant: selectedWeight.weight,
+      quantity,
+      value: price * quantity,
+      source: "product_page",
+    })
+    return true
+  }
+
+  const handleBuyNow = () => {
+    if (handleAddToCart()) {
+      track("buy_now", { product: product.slug, value: price })
+      router.push("/gio-hang")
+    }
   }
 
   // Auto-clear the inline mobile-bar feedback so it does not linger over the page.
@@ -160,29 +189,56 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
           )}
         </div>
         {originalPrice && discountPercent > 0 && <Badge variant="destructive">Tiết kiệm {discountPercent}%</Badge>}
+        {perServing ? (
+          <p className="text-sm text-stone-600">
+            Khoảng {formatVnd(perServing)} mỗi lần pha (ước tính {product.servingGrams}g trà mỗi lần)
+          </p>
+        ) : null}
       </div>
 
-      {variants.length > 0 && (
-        <div className="space-y-2">
-          <label htmlFor="product-weight" className="text-sm font-medium text-green-900">Khối lượng:</label>
-          <Select value={selectedWeightId} onValueChange={(value) => {
-            setSelectedWeightId(value)
-            setError(null)
-            setSuccess(false)
-          }}>
-            <SelectTrigger id="product-weight" className="w-full" aria-label="Chọn biến thể">
-              <SelectValue placeholder="Chọn biến thể" />
-            </SelectTrigger>
-            <SelectContent>
-              {variants.map((weight) => (
-                <SelectItem key={weight.id} value={weight.id} disabled={weight.status !== "ACTIVE" || !weight.inStock || weight.stockQuantity < 1}>
-                  {weight.weight} · {weight.boxType} - {formatVnd(weight.price)}{!weight.inStock ? " (Hết hàng)" : ""}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
+      {variants.length > 1 ? (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium text-green-900">Chọn khối lượng:</legend>
+          <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-3">
+            {variants.map((weight) => {
+              const disabled = weight.status !== "ACTIVE" || !weight.inStock || weight.stockQuantity < 1
+              const grams = parseGrams(weight.weight)
+              const per100 = grams && grams !== 100 ? Math.round(weight.price / grams * 100 / 1000) * 1000 : null
+              const checked = selectedWeightId === weight.id
+              return (
+                <label
+                  key={weight.id}
+                  className={`relative flex min-h-[4.25rem] cursor-pointer flex-col justify-center rounded-xl border p-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-green-700 focus-within:ring-offset-2 ${
+                    checked ? "border-green-700 bg-green-50" : "border-stone-300 bg-white hover:border-green-600"
+                  } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
+                >
+                  <input
+                    type="radio"
+                    name="product-weight"
+                    value={weight.id}
+                    checked={checked}
+                    disabled={disabled}
+                    onChange={() => {
+                      setSelectedWeightId(weight.id)
+                      setError(null)
+                      setSuccess(false)
+                    }}
+                    className="sr-only"
+                  />
+                  <span className="font-semibold text-stone-900">{variantLabel(weight)}</span>
+                  <span className="text-green-800">{formatVnd(weight.price)}</span>
+                  {per100 ? <span className="text-xs text-stone-600">≈ {formatVnd(per100)}/100g</span> : null}
+                  {disabled ? <span className="text-xs text-red-700">Hết hàng</span> : null}
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+      ) : variants.length === 1 ? (
+        <p className="text-sm text-stone-700">
+          <span className="font-medium text-green-900">Quy cách:</span> {variantLabel(variants[0])}
+        </p>
+      ) : null}
 
       <div className="space-y-2">
         <label htmlFor="product-quantity" className="text-sm font-medium text-green-900">Số lượng:</label>
@@ -206,7 +262,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
       <div className="flex items-center gap-2">
         <div aria-hidden="true" className={`w-3 h-3 rounded-full ${isInStock ? "bg-green-500" : "bg-red-500"}`} />
         <span className={`text-sm ${isInStock ? "text-green-700" : "text-red-700"}`}>
-          {isInStock ? `Còn hàng (${stockQuantity} sản phẩm)` : "Hết hàng"}
+          {isInStock ? (stockQuantity < LOW_STOCK_NOTICE ? `Còn hàng (chỉ còn ${stockQuantity})` : "Còn hàng") : "Hết hàng"}
         </span>
       </div>
 
@@ -217,12 +273,36 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
           className="w-full bg-green-800 hover:bg-green-900 text-white h-12"
           disabled={!isInStock}
           onClick={handleAddToCart}
-          aria-label={isInStock ? "Thêm sản phẩm vào giỏ hàng" : "Sản phẩm hết hàng"}
         >
           <ShoppingCart className="mr-2 h-5 w-5" aria-hidden="true" />
           {isInStock ? "Thêm vào giỏ hàng" : "Hết hàng"}
         </Button>
+        {isInStock && (
+          <Button
+            type="button"
+            variant="outline"
+            className="h-12 w-full border-green-800 text-green-900 hover:bg-green-50"
+            onClick={handleBuyNow}
+          >
+            <Zap className="mr-2 h-5 w-5" aria-hidden="true" />
+            Mua ngay
+          </Button>
+        )}
+        <ul className="space-y-1.5 pt-1 text-sm text-stone-700">
+          <li className="flex items-center gap-2">
+            <Truck className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Giao toàn quốc 2–5 ngày làm việc (sau 1 ngày xử lý đơn)
+          </li>
+          <li className="flex items-center gap-2">
+            <RefreshCw className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Đổi trả 7 ngày nếu lỗi hoặc giao sai
+          </li>
+          <li className="flex items-center gap-2">
+            <Gift className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Miễn phí vận chuyển từ {formatVnd(FREE_SHIPPING_THRESHOLD)}
+          </li>
+        </ul>
         <div className="flex gap-2">
+          <ChatLink location="product_page" className="flex-1" message={`Mình muốn hỏi về: ${product.name}${selectedWeight ? ` (${variantLabel(selectedWeight)})` : ""}`}>
+            Hỏi nhanh
+          </ChatLink>
           <Button
             type="button"
             variant="outline"
@@ -259,7 +339,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
           <div className="mx-auto flex max-w-2xl items-center gap-3 pb-[env(safe-area-inset-bottom)]">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-stone-600">
-                {selectedWeight ? `${selectedWeight.weight} · ${selectedWeight.boxType}` : "Sản phẩm"}
+                {selectedWeight ? variantLabel(selectedWeight) : "Sản phẩm"}
               </p>
               <p className="text-base font-semibold text-green-800">{formatVnd(price)}</p>
             </div>
@@ -268,8 +348,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
               className="h-11 shrink-0 bg-green-800 px-4 text-white hover:bg-green-900"
               disabled={!isInStock}
               onClick={handleAddToCart}
-              aria-label={isInStock ? "Thêm sản phẩm vào giỏ hàng" : "Sản phẩm hết hàng"}
-            >
+                >
               <ShoppingCart className="mr-2 h-4 w-4" aria-hidden="true" />
               {isInStock ? "Thêm vào giỏ" : "Hết hàng"}
             </Button>

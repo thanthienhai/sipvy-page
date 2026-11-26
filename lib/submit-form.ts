@@ -12,7 +12,7 @@ export type FormKind = "order" | "contact" | "newsletter"
  */
 export async function submitForm(kind: FormKind, data: Record<string, unknown>): Promise<void> {
   if (!FORM_ENDPOINT) {
-    throw new Error("Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp qua hotline hoặc Zalo.")
+    throw new Error("Biểu mẫu chưa được cấu hình. Vui lòng liên hệ trực tiếp qua hotline hoặc Messenger.")
   }
   await fetch(FORM_ENDPOINT, {
     method: "POST",

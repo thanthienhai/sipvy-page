@@ -1,10 +1,13 @@
 import raw from "@/data/products.json"
 import type { Product, ProductCategory } from "@/lib/types"
 import type { ProductCardData } from "@/components/storefront/product-card"
+import { productHighlights, productPerServing } from "@/lib/product-labels"
 
-const data = raw as unknown as { categories: ProductCategory[]; products: Product[] }
+const data = raw as unknown as { categories: ProductCategory[]; products: Product[]; redirects?: Record<string, string | null> }
 
 export const getProducts = (): Product[] => data.products
+/** Slug cũ đã ẩn -> slug sản phẩm thay thế (null = về trang danh mục). */
+export const getRedirects = (): Record<string, string | null> => data.redirects ?? {}
 export const getCategories = (): ProductCategory[] => data.categories
 export const getProductBySlug = (slug: string): Product | null => data.products.find((p) => p.slug === slug) ?? null
 export const getFeaturedProducts = (limit = 4): Product[] => data.products.filter((p) => p.featured).slice(0, limit)
@@ -31,7 +34,14 @@ export function toProductCardData(product: Product): ProductCardData {
     stockQuantity: product.stockQuantity,
     featured: product.featured,
     priceFrom: maxVariantPrice > product.price,
+    highlights: productHighlights(product.tags),
+    perServing: productPerServing(product),
   }
+}
+
+/** Thẻ sản phẩm theo điều kiện, KHÔNG rơi về sản phẩm nổi bật khi không có kết quả. */
+export function getProductCardsBy(match: (p: Product) => boolean, take = 8): ProductCardData[] {
+  return data.products.filter(match).slice(0, take).map(toProductCardData)
 }
 
 /** Sản phẩm cho trang chiến dịch: lọc theo `match`, thiếu thì lấy nổi bật. */

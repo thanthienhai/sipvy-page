@@ -3,6 +3,20 @@
 import { createContext, useCallback, useContext, useEffect, useReducer, useRef, ReactNode } from "react"
 import { Cart, CartItem } from "@/lib/types"
 import { calcTotals, cartReducer, initialCartState } from "@/lib/cart-reducer"
+import { getProductBySlug } from "@/lib/data/products"
+
+/**
+ * Giỏ lưu trong trình duyệt có thể cũ: sản phẩm đã ngừng bán thì bỏ, giá khác danh mục hiện tại thì lấy giá mới
+ * (tránh khách đặt món không còn hoặc đặt theo giá cũ).
+ */
+function reconcileWithCatalog(items: CartItem[]): CartItem[] {
+  return items.flatMap((item) => {
+    const product = item.slug ? getProductBySlug(item.slug) : null
+    const variant = (product?.variants ?? product?.weight ?? []).find((v) => v.id === item.variantId)
+    if (!product || !variant || variant.status !== "ACTIVE" || !variant.inStock || variant.stockQuantity < 1) return []
+    return [{ ...item, price: variant.price, stockQuantity: variant.stockQuantity, quantity: Math.min(item.quantity, variant.stockQuantity) }]
+  })
+}
 
 /**
  * Giỏ hàng trên trình duyệt (localStorage). Không có máy chủ: đơn hàng được gửi đi
@@ -32,7 +46,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
-        const items: CartItem[] = JSON.parse(saved).items || []
+        const items: CartItem[] = reconcileWithCatalog(JSON.parse(saved).items || [])
         dispatch({ type: "LOAD_CART", payload: { items, ...calcTotals(items, 0) } })
       }
     } catch {

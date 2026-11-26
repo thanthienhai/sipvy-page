@@ -8,7 +8,10 @@ import { ChevronRight, ChevronLeft, Search, X, Package } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { categoryCounts, listAllProducts, type ProductListItem } from "@/lib/data/product-list"
+import { getProductBySlug } from "@/lib/data/products"
+import { formatVnd } from "@/lib/format"
 import {
+  NEED_FILTERS,
   PAGE_SIZE,
   PRICE_RANGES,
   SORT_OPTIONS,
@@ -47,7 +50,7 @@ export default function ProductCatalog() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const query = parseProductListQuery(searchParams)
-  const { search, category, sort, price: priceRange } = query
+  const { search, category, sort, price: priceRange, need } = query
   const [searchDraft, setSearchDraft] = useState(search ?? "")
 
   const categories = categoryCounts()
@@ -58,8 +61,9 @@ export default function ProductCatalog() {
   const page = clampPage(query.page, total, PAGE_SIZE)
   const pageItems = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  const hasFilters = !!(search || category || priceRange)
-  const activeFilterCount = [search, category, priceRange].filter(Boolean).length
+  const hasFilters = !!(search || category || priceRange || need)
+  const starterBox = getProductBySlug("hop-kham-pha-4-vi")
+  const activeFilterCount = [search, category, priceRange, need].filter(Boolean).length
   const categoryName = category ? categories.find((c) => c.slug === category)?.name : undefined
   const pageTitle = search ? `Kết quả cho "${search}"` : categoryName || "Sản phẩm trà SIPVY"
   const firstResult = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1
@@ -87,6 +91,25 @@ export default function ProductCatalog() {
         title={pageTitle}
         description={`${total} sản phẩm — trà Việt dễ pha, dễ uống, giao hàng toàn quốc`}
       />
+
+      {/* ============ LỐI VÀO CHO NGƯỜI MỚI (chỉ khi chưa lọc, trang đầu) ============ */}
+      {!hasFilters && page === 1 && starterBox && (
+        <div className="border-b border-green-100 bg-green-50/70">
+          <StorefrontContainer className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-stone-800">
+              <span className="font-semibold text-green-900">Mới uống trà?</span> Thử {starterBox.name} ({formatVnd(starterBox.price)}) trước khi mua gói lớn.
+            </p>
+            <div className="flex gap-2">
+              <Button asChild size="sm" className="rounded-full bg-green-800 text-white hover:bg-green-900">
+                <Link href={`/san-pham/${starterBox.slug}`}>Xem hộp khám phá</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="rounded-full border-stone-300">
+                <Link href={href({ category: "dung-thu" })}>Tất cả gói thử</Link>
+              </Button>
+            </div>
+          </StorefrontContainer>
+        </div>
+      )}
 
       {/* ============ MAIN ============ */}
       <StorefrontContainer className="py-8">
@@ -141,6 +164,13 @@ export default function ProductCatalog() {
                       </Badge>
                     </Link>
                   )}
+                  {need && (
+                    <Link href={href({ need: undefined })} aria-label="Bỏ bộ lọc nhu cầu">
+                      <Badge variant="secondary" className="text-xs gap-1">
+                        {NEED_FILTERS.find((n) => n.id === need)?.label} <X className="h-3 w-3" aria-hidden="true" />
+                      </Badge>
+                    </Link>
+                  )}
                   {priceRange && (
                     <Link href={href({ price: undefined })} aria-label="Bỏ bộ lọc khoảng giá">
                       <Badge variant="secondary" className="text-xs gap-1">
@@ -155,7 +185,7 @@ export default function ProductCatalog() {
             {/* Categories */}
             <div>
               <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider">Danh mục</h3>
-              <p className="mb-3 mt-0.5 text-[11px] text-stone-500">Số lượng tính trên toàn bộ cửa hàng</p>
+              <p className="mb-3 mt-0.5 text-xs text-stone-500">Số lượng tính trên toàn bộ cửa hàng</p>
               <ul className="space-y-1">
                 <li>
                   <Link
@@ -211,10 +241,39 @@ export default function ProductCatalog() {
 
           {/* ============ PRODUCT GRID ============ */}
           <div className="min-w-0">
+            <div className="mb-4">
+              <p className="mb-2 text-sm font-medium text-stone-900">Bạn đang tìm trà để…</p>
+              <ul className="flex flex-wrap gap-2">
+                {NEED_FILTERS.map((n) => {
+                  const active = need === n.id
+                  return (
+                    <li key={n.id}>
+                      <Link
+                        href={href({ need: active ? undefined : n.id })}
+                        aria-current={active ? "true" : undefined}
+                        className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm transition-colors ${
+                          active
+                            ? "border-green-800 bg-green-800 text-white"
+                            : "border-stone-300 bg-white text-stone-800 hover:border-green-700 hover:text-green-800"
+                        }`}
+                      >
+                        {n.label}
+                      </Link>
+                    </li>
+                  )
+                })}
+                <li>
+                  <Link href="/tra-cho-genz#mood-matcher" className="inline-flex min-h-10 items-center px-2 text-sm font-medium text-green-800 underline-offset-2 hover:underline">
+                    Chưa biết chọn gì? Dùng công cụ chọn trà
+                  </Link>
+                </li>
+              </ul>
+            </div>
             <ProductListControls
               search={search}
               category={category}
               price={priceRange}
+              need={need}
               sort={sort}
               sortOptions={SORT_OPTIONS}
               categories={mobileCategories}
@@ -278,6 +337,8 @@ function ProductResults({
               inStock: p.inStock,
               featured: p.featured,
               priceFrom: p.maxPrice > p.price,
+              highlights: p.highlights,
+              perServing: p.perServing,
             }}
           />
         ))}

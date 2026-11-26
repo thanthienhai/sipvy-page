@@ -15,8 +15,8 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { getPublishedCombos } from "@/lib/data/combos"
-import { getLandingProductCards } from "@/lib/data/products"
-import { PROOF_STATS, SITE_CONTACT, publishable } from "@/lib/site-config"
+import { getProductCardsBy } from "@/lib/data/products"
+import { SITE_CONTACT } from "@/lib/site-config"
 import { ComboGrid } from "@/components/combo/combo-grid"
 import Breadcrumb from "@/components/storefront/breadcrumb"
 import EditorialHero from "@/components/storefront/editorial-hero"
@@ -25,6 +25,7 @@ import ProductRail from "@/components/storefront/product-rail"
 import SectionHeading from "@/components/storefront/section-heading"
 import StorefrontContainer from "@/components/storefront/storefront-container"
 import { MarketingButtonLink } from "@/components/storefront/marketing-link"
+import DeadlineCountdown from "@/components/tet/deadline-countdown"
 import { Coin, Couplet, DaoBranch, LATTICE_BG, Lantern, MaiBranch, PatternStrip, RedEnvelope } from "@/components/tet/ornaments"
 
 const script = Dancing_Script({ subsets: ["vietnamese", "latin"], weight: ["600", "700"], display: "swap" })
@@ -32,11 +33,11 @@ const script = Dancing_Script({ subsets: ["vietnamese", "latin"], weight: ["600"
 export const metadata: Metadata = {
   title: "Quà Tết 2027 - Hộp quà trà xuân Đinh Mùi, kèm thiệp | SIPVY",
   description:
-    "Quà Tết SIPVY 2027 (xuân Đinh Mùi): hộp quà trà cổ thụ, oolong, sen Tây Hồ, kèm thiệp cá nhân hoá, hỗ trợ in logo doanh nghiệp. Đặt sớm để kịp giao trước Tết.",
+    "Quà Tết SIPVY 2027 (xuân Đinh Mùi): hộp quà trà Shan Tuyết, ô long, trà sen, kèm thiệp lời nhắn. Đặt sớm để kịp giao trước Tết.",
   alternates: { canonical: "/qua-tet" },
   openGraph: {
     title: "Quà Tết SIPVY 2027 — Chén trà đầu xuân",
-    description: "Hộp quà trà Tết gọn đẹp, dành cho gia đình, bạn bè và doanh nghiệp",
+    description: "Hộp quà trà Tết gọn đẹp, dành cho gia đình, bạn bè và đồng nghiệp",
     url: "/qua-tet",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Quà Tết trà SIPVY" }],
   },
@@ -46,39 +47,43 @@ const SERVICES = [
   {
     icon: Gift,
     title: "Đóng gói chỉn chu",
-    desc: "Hộp quà gọn đẹp, có thể kèm ruy băng và thiệp — nhận về là tặng được ngay.",
+    desc: "Hộp quà gọn đẹp, kèm thiệp lời nhắn. Nhận về là tặng được ngay.",
   },
   {
     icon: PenLine,
-    title: "Thiệp cá nhân hoá",
-    desc: "Thiệp viết tay hoặc khắc laser theo tên người nhận. Doanh nghiệp có thể đặt thiệp riêng theo brand.",
+    title: "Thiệp kèm lời nhắn",
+    desc: "Ở bước đặt hàng, bật mục \"Đây là quà tặng\" và viết lời nhắn; SIPVY viết vào thiệp đi kèm hộp quà.",
   },
   {
     icon: Truck,
     title: "Giao hàng dịp Tết",
-    desc: "Thời gian giao dự kiến 2–5 ngày làm việc; đặt sớm để kịp dịp Tết. Hỗ trợ giao đến nhiều địa chỉ trong cùng đơn.",
+    desc: "Thời gian giao dự kiến 2–5 ngày làm việc (sau 1 ngày xử lý đơn); đặt sớm để kịp dịp Tết. Mỗi đơn giao tới một địa chỉ; tặng nhiều nơi thì đặt nhiều đơn.",
   },
   {
     icon: ShieldCheck,
-    title: "Bảo đảm chất lượng",
-    desc: "Trà tuyển từ vùng đặc sản; đổi trả miễn phí nếu lỗi đóng gói hoặc lỗi từ nhà sản xuất.",
+    title: "Đổi trả rõ ràng",
+    desc: "Gửi yêu cầu trong 7 ngày nếu hộp quà lỗi, hư hỏng do vận chuyển hoặc giao sai. Chi tiết ở Chính sách đổi trả.",
   },
 ]
 
 const TIMELINE = [
-  { date: "Đến 15/12 (Âm)", label: "Đặt sớm", desc: "Nhiều thời gian nhất để chọn hộp, viết thiệp và giao" },
-  { date: "16/12 - 20/12 (Âm)", label: "Giai đoạn chính", desc: "Vẫn nhận đơn, đặt sớm để kịp giao" },
-  { date: "21/12 - 26/12 (Âm)", label: "Hạn cuối doanh nghiệp", desc: "Đặt đơn doanh nghiệp số lượng lớn" },
-  { date: "27/12 (Âm)", label: "Ngừng nhận đơn mới", desc: "Tập trung giao các đơn đã đặt" },
+  { date: "Đến 22/01/2027 (15/12 Âm)", label: "Đặt sớm", desc: "Nhiều thời gian nhất để chọn hộp, viết thiệp và giao" },
+  { date: "23/01 - 27/01/2027 (16 - 20/12 Âm)", label: "Giai đoạn chính", desc: "Vẫn nhận đơn, đặt sớm để kịp giao" },
+  { date: "28/01 - 02/02/2027 (21 - 26/12 Âm)", label: "Đơn gấp", desc: "Gọi hotline để SIPVY xác nhận đơn có kịp giao hay không" },
+  { date: "Từ 03/02/2027 (27/12 Âm)", label: "Ngừng nhận đơn mới", desc: "Đơn đặt từ ngày này khó kịp giao trước Tết; SIPVY tập trung giao các đơn đã đặt" },
 ]
 
 const WISHES = ["Phúc", "Lộc", "Thọ", "An khang", "Thịnh vượng"]
 
 export default function TetGiftsPage() {
-  // Chưa gắn thẻ "quà Tết" trong dữ liệu: trang tự lấy các sản phẩm nổi bật.
-  const display = getLandingProductCards((p) => p.tags.some((t) => ["qua-tet", "tet", "gift-tet"].includes(t)), 8)
+  // Hộp quà có sẵn (danh mục "qua-tang") hiện riêng; trà lẻ gắn thẻ Tết nằm ở khu bên dưới.
+  const boxes = getProductCardsBy((p) => p.category.slug === "qua-tang", 6)
+  const display = getProductCardsBy(
+    (p) => p.category.slug !== "qua-tang" && p.tags.some((t) => ["qua-tet", "tet", "gift-tet"].includes(t)),
+    8,
+  )
+  const hasBoxes = boxes.length > 0
   const combos = getPublishedCombos(6)
-  const businessProof = publishable([PROOF_STATS.businessClients])[0]
   const hasCombos = combos.length > 0
 
   return (
@@ -90,7 +95,7 @@ export default function TetGiftsPage() {
         <div className="absolute inset-x-0 top-0 h-1.5 bg-[#f2c14e]" />
 
         {/* Cành mai, cành đào, lồng đèn */}
-        <MaiBranch className="pointer-events-none absolute -right-6 -top-4 w-[62%] max-w-[520px] opacity-95 md:w-[44%]" />
+        <MaiBranch className="pointer-events-none absolute -right-6 -top-4 w-[38%] max-w-[520px] opacity-50 md:w-[44%] md:opacity-95" />
         <DaoBranch className="pointer-events-none absolute -bottom-6 right-0 hidden w-[28%] max-w-[300px] -scale-y-100 opacity-90 lg:block" />
         <Lantern className="tet-sway pointer-events-none absolute right-[30%] top-1 hidden w-12 md:block lg:w-14" />
         <Lantern className="tet-sway tet-sway-slow pointer-events-none absolute right-[24%] top-1 hidden w-9 md:block" />
@@ -132,7 +137,7 @@ export default function TetGiftsPage() {
           <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[#f2c14e]/50 bg-[#5a080f]/50 px-5 py-3 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-[#f2c14e]" aria-hidden="true" />
             <p className="text-sm text-[#fff7e6]">
-              <span className="font-bold text-[#f2c14e]">Đặt sớm:</span> chốt đơn trước 15/12 Âm lịch để kịp giao và kịp viết thiệp
+              <span className="font-bold text-[#f2c14e]">Đặt sớm:</span> đặt sớm đến hết 15/12 Âm lịch (22/01/2027) để có nhiều thời gian chọn hộp và viết thiệp<DeadlineCountdown deadline="2027-01-22T23:59:59+07:00" />
             </p>
           </div>
         </StorefrontContainer>
@@ -150,6 +155,68 @@ export default function TetGiftsPage() {
           ))}
         </ul>
       </div>
+
+
+      {/* ============ HỘP QUÀ TẾT CÓ SẴN ============ */}
+      {hasBoxes && (
+        <ProductRail
+          id="tiers"
+          className="bg-white"
+          eyebrow="Hộp quà Tết"
+          title="Hộp quà có sẵn"
+          description="Mỗi hộp kèm thiệp lời nhắn. Ở bước đặt hàng, bật mục “Đây là quà tặng” để ghi lời nhắn và thông tin người nhận."
+        >
+          <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {boxes.map((item) => (
+              <li key={item.slug}>
+                <ProductCard item={item} tone="amber" />
+              </li>
+            ))}
+          </ul>
+        </ProductRail>
+      )}
+
+      {/* ============ COMBOS (chỉ hiện khi đã có combo) ============ */}
+      {hasCombos && (
+        <ProductRail
+          id={hasBoxes ? undefined : "tiers"}
+          className="bg-white"
+          eyebrow="Hộp quà Tết"
+          title="Combo quà Tết"
+          description="Giá và tình trạng còn hàng được cập nhật theo từng sản phẩm trong combo."
+        >
+          <ComboGrid combos={combos} />
+        </ProductRail>
+      )}
+
+      {display.length > 0 && (
+        <ProductRail
+          id={hasCombos || hasBoxes ? undefined : "tiers"}
+          className="bg-[#fff7e6]"
+          eyebrow="Chọn trà làm quà"
+          title={hasBoxes ? "Hoặc chọn từng gói trà" : "Trà hợp dịp Tết"}
+          description={
+            hasCombos || hasBoxes
+              ? "Chọn từng gói trà, hoặc liên hệ để SIPVY tư vấn chọn hộp phù hợp với ngân sách của bạn."
+              : "Combo quà Tết đang được chuẩn bị. Bạn có thể chọn từng hộp trà bên dưới, hoặc liên hệ để SIPVY tư vấn."
+          }
+          action={
+            <Button asChild variant="outline" className="rounded-full border-[#a30f1b]/40 text-[#a30f1b] hover:bg-[#a30f1b]/5">
+              <Link href="/san-pham">
+                Xem toàn bộ <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        >
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+            {display.map((item) => (
+              <li key={item.slug}>
+                <ProductCard item={item} tone="amber" />
+              </li>
+            ))}
+          </ul>
+        </ProductRail>
+      )}
 
       {/* ============ INTRO + CÂU ĐỐI ============ */}
       <section className="storefront-section bg-[#fff7e6]">
@@ -171,48 +238,6 @@ export default function TetGiftsPage() {
         </StorefrontContainer>
       </section>
       <PatternStrip className="bg-[#fff7e6]" tone="red" />
-
-      {/* ============ COMBOS (chỉ hiện khi đã có combo) ============ */}
-      {hasCombos && (
-        <ProductRail
-          id="tiers"
-          className="bg-white"
-          eyebrow="Hộp quà Tết"
-          title="Combo quà Tết"
-          description="Giá và tình trạng còn hàng được cập nhật theo từng sản phẩm trong combo."
-        >
-          <ComboGrid combos={combos} />
-        </ProductRail>
-      )}
-
-      {display.length > 0 && (
-        <ProductRail
-          id={hasCombos ? undefined : "tiers"}
-          className="bg-[#fff7e6]"
-          eyebrow="Chọn trà làm quà"
-          title="Trà hợp dịp Tết"
-          description={
-            hasCombos
-              ? undefined
-              : "Combo quà Tết đang được chuẩn bị. Bạn có thể chọn từng hộp trà bên dưới, hoặc liên hệ để SIPVY ghép hộp riêng."
-          }
-          action={
-            <Button asChild variant="outline" className="rounded-full border-[#a30f1b]/40 text-[#a30f1b] hover:bg-[#a30f1b]/5">
-              <Link href="/san-pham">
-                Xem toàn bộ <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          }
-        >
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
-            {display.map((item) => (
-              <li key={item.slug}>
-                <ProductCard item={item} tone="amber" />
-              </li>
-            ))}
-          </ul>
-        </ProductRail>
-      )}
 
       {/* ============ SERVICES ============ */}
       <section className="storefront-section relative overflow-hidden bg-[#8a0d17] text-[#fff7e6]">
@@ -290,7 +315,7 @@ export default function TetGiftsPage() {
               tone="inverse"
               align="center"
               title="Sẵn sàng đặt quà Tết của bạn?"
-              description="Liên hệ để được tư vấn hộp phù hợp, ghi thiệp theo tên người nhận, và sắp lịch giao đến tay người nhận."
+              description="Liên hệ để được tư vấn hộp phù hợp, hoặc đặt ngay: bạn ghi lời nhắn và tên người nhận, SIPVY ghi vào thiệp."
               className="mb-8"
             />
             <div className="flex flex-wrap justify-center gap-3">
@@ -312,11 +337,6 @@ export default function TetGiftsPage() {
                 Gửi yêu cầu
               </MarketingButtonLink>
             </div>
-            {businessProof && (
-              <p className="mt-8 text-xs text-[#fbe3a1]/80">
-                <strong className="text-[#fbe3a1]">{businessProof.value}</strong> {businessProof.label.toLowerCase()} dịp Tết những năm qua
-              </p>
-            )}
           </div>
         </StorefrontContainer>
       </section>

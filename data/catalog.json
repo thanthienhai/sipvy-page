@@ -1,0 +1,173 @@
+{
+  "_doc": "Danh mục CHỦ ĐÍCH của SIPVY. scripts/build-data.mjs đọc file này để chọn, đặt tên, gắn thẻ và thêm sản phẩm lên data/seed-data.json, rồi ghi ra data/products.json. Sửa file này rồi chạy: npm run build:data. Mục có \"provisional\": true là GIÁ TRỊ TẠM do bản nháp Giai đoạn 0 đặt ra, chủ shop phải xác nhận hoặc thay trước khi bán. Chi tiết: docs/giai-doan-0-quyet-dinh.md",
+
+  "_serving_doc": "Gam trà cho MỘT lần pha, dùng để hiện giá mỗi lần pha trên thẻ sản phẩm (giá ước tính). 6g là giữa khoảng 5–8g trong hướng dẫn pha của dữ liệu gốc. Hộp quà và hộp nhiều gói không có giá mỗi lần pha. Đặt servingGrams riêng cho từng sản phẩm trong overrides nếu cần.",
+  "servingGrams": 6,
+
+  "_profiles_doc": "Hồ sơ vị hiện ở trang sản phẩm, lấy theo DÒNG TRÀ từ mô tả gốc của danh mục (chưa theo từng lô). Thay bằng thông tin thật từng sản phẩm trong overrides.profile khi có. Hộp quà và hộp nhiều gói không có hồ sơ vị.",
+  "categoryProfiles": {
+    "tra-shan-tuyet": { "taste": "Hậu ngọt", "serve": "Uống nóng; hãm một ấm hay một bình lớn", "caffeine": "Có caffeine (từ lá trà)" },
+    "tra-xanh": { "taste": "Hương cốm non, vị chát nhẹ, hậu ngọt", "serve": "Uống nóng, pha nhanh lúc làm việc", "caffeine": "Có caffeine (từ lá trà)" },
+    "tra-o-long": { "taste": "Hương hoa cỏ nhẹ, vị ngọt dịu", "serve": "Uống nóng hoặc ủ lạnh", "caffeine": "Có caffeine (từ lá trà)" },
+    "tra-sen": { "taste": "Hương sen thanh nhẹ", "serve": "Hợp uống buổi chiều", "caffeine": "Tuỳ nền trà; hỏi SIPVY nếu bạn nhạy cảm với caffeine" },
+    "tra-thao-moc": { "taste": "Hương thơm nhẹ", "serve": "Hãm nóng, thưởng thức chậm; hợp buổi tối", "caffeine": "Không chứa lá trà (theo mô tả sản phẩm)" }
+  },
+
+  "_keep_doc": "Chỉ các slug trong keep được đưa lên site. Muốn hiện lại một sản phẩm cũ: thêm slug vào đây. Muốn ẩn: xoá khỏi đây (dữ liệu gốc vẫn còn trong seed-data.json).",
+  "keep": [
+    "tra-tra-shan-tuyet-6", "tra-tra-shan-tuyet-1", "tra-tra-shan-tuyet-5",
+    "tra-tra-xanh-11", "tra-tra-xanh-12", "tra-tra-xanh-13",
+    "tra-tra-o-long-21", "tra-tra-o-long-23", "tra-tra-o-long-22",
+    "tra-tra-sen-33", "tra-tra-sen-34", "tra-tra-sen-29",
+    "tra-tra-thao-moc-37", "tra-tra-thao-moc-40", "tra-tra-thao-moc-35"
+  ],
+
+  "_overrides_doc": "name: tên hiển thị (không đổi slug/SKU). note: một câu nối vào mô tả để phân biệt các mức giá trong cùng dòng. tags/featured: dùng cho các trang Quà tặng, Quà Tết, Trà cho người trẻ và trang chủ. TÊN và note là tạm, thay bằng tên trà/vùng thật.",
+  "overrides": {
+    "tra-tra-shan-tuyet-6": { "name": "Shan Tuyết Cổ Thụ · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng Shan Tuyết, hợp uống mỗi ngày.", "tags": ["hang-ngay", "genz"], "featured": true, "provisional": true },
+    "tra-tra-shan-tuyet-1": { "name": "Shan Tuyết Cổ Thụ · Tuyển chọn", "note": "Mức giá tầm trung trong dòng Shan Tuyết.", "tags": ["tuyen-chon"], "featured": true, "provisional": true },
+    "tra-tra-shan-tuyet-5": { "name": "Shan Tuyết Cổ Thụ · Quà biếu", "note": "Mức giá cao trong dòng Shan Tuyết, hợp để làm quà biếu.", "tags": ["qua-tang", "qua-tet"], "provisional": true },
+
+    "tra-tra-xanh-11": { "name": "Trà Xanh Tân Cương · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng trà xanh, hợp uống mỗi ngày.", "tags": ["hang-ngay", "genz"], "featured": true, "provisional": true },
+    "tra-tra-xanh-12": { "name": "Trà Xanh Tân Cương · Tuyển chọn", "note": "Mức giá tầm trung trong dòng trà xanh.", "tags": ["tuyen-chon"], "provisional": true },
+    "tra-tra-xanh-13": { "name": "Trà Xanh Tân Cương · Quà biếu", "note": "Mức giá cao trong dòng trà xanh, hợp để làm quà biếu.", "tags": ["qua-tang", "qua-tet"], "provisional": true },
+
+    "tra-tra-o-long-21": { "name": "Trà Ô Long · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng ô long, hợp uống mỗi ngày và ủ lạnh.", "tags": ["hang-ngay", "genz", "cold-brew"], "featured": true, "provisional": true },
+    "tra-tra-o-long-23": { "name": "Trà Ô Long · Tuyển chọn", "note": "Mức giá tầm trung trong dòng ô long.", "tags": ["tuyen-chon", "cold-brew"], "provisional": true },
+    "tra-tra-o-long-22": { "name": "Trà Ô Long · Quà biếu", "note": "Mức giá cao trong dòng ô long, hợp để làm quà biếu.", "tags": ["qua-tang", "qua-tet"], "provisional": true },
+
+    "tra-tra-sen-33": { "name": "Trà Sen · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng trà sen, hợp uống buổi chiều.", "tags": ["hang-ngay", "genz"], "featured": true, "provisional": true },
+    "tra-tra-sen-34": { "name": "Trà Sen · Tuyển chọn", "note": "Mức giá tầm trung trong dòng trà sen.", "tags": ["tuyen-chon"], "provisional": true },
+    "tra-tra-sen-29": { "name": "Trà Sen · Quà biếu", "note": "Mức giá cao trong dòng trà sen, hợp để làm quà biếu.", "tags": ["qua-tang", "qua-tet"], "provisional": true },
+
+    "tra-tra-thao-moc-37": { "name": "Trà Thảo Mộc · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng thảo mộc, uống buổi tối.", "tags": ["hang-ngay"], "featured": true, "provisional": true },
+    "tra-tra-thao-moc-40": { "name": "Trà Thảo Mộc · Tuyển chọn", "note": "Mức giá tầm trung trong dòng thảo mộc.", "tags": ["tuyen-chon"], "provisional": true },
+    "tra-tra-thao-moc-35": { "name": "Trà Thảo Mộc · Quà biếu", "note": "Mức giá cao trong dòng thảo mộc, hợp để làm quà.", "tags": ["qua-tang"], "provisional": true }
+  },
+
+  "_promos_doc": "Giảm giá có chủ đích: { slug: { \"100g\": giá_gốc, \"200g\": giá_gốc } }. Giá gốc phải LỚN HƠN giá bán, build sẽ báo lỗi nếu không. Để trống = không sản phẩm nào đang giảm (dữ liệu gốc gạch giá ở cả 52 sản phẩm và gạch sai ở biến thể 200g/500g).",
+  "promos": {},
+
+  "newCategories": [
+    { "slug": "dung-thu", "name": "Dùng thử" },
+    { "slug": "qua-tang", "name": "Hộp quà" }
+  ],
+
+  "_new_doc": "Sản phẩm mới. Toàn bộ là BẢN NHÁP: giá, khối lượng, nội dung hộp, ảnh (đang dùng ảnh có sẵn) và tồn kho chưa được xác nhận. Giá tính theo giá/100g của các trà Hằng ngày cộng phí hộp/thiệp ước lượng.",
+  "newProducts": [
+    {
+      "slug": "hop-kham-pha-4-vi",
+      "name": "Hộp khám phá 4 vị",
+      "categoryId": "dung-thu",
+      "shortDescription": "Bốn gói trà 20g: Shan Tuyết, trà xanh, ô long, trà sen. Mỗi gói pha được khoảng 2–4 lần, đủ để biết mình hợp vị nào trước khi mua gói lớn.",
+      "price": 179000,
+      "images": ["/banner/hieu-ve-tra.jpg"],
+      "weights": [{ "weight": "1 hộp", "price": 179000 }],
+      "specifications": [
+        { "label": "Bên trong", "value": "4 gói x 20g: Shan Tuyết · Hằng ngày, Trà Xanh Tân Cương · Hằng ngày, Trà Ô Long · Hằng ngày, Trà Sen · Hằng ngày" },
+        { "label": "Thành phần", "value": "trà tự nhiên" },
+        { "label": "Bảo quản", "value": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp" }
+      ],
+      "tags": ["dung-thu", "moi-uong-tra", "genz", "qua-tang"],
+      "provisional": true
+    },
+    {
+      "slug": "goi-thu-o-long",
+      "name": "Gói thử Ô Long 20g",
+      "categoryId": "dung-thu",
+      "shortDescription": "Gói trà ô long 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, uống nóng hoặc ủ lạnh.",
+      "price": 49000,
+      "images": ["/san-pham-noi-bat/o-long.jpg"],
+      "weights": [{ "weight": "20g", "price": 49000 }],
+      "brewFrom": "tra-tra-o-long-21",
+      "tags": ["dung-thu", "moi-uong-tra", "genz", "cold-brew"],
+      "provisional": true
+    },
+    {
+      "slug": "goi-thu-tra-xanh",
+      "name": "Gói thử Trà Xanh 20g",
+      "categoryId": "dung-thu",
+      "shortDescription": "Gói trà xanh 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hợp uống lúc làm việc.",
+      "price": 45000,
+      "images": ["/san-pham-noi-bat/tra-lai.jpg"],
+      "weights": [{ "weight": "20g", "price": 45000 }],
+      "brewFrom": "tra-tra-xanh-11",
+      "tags": ["dung-thu", "moi-uong-tra", "genz"],
+      "provisional": true
+    },
+    {
+      "slug": "goi-thu-shan-tuyet",
+      "name": "Gói thử Shan Tuyết 20g",
+      "categoryId": "dung-thu",
+      "shortDescription": "Gói trà Shan Tuyết 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, vị đậm, hậu ngọt.",
+      "price": 45000,
+      "images": ["/san-pham-noi-bat/co-thu.jpg"],
+      "weights": [{ "weight": "20g", "price": 45000 }],
+      "brewFrom": "tra-tra-shan-tuyet-6",
+      "tags": ["dung-thu", "moi-uong-tra"],
+      "provisional": true
+    },
+    {
+      "slug": "goi-thu-tra-sen",
+      "name": "Gói thử Trà Sen 20g",
+      "categoryId": "dung-thu",
+      "shortDescription": "Gói trà sen 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hương sen thanh nhẹ.",
+      "price": 55000,
+      "images": ["/san-pham-noi-bat/sen-tay-ho.jpeg"],
+      "weights": [{ "weight": "20g", "price": 55000 }],
+      "brewFrom": "tra-tra-sen-33",
+      "tags": ["dung-thu", "moi-uong-tra"],
+      "provisional": true
+    },
+    {
+      "slug": "hop-qua-tang-ban",
+      "name": "Hộp quà Tặng bạn",
+      "categoryId": "qua-tang",
+      "shortDescription": "Hộp nhỏ gồm hai gói trà 40g (ô long và trà xanh, hạng Hằng ngày) kèm thiệp lời nhắn. Gọn, dễ pha, hợp sinh nhật, tân gia, tốt nghiệp.",
+      "price": 199000,
+      "images": ["/banner/hieu-ve-tra.jpg"],
+      "weights": [{ "weight": "1 hộp", "price": 199000 }],
+      "specifications": [
+        { "label": "Bên trong", "value": "Trà Ô Long · Hằng ngày 40g, Trà Xanh Tân Cương · Hằng ngày 40g, thiệp lời nhắn" },
+        { "label": "Dịp tặng", "value": "Sinh nhật, tân gia, tốt nghiệp, cảm ơn" },
+        { "label": "Bảo quản", "value": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp" }
+      ],
+      "tags": ["qua-tang", "qua-tet", "gift", "hop-qua"],
+      "featured": true,
+      "provisional": true
+    },
+    {
+      "slug": "hop-qua-tang-nguoi-thuong",
+      "name": "Hộp quà Tặng người thương",
+      "categoryId": "qua-tang",
+      "shortDescription": "Ba gói trà 50g (ô long, trà sen, trà xanh, hạng Hằng ngày) trong hộp quà, kèm thiệp lời nhắn. Nhẹ nhàng, hợp tặng người yêu hoặc đồng nghiệp.",
+      "price": 399000,
+      "images": ["/banner/hieu-ve-tra.jpg"],
+      "weights": [{ "weight": "1 hộp", "price": 399000 }],
+      "specifications": [
+        { "label": "Bên trong", "value": "Trà Ô Long · Hằng ngày 50g, Trà Sen · Hằng ngày 50g, Trà Xanh Tân Cương · Hằng ngày 50g, thiệp lời nhắn" },
+        { "label": "Dịp tặng", "value": "Kỷ niệm, cảm ơn, tặng đồng nghiệp, đầu năm" },
+        { "label": "Bảo quản", "value": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp" }
+      ],
+      "tags": ["qua-tang", "qua-tet", "gift", "hop-qua"],
+      "provisional": true
+    },
+    {
+      "slug": "hop-qua-bieu-bo-me",
+      "name": "Hộp quà Biếu bố mẹ",
+      "categoryId": "qua-tang",
+      "shortDescription": "Một gói Shan Tuyết Tuyển chọn 100g và một gói Trà Sen Quà biếu 50g trong hộp cứng, kèm thiệp lời nhắn. Các vị quen, dễ cất, dễ dùng cho bố mẹ, ông bà.",
+      "price": 699000,
+      "images": ["/banner/hieu-ve-tra.jpg"],
+      "weights": [{ "weight": "1 hộp", "price": 699000 }],
+      "specifications": [
+        { "label": "Bên trong", "value": "Shan Tuyết Cổ Thụ · Tuyển chọn 100g, Trà Sen · Quà biếu 50g, thiệp lời nhắn" },
+        { "label": "Dịp tặng", "value": "Biếu bố mẹ, ông bà, Tết, mừng thọ" },
+        { "label": "Bảo quản", "value": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp" }
+      ],
+      "tags": ["qua-tang", "qua-tet", "gift", "hop-qua"],
+      "featured": true,
+      "provisional": true
+    }
+  ]
+}

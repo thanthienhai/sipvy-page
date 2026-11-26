@@ -20,8 +20,8 @@ interface NewsletterSectionProps {
 /** Shared newsletter conversion section for marketing/editorial routes. */
 export default function NewsletterSection({
   className,
-  title = "Nhận cảm hứng trà mỗi tuần",
-  description = "Cẩm nang pha trà, câu chuyện vùng trà và ưu đãi chọn lọc từ SIPVY.",
+  title = "Nhận cảm hứng trà qua email",
+  description = "Cẩm nang pha trà, câu chuyện vùng trà và tin mới từ SIPVY.",
   source,
   icon,
   showConsent = true,
@@ -38,7 +38,7 @@ export default function NewsletterSection({
           </div>
           {showConsent && (
             <p className="mt-4 text-xs text-stone-600">
-              Email chỉ dùng để gửi ưu đãi khi bạn chọn đồng ý. Đọc{" "}
+              Email chỉ dùng để gửi tin từ SIPVY khi bạn chọn đồng ý. Đọc{" "}
               <Link href="/chinh-sach-bao-mat" className="text-green-800 underline-offset-2 hover:underline">
                 Chính sách bảo mật
               </Link>{" "}

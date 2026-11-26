@@ -21,9 +21,19 @@ export interface Product {
   reviews: ProductReview[]
   relatedProducts: string[]
   tags: string[]
+  /** Gam trà cho một lần pha (để tính giá mỗi lần pha); trống với hộp quà. */
+  servingGrams?: number
+  /** Hồ sơ vị ngắn theo dòng trà (chữ trung tính, không công dụng sức khoẻ). */
+  profile?: ProductProfile
   featured: boolean
   createdAt: string
   updatedAt: string
+}
+
+export interface ProductProfile {
+  taste: string
+  serve: string
+  caffeine: string
 }
 
 export interface ProductImage {

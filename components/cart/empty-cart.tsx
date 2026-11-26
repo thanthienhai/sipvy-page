@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ShoppingBag, ArrowRight, Heart, Star } from 'lucide-react'
+import { ShoppingBag, ArrowRight, Heart, Star, Leaf, Coffee, Flower2, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -7,28 +7,28 @@ import { Card, CardContent } from '@/components/ui/card'
 export default function EmptyCart() {
   const featuredCategories = [
     {
-      name: 'Trà Cổ Thụ',
-      description: 'Hương vị đậm đà từ những cây trà hàng trăm năm tuổi',
-      href: '/san-pham?category=tra-co-thu',
-      icon: '🌿'
+      name: 'Trà Shan Tuyết',
+      description: 'Vị đậm, hậu ngọt, dễ pha một ấm hay một bình lớn',
+      href: '/san-pham?category=tra-shan-tuyet',
+      icon: Leaf
     },
     {
-      name: 'Trà Oolong',
-      description: 'Trà bán lên men với hương vị độc đáo',
-      href: '/san-pham?category=tra-oolong',
-      icon: '🍃'
+      name: 'Trà Ô Long',
+      description: 'Hương hoa cỏ nhẹ, vị ngọt dịu',
+      href: '/san-pham?category=tra-o-long',
+      icon: Coffee
     },
     {
       name: 'Trà Sen',
-      description: 'Hương thơm tinh tế của hoa sen Tây Hồ',
+      description: 'Hương sen thanh nhẹ, hợp uống buổi chiều',
       href: '/san-pham?category=tra-sen',
-      icon: '🪷'
+      icon: Flower2
     },
     {
       name: 'Trà cho người trẻ',
       description: 'Hương vị hiện đại cho thế hệ trẻ',
       href: '/tra-cho-genz',
-      icon: '🧋'
+      icon: Sparkles
     }
   ]
 
@@ -74,7 +74,7 @@ export default function EmptyCart() {
             <Link key={category.name} href={category.href}>
               <Card className="h-full hover:shadow-md transition-shadow border-green-200 hover:border-green-300">
                 <CardContent className="p-6 text-center">
-                  <div className="text-3xl mb-3">{category.icon}</div>
+                  <category.icon className="mx-auto mb-3 h-8 w-8 text-green-700" aria-hidden="true" />
                   <h4 className="font-medium text-green-900 mb-2">{category.name}</h4>
                   <p className="text-sm text-gray-600">{category.description}</p>
                 </CardContent>
@@ -95,9 +95,9 @@ export default function EmptyCart() {
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-3">
               <Star className="w-6 h-6 text-green-600" />
             </div>
-            <h4 className="font-medium text-green-900 mb-1">Chọn lọc từ vùng trà Việt</h4>
+            <h4 className="font-medium text-green-900 mb-1">Thông tin rõ ràng</h4>
             <p className="text-gray-600 text-center">
-              Trà được chọn lọc kỹ lưỡng từ những vùng trồng trà nổi tiếng
+              Mỗi sản phẩm ghi xuất xứ, thành phần, cách bảo quản và hướng dẫn pha
             </p>
           </div>
           
@@ -105,9 +105,9 @@ export default function EmptyCart() {
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-3">
               <ShoppingBag className="w-6 h-6 text-green-600" />
             </div>
-            <h4 className="font-medium text-green-900 mb-1">Giao hàng nhanh</h4>
+            <h4 className="font-medium text-green-900 mb-1">Giao toàn quốc</h4>
             <p className="text-gray-600 text-center">
-              Phí vận chuyển được tính và hiển thị khi thanh toán
+              Dự kiến 2–5 ngày làm việc sau khi xác nhận đơn. Miễn phí vận chuyển từ 500.000₫
             </p>
           </div>
           
@@ -115,9 +115,9 @@ export default function EmptyCart() {
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-3">
               <Heart className="w-6 h-6 text-green-600" />
             </div>
-            <h4 className="font-medium text-green-900 mb-1">Hỗ trợ tận tâm</h4>
+            <h4 className="font-medium text-green-900 mb-1">Hỗ trợ khi cần</h4>
             <p className="text-gray-600 text-center">
-              Đội ngũ tư vấn chuyên nghiệp, hỗ trợ 24/7
+              Hỗ trợ 8:00 - 22:00 (thứ 2 - thứ 7), 9:00 - 18:00 (Chủ nhật)
             </p>
           </div>
         </div>

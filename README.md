@@ -2,7 +2,7 @@
 
 Bản **trang tĩnh** của cửa hàng SIPVY, triển khai trên **GitHub Pages**. Giao diện lấy từ hệ thống SIPVY (Next.js) nhưng không có máy chủ hay cơ sở dữ liệu:
 
-- Sản phẩm đọc từ file JSON, dựng thành HTML lúc build (52 sản phẩm, mỗi sản phẩm một trang).
+- Sản phẩm đọc từ file JSON, dựng thành HTML lúc build (danh mục chủ đích ở `data/catalog.json`, dựng từ `data/seed-data.json` bằng `npm run build:data`; mỗi sản phẩm một trang).
 - Giỏ hàng lưu trong trình duyệt (`localStorage`).
 - **Đặt hàng / Liên hệ / Đăng ký nhận tin** gửi qua **Google Apps Script** và ghi vào **Google Sheet**.
 - Không có thanh toán online, tài khoản, admin, tồn kho tự động. SIPVY gọi hoặc nhắn xác nhận từng đơn.
@@ -61,10 +61,13 @@ Lưu ý kỹ thuật: trình duyệt gửi bằng `fetch(..., { mode: "no-cors" 
 
 | Muốn đổi | Sửa ở đâu |
 |---|---|
-| Sản phẩm, giá, danh mục | `data/seed-data.json`, rồi `npm run build:data` (tạo `data/products.json`) |
+| Chọn sản phẩm hiển thị, tên, thẻ, nổi bật, giảm giá, sản phẩm mới (gói thử, hộp quà) | `data/catalog.json`, rồi `npm run build:data` (tạo `data/products.json`) |
+| Giá và dữ liệu gốc của trà | `data/seed-data.json`, rồi `npm run build:data` |
 | Ảnh sản phẩm | Bỏ ảnh vào `public/products/`, sửa `images` thành `"/products/ten-anh.jpg"` |
-| Sản phẩm nổi bật | `scripts/build-data.mjs` (hiện lấy 2 sản phẩm đầu mỗi nhóm trà) |
-| Hotline, email, giờ hỗ trợ | `lib/site-config.ts` |
+| Sản phẩm nổi bật | trường `featured` trong `data/catalog.json` |
+| Hotline, email, giờ hỗ trợ, link Messenger/Zalo, thông tin pháp nhân | `lib/site-config.ts` (`SITE_CONTACT`, `SITE_CHANNELS`, `SITE_LEGAL`) |
+| Ảnh sản phẩm nhiều cỡ (WebP) | thêm ảnh vào `scripts/make-responsive-images.py` rồi chạy `python scripts/make-responsive-images.py` |
+| Sự kiện đo lường và chỉ số | `docs/do-luong.md` |
 | Chính sách, điều khoản | `app/chinh-sach-*/page.tsx`, `app/dieu-khoan/page.tsx` |
 | Phí giao hàng | `lib/shipping.ts` (30.000₫, miễn phí từ 500.000₫) |
 

@@ -86,7 +86,7 @@ export default function PolicyPage({
         title={title}
         description={description}
         meta={
-          <ul className="flex flex-wrap gap-2 text-[13px] text-stone-700">
+          <ul className="flex flex-wrap gap-2 text-sm text-stone-700">
             <li className="rounded-full border border-stone-200 bg-white px-3 py-1.5">Phiên bản 1.0</li>
             <li className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
               Hiệu lực: <time dateTime="2026-10-06">{effectiveDate}</time>
@@ -120,7 +120,7 @@ export default function PolicyPage({
 
       <StorefrontContainer className="grid gap-8 pt-12 md:pt-14 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="Mục lục" className="h-fit lg:sticky lg:top-24">
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-stone-500">Mục lục</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.08em] text-stone-500">Mục lục</p>
           <ol className="flex flex-col border-l-2 border-stone-200">
             {sections.map((section, index) => (
               <li key={section.title}>
@@ -138,7 +138,7 @@ export default function PolicyPage({
         <div className="storefront-readable max-w-3xl space-y-10">
           {sections.map((section, index) => (
             <section key={section.title} id={sectionId(index)} aria-labelledby={`${sectionId(index)}-h`} className="scroll-mt-24">
-              <p className="text-[13px] font-bold text-green-700" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+              <p className="text-sm font-bold text-green-700" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
               <h2 id={`${sectionId(index)}-h`} className="mt-1 text-2xl font-semibold tracking-tight text-stone-950">{section.title}</h2>
               {section.lead && <div className="mt-4">{section.lead}</div>}
               {section.paragraphs?.map((paragraph, i) => (
@@ -175,7 +175,7 @@ export default function PolicyPage({
                 >
                   <span>
                     <span className="block font-semibold text-stone-950">{policy.title}</span>
-                    <span className="mt-1 block text-[13px] text-stone-500">{policy.summary}</span>
+                    <span className="mt-1 block text-sm text-stone-500">{policy.summary}</span>
                   </span>
                   <ArrowRight className="h-[18px] w-[18px] shrink-0 text-green-800 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>

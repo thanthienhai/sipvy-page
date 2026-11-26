@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <div className="rounded-2xl bg-stone-50 p-5">
             <h3 className="text-[15px] font-semibold text-stone-950">Chúng tôi có thể thu thập</h3>
-            <ul className="mt-3.5 flex flex-wrap gap-1.5 text-[13px] text-stone-700">
+            <ul className="mt-3.5 flex flex-wrap gap-1.5 text-sm text-stone-700">
               {COLLECTED.map((item) => <li key={item} className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5">{item}</li>)}
             </ul>
           </div>
@@ -54,10 +54,10 @@ export default function PrivacyPolicyPage() {
           </div>
           <div className="rounded-2xl bg-amber-50 p-5">
             <h3 className="text-[15px] font-semibold text-amber-950">Chỉ chia sẻ với</h3>
-            <ul className="mt-3.5 flex flex-wrap gap-1.5 text-[13px] text-amber-900">
+            <ul className="mt-3.5 flex flex-wrap gap-1.5 text-sm text-amber-900">
               {SHARED_WITH.map((item) => <li key={item} className="rounded-lg border border-amber-200 bg-white px-2.5 py-1.5">{item}</li>)}
             </ul>
-            <p className="mt-3 text-[13px] leading-5 text-amber-800">Các bên này phải bảo mật và chỉ dùng dữ liệu cho mục đích đã thoả thuận.</p>
+            <p className="mt-3 text-sm leading-5 text-amber-800">Các bên này phải bảo mật và chỉ dùng dữ liệu cho mục đích đã thoả thuận.</p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-green-950 p-5 text-white">

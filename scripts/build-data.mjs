@@ -3,6 +3,8 @@
 import { readFileSync, writeFileSync } from "node:fs"
 
 const seed = JSON.parse(readFileSync(new URL("../data/seed-data.json", import.meta.url), "utf8"))
+// Danh mục chủ đích (chọn, đặt tên, gắn thẻ, thêm sản phẩm mới): xem data/catalog.json.
+const catalog = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"))
 const NOW = "2026-01-01T00:00:00.000Z"
 
 // Ảnh trong dữ liệu seed gốc là ảnh Unsplash mẫu: phần lớn đã chết (404), phần còn sống thì sai chủ đề
@@ -36,7 +38,7 @@ const cleanName = (name) =>
     .trim()
 
 const DESCRIPTION_BY_CATEGORY = {
-  "tra-shan-tuyet": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Vị đậm, hậu ngọt, dễ pha một ấm hay một bình lớn.",
+  "tra-shan-tuyet": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Hậu ngọt, dễ pha một ấm hay một bình lớn.",
   "tra-xanh": "Trà xanh Tân Cương Thái Nguyên với hương cốm non, vị chát nhẹ và hậu ngọt. Pha nhanh, hợp uống lúc làm việc.",
   "tra-o-long": "Trà Ô Long lên men bán phần, hương hoa cỏ nhẹ và vị ngọt dịu. Uống nóng hay ủ lạnh đều hợp.",
   "tra-sen": "Trà Sen ướp thủ công với hoa sen tươi, hương sen thanh nhẹ. Một món trà Việt dễ uống cho buổi chiều.",
@@ -50,12 +52,63 @@ const cleanDescription = (text, categoryId) =>
     .replace(nfc("Bộ chén tống cao cấp"), nfc("Bộ chén tống"))
     .replace(nfc("chế tác thủ công tinh xảo"), nfc("chế tác thủ công"))
     .trim()
+// Thảo mộc: dữ liệu gốc ghi "Thành phần: trà tự nhiên", mâu thuẫn với mô tả "không chứa lá trà"; bỏ dòng này tới khi có thành phần thật.
+const isHerbalComposition = (categoryId, spec) => categoryId === "tra-thao-moc" && spec.label === "Thành phần"
 const cleanSpec = (spec) => ({ ...spec, value: nfc(spec.value).replace(/^100%\s+/, "").replace(nfc("Gốm sứ cao cấp/Tử sa"), nfc("Gốm sứ / Tử sa")) })
 
-const categories = seed.categories.map((c) => ({ id: c.slug, name: c.name, slug: c.slug }))
+// ---- Chọn và chỉnh sản phẩm theo data/catalog.json
+const keep = new Set(catalog.keep ?? [])
+const bySlug = Object.fromEntries(seed.products.map((p) => [p.slug, p]))
+
+// Sản phẩm gốc: chỉ giữ slug trong `keep` (nếu keep rỗng thì giữ hết); bỏ giá gạch của dữ liệu gốc
+// (gạch ở 52/52 sản phẩm, sai ở biến thể 200g/500g). Giảm giá chỉ lấy từ `promos`.
+const keepOrder = [...keep]
+const byKeepOrder = (a, b) => keepOrder.indexOf(a.slug) - keepOrder.indexOf(b.slug)
+const curated = seed.products
+  .filter((p) => keep.size === 0 || keep.has(p.slug))
+  .sort(keep.size === 0 ? () => 0 : byKeepOrder)
+  .map((p) => {
+    const o = catalog.overrides?.[p.slug] ?? {}
+    const promo = catalog.promos?.[p.slug] ?? {}
+    const weights = (p.weights ?? []).map((w) => ({ ...w, originalPrice: promo[w.weight] }))
+    return {
+      ...p,
+      ...(o.name ? { name: o.name } : {}),
+      originalPrice: weights[0]?.originalPrice,
+      weights,
+      _note: o.note,
+      _tags: o.tags,
+      _featured: o.featured,
+      _provisional: o.provisional,
+      _serving: o.servingGrams,
+      _profile: o.profile,
+    }
+  })
+
+// Sản phẩm mới (gói thử, hộp quà). `brewFrom`: mượn hướng dẫn pha và thông số của một sản phẩm gốc.
+const added = (catalog.newProducts ?? []).map((n) => {
+  const ref = n.brewFrom ? bySlug[n.brewFrom] : undefined
+  return {
+    ...n,
+    specifications: n.specifications ?? ref?.specifications ?? [],
+    brewingInstructions: n.brewingInstructions ?? ref?.brewingInstructions ?? [],
+    _profileCategory: ref?.categoryId,
+    _tags: n.tags,
+    _featured: n.featured,
+    _provisional: n.provisional,
+  }
+})
+
+const GIFT_CATEGORIES = new Set(["qua-tang"])
+const sourceProducts = [...added, ...curated]
+const usedCategories = new Set(sourceProducts.map((p) => p.categoryId))
+// Danh mục mới (Dùng thử, Hộp quà) đứng đầu để bộ lọc ở trang sản phẩm hiện chúng trước.
+const categories = [...(catalog.newCategories ?? []), ...seed.categories]
+  .filter((c) => usedCategories.has(c.slug))
+  .map((c) => ({ id: c.slug, name: c.name, slug: c.slug }))
 const catBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]))
 
-const products = seed.products.map((p) => {
+const products = sourceProducts.map((p) => {
   const weights = p.weights?.length ? p.weights : [{ weight: "default", price: p.price }]
   const variants = weights.map((w, i) => ({
     id: `${p.slug}:${i}`,
@@ -73,8 +126,8 @@ const products = seed.products.map((p) => {
     id: p.slug,
     name: cleanName(p.name),
     slug: p.slug,
-    description: cleanDescription(p.shortDescription, p.categoryId),
-    shortDescription: cleanDescription(p.shortDescription, p.categoryId),
+    description: [cleanDescription(p.shortDescription, p.categoryId), p._note].filter(Boolean).join(" "),
+    shortDescription: [cleanDescription(p.shortDescription, p.categoryId), p._note].filter(Boolean).join(" "),
     price: Math.min(...variants.map((v) => v.price)),
     originalPrice: p.originalPrice,
     origin: spec(["Xuất xứ"]),
@@ -91,24 +144,66 @@ const products = seed.products.map((p) => {
     variants,
     inStock: true,
     stockQuantity: 100,
-    specifications: (p.specifications ?? []).map(cleanSpec),
+    specifications: (p.specifications ?? []).filter((s) => !isHerbalComposition(p.categoryId, s)).map(cleanSpec),
     brewingInstructions: p.brewingInstructions ?? [],
     reviews: [],
     relatedProducts: [],
-    tags: [],
-    featured: false,
+    tags: p._tags ?? [],
+    profile: GIFT_CATEGORIES.has(p.categoryId) || p.brewFrom === undefined && p.categoryId === "dung-thu" ? undefined : (p._profile ?? catalog.categoryProfiles?.[p._profileCategory ?? p.categoryId]),
+    servingGrams: catalog.servingGrams && !GIFT_CATEGORIES.has(p.categoryId) ? (p._serving ?? catalog.servingGrams) : undefined,
+    featured: Boolean(p._featured),
     createdAt: NOW,
     updatedAt: NOW,
   }
 })
 
-// "Nổi bật" cố định (không random): 2 sản phẩm đầu của mỗi nhóm trà, bỏ phụ kiện.
-const seen = {}
-for (const p of products) {
-  if (p.category.slug === "phu-kien-tra") continue
-  seen[p.category.slug] = (seen[p.category.slug] ?? 0) + 1
-  if (seen[p.category.slug] <= 2) p.featured = true
+// "Nổi bật": lấy từ data/catalog.json. Nếu catalog chưa đánh dấu cái nào thì rơi về cách cũ
+// (2 sản phẩm đầu của mỗi nhóm trà, bỏ phụ kiện).
+if (!products.some((p) => p.featured)) {
+  const seen = {}
+  for (const p of products) {
+    if (p.category.slug === "phu-kien-tra") continue
+    seen[p.category.slug] = (seen[p.category.slug] ?? 0) + 1
+    if (seen[p.category.slug] <= 2) p.featured = true
+  }
 }
 
-writeFileSync(new URL("../data/products.json", import.meta.url), JSON.stringify({ categories, products }, null, 2))
+// ---- Kiểm tra dữ liệu: giá gạch phải lớn hơn giá bán, slug không trùng.
+const problems = []
+const slugs = new Set()
+for (const p of products) {
+  if (slugs.has(p.slug)) problems.push(`slug trùng: ${p.slug}`)
+  slugs.add(p.slug)
+  for (const v of p.variants) {
+    if (v.originalPrice != null && v.originalPrice <= v.price) {
+      problems.push(`${p.slug} (${v.weight}): giá gạch ${v.originalPrice} không lớn hơn giá bán ${v.price}`)
+    }
+  }
+}
+if (problems.length) {
+  console.error("LỖI dữ liệu:\n- " + problems.join("\n- "))
+  process.exit(1)
+}
+
+// ---- Chuyển hướng cho trang sản phẩm cũ đã ẩn: về sản phẩm cùng dòng có giá gần nhất, hoặc /san-pham.
+// (Trang tĩnh không có máy chủ nên mỗi slug cũ được dựng thành một trang nhỏ tự chuyển hướng.)
+const redirects = {}
+for (const old of seed.products) {
+  if (slugs.has(old.slug)) continue
+  const oldPrice = old.weights?.[0]?.price ?? old.price
+  const sameLine = products
+    .filter((p) => p.category.slug === old.categoryId)
+    .sort((a, b) => Math.abs(a.price - oldPrice) - Math.abs(b.price - oldPrice))
+  redirects[old.slug] = sameLine[0]?.slug ?? null
+}
+
+writeFileSync(new URL("../data/products.json", import.meta.url), JSON.stringify({ categories, products, redirects }, null, 2))
 console.log(`OK: ${categories.length} danh mục, ${products.length} sản phẩm, ${products.filter((p) => p.featured).length} nổi bật`)
+
+const provisional = sourceProducts.filter((p) => p._provisional)
+if (provisional.length) {
+  console.warn(
+    `CẢNH BÁO: ${provisional.length}/${products.length} sản phẩm đang dùng giá trị TẠM (tên, giá, nội dung hộp, ảnh). ` +
+      `Chủ shop cần xác nhận trước khi bán: xem docs/giai-doan-0-quyet-dinh.md`,
+  )
+}

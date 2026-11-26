@@ -30,9 +30,22 @@ export const PRICE_RANGES: ReadonlyArray<{ id: string; label: string; min: numbe
   { id: "500000-99999999", label: "Từ 500.000₫ trở lên", min: 500000 },
 ]
 
+/** Lọc nhanh theo nhu cầu; `id` trùng với thẻ (`tags`) trong dữ liệu sản phẩm. */
+export const NEED_FILTERS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: "moi-uong-tra", label: "Mới uống trà" },
+  { id: "hang-ngay", label: "Uống mỗi ngày" },
+  { id: "qua-tang", label: "Làm quà" },
+  { id: "cold-brew", label: "Pha lạnh" },
+]
+
+export function findNeed(id: string | undefined) {
+  return id ? NEED_FILTERS.find((need) => need.id === id) : undefined
+}
+
 export interface ProductListQuery {
   search?: string
   category?: string
+  need?: string
   sort: ProductSort
   price?: string
   page: number
@@ -91,12 +104,14 @@ export function parseProductListQuery(raw: RawQuery): ProductListQuery {
   const categoryRaw = firstValue(raw, "category")?.trim()
   const sortRaw = firstValue(raw, "sort")
   const priceRaw = firstValue(raw, "price")
+  const needRaw = firstValue(raw, "need")?.trim()
 
   return {
     search,
     category: categoryRaw && CATEGORY_SLUG.test(categoryRaw) ? categoryRaw : undefined,
     sort: isProductSort(sortRaw) ? sortRaw : DEFAULT_SORT,
     price: findPriceRange(priceRaw)?.id,
+    need: findNeed(needRaw)?.id,
     page: parsePositiveInt(firstValue(raw, "page"), 1),
   }
 }
@@ -108,6 +123,7 @@ export function parseProductListQuery(raw: RawQuery): ProductListQuery {
 export function serializeListQuery(query: Partial<ProductListQuery>): string {
   const entries: Array<[string, string]> = []
   if (query.category) entries.push(["category", query.category])
+  if (query.need) entries.push(["need", query.need])
   if (query.page && query.page > 1) entries.push(["page", String(Math.floor(query.page))])
   if (query.price) entries.push(["price", query.price])
   if (query.search) entries.push(["search", query.search])
@@ -136,8 +152,10 @@ export function buildListUrl(query: Partial<ProductListQuery>): string {
 /** Normalise a `/san-pham?...` URL; anything that is not a catalog URL collapses to `/san-pham`. */
 export function normalizeListUrl(url: string | null | undefined): string {
   if (!url) return LIST_PATH
-  if (url !== LIST_PATH && !url.startsWith(`${LIST_PATH}?`)) return LIST_PATH
   const queryStart = url.indexOf("?")
+  // Bỏ "/" cuối (trailingSlash) rồi so đuôi, để "/san-pham/" và "/<basePath>/san-pham/" cũng là trang danh mục.
+  const path = (queryStart === -1 ? url : url.slice(0, queryStart)).replace(/\/+$/, "")
+  if (path !== LIST_PATH && !path.endsWith(LIST_PATH)) return LIST_PATH
   const query = queryStart === -1 ? "" : url.slice(queryStart + 1)
   const serialized = normalizeListQuery(query)
   return serialized ? `${LIST_PATH}?${serialized}` : LIST_PATH

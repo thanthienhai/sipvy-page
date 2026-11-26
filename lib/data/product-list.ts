@@ -1,4 +1,5 @@
 import { getProducts, getCategories } from "@/lib/data/products"
+import { productHighlights, productPerServing } from "@/lib/product-labels"
 import { findPriceRange, priceInRange, type ProductListQuery } from "@/lib/product-query"
 
 export interface ProductListItem {
@@ -13,6 +14,10 @@ export interface ProductListItem {
   maxPrice: number
   originalPrice: number | null
   inStock: boolean
+  highlights: string[]
+  tags: string[]
+  /** Giá ước tính mỗi lần pha (₫), null nếu không tính được. */
+  perServing: number | null
 }
 
 /** Bỏ dấu + hạ chữ thường để tìm "tra xanh" ra "Trà Xanh". */
@@ -42,12 +47,16 @@ export function listAllProducts(query: ProductListQuery): ProductListItem[] {
         maxPrice: p.weight.reduce((max, v) => Math.max(max, v.price), p.price),
         originalPrice: p.originalPrice ?? null,
         inStock: p.inStock,
+        highlights: productHighlights(p.tags),
+        tags: p.tags,
+        perServing: productPerServing(p),
       } satisfies ProductListItem,
       haystack: fold(`${p.name} ${p.shortDescription} ${p.description}`),
       category: p.category.slug,
     }))
     .filter((row) => (!term || row.haystack.includes(term)) && (!query.category || row.category === query.category))
     .filter((row) => !range || priceInRange(row.item.price, range))
+    .filter((row) => !query.need || row.item.tags.includes(query.need))
 
   const byName = (a: ProductListItem, b: ProductListItem) => a.name.localeCompare(b.name, "vi")
   rows.sort((a, b) => {

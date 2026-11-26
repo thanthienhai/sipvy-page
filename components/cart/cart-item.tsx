@@ -114,7 +114,7 @@ export default function CartItem({ item }: CartItemProps) {
                 </h3>
               </Link>
               <p className="text-sm text-gray-500 mt-1">
-                {item.comboId ? 'Combo quà tặng' : `Khối lượng: ${item.weight}${item.boxType ? ` · ${item.boxType}` : ''}`}
+                {item.comboId ? 'Combo quà tặng' : `Khối lượng: ${item.weight}${item.boxType && item.boxType !== 'standard' ? ` · ${item.boxType}` : ''}`}
               </p>
               <div className="flex items-center gap-2 mt-2">
                 <span className="font-semibold text-green-800">

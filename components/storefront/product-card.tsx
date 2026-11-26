@@ -6,7 +6,7 @@ import { Star } from "lucide-react"
 import { ProductListLink } from "@/components/product/product-list-navigation"
 import PriceDisplay from "@/components/storefront/price-display"
 import StatusBadge, { stockStatus } from "@/components/storefront/status-badge"
-import { discountPercent } from "@/lib/format"
+import { discountPercent, formatVnd } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 /** Minimal shape shared by storefront products, Prisma rows and combos. */
@@ -25,6 +25,10 @@ export interface ProductCardData {
   featured?: boolean
   /** True when variants have different prices, so the card shows "Từ <price>". */
   priceFrom?: boolean
+  /** Nhãn vị/dịp ngắn ("Cho người mới", "Hợp pha lạnh"), tối đa vài nhãn. */
+  highlights?: string[]
+  /** Giá ước tính cho một lần pha (₫); hiện thành "~9.600₫/lần pha". */
+  perServing?: number | null
 }
 
 interface ProductCardProps {
@@ -76,6 +80,7 @@ export default function ProductCard({
 
   const linkProps = {
     href,
+    prefetch: false,
     className: cn(
       "group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2",
       className,
@@ -124,8 +129,29 @@ export default function ProductCard({
             {item.name}
           </h3>
           {item.description && <p className="mb-2 line-clamp-2 text-sm text-stone-600">{item.description}</p>}
+          {item.highlights && item.highlights.length > 0 && (
+            <ul className="mb-2 flex flex-wrap gap-1" aria-label="Phù hợp với">
+              {item.highlights.map((label) => (
+                <li
+                  key={label}
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 text-xs font-medium",
+                    amber ? "border-amber-200 bg-amber-50 text-amber-900" : "border-green-200 bg-green-50 text-green-900",
+                  )}
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-auto space-y-2 pt-2">
             <PriceDisplay price={item.price} originalPrice={item.originalPrice} from={item.priceFrom} tone={tone} />
+            {item.perServing ? (
+              <p className="text-xs text-stone-600">
+                <span aria-hidden="true">≈</span>
+                <span className="sr-only">Khoảng</span> {formatVnd(item.perServing)} mỗi lần pha
+              </p>
+            ) : null}
             {showStock && <StatusBadge kind="stock" status={stockKey} label={stockLabel} />}
           </div>
           {footer && <div className="mt-3">{footer}</div>}

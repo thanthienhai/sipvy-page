@@ -243,16 +243,25 @@
     z-index: 50;
   }
 
+  /* Nút chat nổi: góc dưới bên trái, cùng quy tắc né thanh mua/đặt hàng cố định như nút lên đầu trang. */
+  .floating-chat {
+    bottom: calc(var(--storefront-floating-action-gap) + env(safe-area-inset-bottom));
+    left: max(var(--storefront-gutter), env(safe-area-inset-left));
+    z-index: 50;
+  }
+
   /* Persistent mobile purchase/checkout bars occupy the bottom safe area. */
   @media (max-width: 767px) {
-    .storefront-shell:has(.storefront-bottom-bar) .floating-action {
-      bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    .storefront-shell:has(.storefront-bottom-bar) .floating-action,
+    .storefront-shell:has(.storefront-bottom-bar) .floating-chat {
+      bottom: calc(6.75rem + env(safe-area-inset-bottom));
     }
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {
-    .storefront-shell:has(.storefront-bottom-bar--cart) .floating-action {
-      bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    .storefront-shell:has(.storefront-bottom-bar--cart) .floating-action,
+    .storefront-shell:has(.storefront-bottom-bar--cart) .floating-chat {
+      bottom: calc(6.75rem + env(safe-area-inset-bottom));
     }
   }
 

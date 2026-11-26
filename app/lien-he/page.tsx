@@ -26,7 +26,7 @@ import SupportStatus from "@/components/storefront/support-status"
 export const metadata: Metadata = {
   title: "Liên hệ SIPVY | Hotline 0362 023 048",
   description:
-    "Liên hệ SIPVY: hotline 0362 023 048, email sipvy@sipvy.com. Hỗ trợ tư vấn sản phẩm, đơn hàng, hợp tác doanh nghiệp và quà tặng số lượng lớn.",
+    "Liên hệ SIPVY: hotline 0362 023 048, email sipvy@sipvy.com. Hỗ trợ tư vấn sản phẩm, đơn hàng và quà tặng.",
   alternates: { canonical: "/lien-he" },
   openGraph: {
     title: "Liên hệ SIPVY",
@@ -38,23 +38,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "SIPVY có giao hàng toàn quốc không?",
-    a: "Có, chúng tôi giao hàng đến tất cả tỉnh thành Việt Nam. Phí vận chuyển được tính và hiển thị tại bước thanh toán. Thời gian giao dự kiến 2–5 ngày làm việc, chi tiết xem tại Chính sách vận chuyển.",
+    a: "Có, chúng tôi giao hàng đến tất cả tỉnh thành Việt Nam. Phí vận chuyển dự kiến hiển thị trong giỏ hàng và được SIPVY xác nhận khi gọi xác nhận đơn. Thời gian giao dự kiến 2–5 ngày làm việc, chi tiết xem tại Chính sách vận chuyển.",
   },
   {
     q: "Làm sao biết trà của SIPVY là thật, không pha trộn?",
-    a: "Mọi sản phẩm SIPVY đều có tem chống giả, mã QR truy xuất nguồn gốc. Trà được chọn từ các vùng trà Việt Nam (Hà Giang, Mộc Châu, Bảo Lộc...).",
+    a: "Mỗi trang sản phẩm ghi xuất xứ, thành phần và cách bảo quản. Nếu nhận hàng sai loại hoặc có vấn đề về chất lượng, bạn chụp ảnh và báo SIPVY trong 7 ngày để được xử lý theo Chính sách đổi trả.",
   },
   {
-    q: "Tôi có thể đặt quà tặng doanh nghiệp với số lượng lớn không?",
-    a: "Có. Chúng tôi nhận đơn từ 50 hộp trở lên, hỗ trợ thiết kế hộp in logo, thiệp cá nhân hoá, giao hàng đến nhiều địa chỉ. Liên hệ hotline để được báo giá riêng trong 24h.",
+    q: "Tôi muốn đặt nhiều hộp quà cùng lúc thì làm sao?",
+    a: "Bạn tăng số lượng trong giỏ hàng, hoặc nhắn SIPVY số lượng, dịp tặng và ngân sách để được tư vấn. Hiện mỗi đơn giao tới một địa chỉ; cần giao nhiều nơi thì bạn đặt thành nhiều đơn.",
   },
   {
     q: "Chính sách đổi trả như thế nào?",
-    a: "Đổi trả miễn phí trong 7 ngày nếu sản phẩm có lỗi do nhà sản xuất (móp hộp, hỏng tem, sai sản phẩm). Sản phẩm phải còn nguyên seal, chưa qua sử dụng.",
+    a: "Bạn gửi yêu cầu trong 7 ngày kể từ khi nhận hàng nếu sản phẩm lỗi, hư hỏng do vận chuyển hoặc giao sai; khi lỗi thuộc về SIPVY, phí gửi lại do SIPVY chịu. Sản phẩm đã mở hộp hoặc dùng thử thường không áp dụng. Chi tiết ở Chính sách đổi trả.",
   },
   {
     q: "SIPVY có cửa hàng trực tiếp không?",
-    a: "Hiện tại chúng tôi chỉ bán online và đang xây dựng cửa hàng trải nghiệm đầu tiên tại Hà Nội. Bạn có thể đặt hẹn tham quan kho/xưởng tại Bắc Ninh qua hotline.",
+    a: "Hiện SIPVY chỉ bán online: bạn đặt hàng trên website, SIPVY gọi hoặc nhắn xác nhận rồi giao toàn quốc. Cần hỏi thêm, bạn gọi hotline hoặc nhắn qua Messenger.",
   },
   {
     q: "Đặt hàng trên website như thế nào?",
@@ -62,14 +62,13 @@ const FAQ = [
   },
 ]
 
-const CONTACT_CHANNELS = [
+const CONTACT_CHANNELS: { icon: typeof MessageCircle; title: string; description: string; cta: string; href: string; badge?: string }[] = [
   {
     icon: MessageCircle,
-    title: "Messenger / Zalo",
+    title: "Messenger",
     description: "Hỏi nhanh về sản phẩm, tồn kho, đơn hàng.",
     cta: "Nhắn tin ngay",
     href: "https://m.me/sipvy",
-    badge: "Nhanh nhất",
   },
   {
     icon: Phone,
@@ -81,7 +80,7 @@ const CONTACT_CHANNELS = [
   {
     icon: Mail,
     title: SITE_CONTACT.email,
-    description: "Báo giá doanh nghiệp, hợp tác, gửi hồ sơ. Phản hồi trong 24h.",
+    description: "Hợp tác, góp ý, gửi hồ sơ. Phản hồi trong giờ hỗ trợ.",
     cta: "Gửi email",
     href: `mailto:${SITE_CONTACT.email}`,
   },
@@ -104,11 +103,11 @@ export default function ContactPage() {
         breadcrumbs={[{ href: "/", label: "Trang chủ" }, { label: "Liên hệ" }]}
         eyebrow="Trung tâm hỗ trợ"
         title="Liên hệ với SIPVY"
-        description="Hỏi về sản phẩm, theo dõi đơn hàng hay đặt quà tặng doanh nghiệp — chọn kênh tiện nhất, SIPVY phản hồi bạn sớm nhất có thể."
+        description="Hỏi về sản phẩm, theo dõi đơn hàng hay chọn quà tặng — chọn kênh tiện nhất, SIPVY phản hồi bạn sớm nhất có thể."
         actions={
           <aside aria-label="Tình trạng hỗ trợ" className="w-full rounded-3xl border border-stone-200 bg-white p-6 lg:w-[360px]">
             <SupportStatus />
-            <p className="mt-4 text-[13px] text-stone-500">Hotline</p>
+            <p className="mt-4 text-sm text-stone-500">Hotline</p>
             <p className="mt-0.5 text-3xl font-bold tracking-tight text-stone-950">{SITE_CONTACT.hotline}</p>
             <a
               href={SITE_CONTACT.hotlineHref}
@@ -190,7 +189,7 @@ export default function ContactPage() {
         <section aria-labelledby="form-heading" className="rounded-3xl border border-stone-200 bg-white p-5 sm:p-7 md:p-9">
           <p className={eyebrowClass}>Gửi yêu cầu</p>
           <h2 id="form-heading" className="mt-2 text-[28px] font-semibold tracking-tight text-stone-950">Để lại lời nhắn cho SIPVY</h2>
-          <p className="mb-7 mt-2 text-[15px] text-stone-600">Phản hồi trong vòng 24h (ngày làm việc).</p>
+          <p className="mb-7 mt-2 text-[15px] text-stone-600">SIPVY phản hồi trong giờ hỗ trợ.</p>
           <ContactForm />
         </section>
 
@@ -212,7 +211,7 @@ export default function ContactPage() {
             <div className="p-5 md:p-6">
               <h3 className="font-semibold text-stone-950">Văn phòng &amp; Kho</h3>
               <p className="mt-1.5 text-sm leading-6 text-stone-600">Phường Việt Yên, Bắc Ninh, Việt Nam</p>
-              <p className="mt-2.5 text-[13px] leading-5 text-stone-500">
+              <p className="mt-2.5 text-sm leading-5 text-stone-500">
                 Hiện SIPVY chỉ bán online. Muốn tham quan kho/xưởng? Đặt hẹn qua hotline.
               </p>
               <a
@@ -231,7 +230,7 @@ export default function ContactPage() {
           <div className="flex items-center justify-between gap-3 rounded-3xl border border-stone-200 bg-white p-5 md:px-6">
             <div>
               <h3 className="font-semibold text-stone-950">Theo dõi SIPVY</h3>
-              <p className="mt-1 text-[13px] text-stone-500">Công thức trà mới mỗi tuần</p>
+              <p className="mt-1 text-sm text-stone-500">Công thức và mẹo pha trà</p>
             </div>
             <div className="flex gap-2">
               {SOCIALS.map((s) => {

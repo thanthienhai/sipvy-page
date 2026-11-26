@@ -28,15 +28,13 @@ import { cn } from "@/lib/utils"
 import { useCart } from "@/contexts/cart-context"
 const ANNOUNCEMENT_KEY = "sipvy-page-announcement-dismissed"
 
-const NAV_ITEMS = [
-  { href: "/", label: "Trang chủ" },
+// `also`: các đường dẫn con/liên quan cũng làm mục này sáng lên (Quà Tết thuộc Quà tặng, Blog thuộc Học pha trà).
+const NAV_ITEMS: { href: string; label: string; also?: string[] }[] = [
   { href: "/san-pham", label: "Sản phẩm" },
+  { href: "/qua-tang", label: "Quà tặng", also: ["/qua-tet"] },
   { href: "/tra-cho-genz", label: "Trà cho người trẻ" },
-  { href: "/qua-tang", label: "Quà tặng" },
-  { href: "/qua-tet", label: "Quà Tết" },
-  { href: "/hieu-ve-tra", label: "Hiểu về trà" },
-  { href: "/tin-tuc", label: "Blog" },
-  { href: "/lien-he", label: "Liên hệ" },
+  { href: "/hieu-ve-tra", label: "Học pha trà", also: ["/tin-tuc"] },
+  { href: "/gioi-thieu", label: "Về SIPVY" },
 ]
 
 const MOBILE_NAV_GROUPS = [
@@ -53,9 +51,10 @@ const MOBILE_NAV_GROUPS = [
     items: [
       { href: "/", label: "Trang chủ" },
       { href: "/tra-cho-genz", label: "Trà cho người trẻ" },
-      { href: "/hieu-ve-tra", label: "Hiểu về trà" },
+      { href: "/hieu-ve-tra", label: "Học pha trà" },
       { href: "/tin-tuc", label: "Blog về trà" },
-        ],
+      { href: "/gioi-thieu", label: "Về SIPVY" },
+    ],
   },
   {
     label: "Hỗ trợ",
@@ -286,6 +285,19 @@ export default function Header() {
     </Button>
   )
 
+  const phoneAction = (
+    <Button
+      asChild
+      variant="ghost"
+      className="h-10 rounded-full px-2.5 text-stone-700 hover:bg-stone-100 lg:px-3"
+    >
+      <a href="tel:0362023048" aria-label="Gọi hotline 0362 023 048">
+        <Phone className="h-5 w-5 text-green-800" aria-hidden="true" />
+        <span className="ml-2 hidden text-sm font-semibold lg:inline">0362 023 048</span>
+      </a>
+    </Button>
+  )
+
   const menuButton = (
     <Button
       variant="ghost"
@@ -376,6 +388,7 @@ export default function Header() {
             <div className="flex items-center gap-1">
               {menuButton}
               {mobileSearchButton}
+              {phoneAction}
               {cartAction()}
             </div>
           </div>
@@ -385,7 +398,7 @@ export default function Header() {
           <div className="container mx-auto px-4 md:px-6">
             <ul className="flex items-center gap-1 overflow-x-auto px-2 no-scrollbar">
               {NAV_ITEMS.map((item) => {
-                const isActive = isActivePath(pathname, item.href)
+                const isActive = [item.href, ...(item.also ?? [])].some((h) => isActivePath(pathname, h))
                 return (
                   <li key={item.href} className="shrink-0">
                     <Link
@@ -437,6 +450,7 @@ export default function Header() {
             <div className="ml-auto flex items-center gap-1">
               {menuButton}
               {mobileSearchButton}
+              {phoneAction}
               {cartAction()}
             </div>
           </div>
@@ -477,7 +491,7 @@ export default function Header() {
           </form>
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="self-center text-xs text-gray-500">Phổ biến:</span>
-            {["Trà cổ thụ", "Oolong", "Sen Tây Hồ", "Quà tặng"].map((tag) => (
+            {["Trà cổ thụ", "Ô long", "Trà sen", "Quà tặng"].map((tag) => (
               <Link
                 key={tag}
                 href={`/san-pham?search=${encodeURIComponent(tag)}`}

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 const ORDER_STEPS = [
-  { title: "Đặt & xác nhận đơn", description: "Phí vận chuyển hiện ở giỏ hàng và bước thanh toán trước khi bạn xác nhận." },
+  { title: "Đặt & xác nhận đơn", description: "Phí vận chuyển dự kiến hiện ở giỏ hàng; SIPVY xác nhận lại khi gọi xác nhận đơn." },
   { title: "Xử lý & đóng gói", description: "Trong 1 ngày làm việc. SIPVY có thể gọi xác nhận địa chỉ trước khi gửi." },
   { title: "Vận chuyển", description: "2–5 ngày làm việc, không tính thứ Bảy, Chủ nhật và ngày lễ." },
   { title: "Nhận & kiểm tra", description: "Kiểm tra số kiện, hộp và tem niêm phong. Có vấn đề? Chụp ảnh, báo SIPVY trong 24 giờ." },
@@ -51,20 +51,20 @@ export default function ShippingPolicyPage() {
         lead: (
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-green-200 bg-green-50 px-5 py-4">
-              <p className="text-[13px] text-green-800">Đơn từ 500.000₫</p>
+              <p className="text-sm text-green-800">Đơn từ 500.000₫</p>
               <p className="mt-1 text-2xl font-bold text-green-950">Miễn phí</p>
-              <p className="mt-0.5 text-[13px] text-green-800">Tính sau khi trừ mã giảm giá</p>
+              <p className="mt-0.5 text-sm text-green-800">Tính trên tạm tính của đơn</p>
             </div>
             <div className="rounded-2xl border border-stone-200 bg-white px-5 py-4">
-              <p className="text-[13px] text-stone-600">Đơn dưới 500.000₫</p>
+              <p className="text-sm text-stone-600">Đơn dưới 500.000₫</p>
               <p className="mt-1 text-2xl font-bold text-stone-900">30.000₫</p>
-              <p className="mt-0.5 text-[13px] text-stone-600">Đồng giá toàn quốc</p>
+              <p className="mt-0.5 text-sm text-stone-600">Đồng giá toàn quốc</p>
             </div>
           </div>
         ),
         bullets: [
-          "Miễn phí vận chuyển cho đơn hàng từ 500.000₫ sau khi đã trừ mã giảm giá.",
-          "Đơn dưới ngưỡng miễn phí áp dụng phí vận chuyển đồng giá 30.000₫ trên toàn quốc; phí được hiển thị tại giỏ hàng và bước thanh toán trước khi bạn xác nhận đơn.",
+          "Miễn phí vận chuyển cho đơn hàng từ 500.000₫.",
+          "Đơn dưới ngưỡng miễn phí áp dụng phí vận chuyển đồng giá 30.000₫ trên toàn quốc; phí dự kiến được hiển thị tại giỏ hàng và được SIPVY xác nhận khi gọi xác nhận đơn.",
           "Giao lại hoặc đổi địa chỉ do thông tin khách hàng cung cấp chưa chính xác (nếu phát sinh) sẽ được thông báo và xác nhận với bạn trước khi thu phí."
         ]
       },

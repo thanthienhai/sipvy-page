@@ -172,7 +172,7 @@ export default function BrewFinder() {
                 </span>
                 {t.name}
               </span>
-              <span className={cn("text-[13px] font-medium", active ? "text-green-100" : "text-stone-500")}>{t.temp}</span>
+              <span className={cn("text-sm font-medium", active ? "text-green-100" : "text-stone-500")}>{t.temp}</span>
             </button>
           )
         })}
@@ -191,20 +191,20 @@ export default function BrewFinder() {
 
         <dl className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-orange-50 p-4 md:p-5">
-            <dt className="flex items-center gap-2 text-[13px] font-medium text-orange-800">
+            <dt className="flex items-center gap-2 text-sm font-medium text-orange-800">
               <Thermometer className="h-4 w-4" aria-hidden="true" /> Nhiệt độ nước
             </dt>
             <dd className="mt-2 text-[28px] font-bold tracking-tight text-orange-950">{tea.temp}</dd>
           </div>
           <div className="rounded-2xl bg-green-50 p-4 md:p-5">
-            <dt className="flex items-center gap-2 text-[13px] font-medium text-green-800">
+            <dt className="flex items-center gap-2 text-sm font-medium text-green-800">
               <Clock className="h-4 w-4" aria-hidden="true" /> Thời gian hãm
             </dt>
             <dd className="mt-2 text-[28px] font-bold tracking-tight text-green-950">{tea.time}</dd>
-            <dd className="mt-0.5 text-[13px] text-green-800">{tea.timeNote}</dd>
+            <dd className="mt-0.5 text-sm text-green-800">{tea.timeNote}</dd>
           </div>
           <div className="rounded-2xl bg-stone-100 p-4 md:p-5">
-            <dt className="flex items-center gap-2 text-[13px] font-medium text-stone-700">
+            <dt className="flex items-center gap-2 text-sm font-medium text-stone-700">
               <Droplet className="h-4 w-4" aria-hidden="true" /> Tỉ lệ trà / nước
             </dt>
             <dd className="mt-2 text-[28px] font-bold tracking-tight text-stone-900">{tea.ratio}</dd>

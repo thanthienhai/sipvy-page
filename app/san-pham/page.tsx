@@ -6,9 +6,9 @@ import { ProductGridSkeleton } from "@/components/storefront/loading-states"
 import StorefrontContainer from "@/components/storefront/storefront-container"
 
 export const metadata: Metadata = {
-  title: "Sản phẩm trà | Trà cổ thụ, Oolong, Sen Tây Hồ",
+  title: "Sản phẩm trà | Shan Tuyết, Ô Long, Trà Sen",
   description:
-    "Toàn bộ sản phẩm trà SIPVY: trà cổ thụ, oolong, sen Tây Hồ, trà lài. Dễ pha, dễ uống, đa dạng kích cỡ, giao hàng toàn quốc.",
+    "Toàn bộ sản phẩm trà SIPVY: trà Shan Tuyết, trà xanh, ô long, trà sen. Dễ pha, dễ uống, đa dạng kích cỡ, giao hàng toàn quốc.",
   alternates: { canonical: "/san-pham/" },
   openGraph: {
     title: "Sản phẩm trà SIPVY",

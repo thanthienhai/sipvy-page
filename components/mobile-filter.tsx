@@ -25,6 +25,7 @@ type FilterValues = {
   search?: string
   category?: string
   price?: string
+  need?: string
 }
 
 interface MobileFilterProps {
@@ -51,13 +52,14 @@ export default function MobileFilter({
   const updateDraft = (next: Partial<FilterValues>) => setDraft((current) => ({ ...current, ...next }))
   const resetCategory = () => updateDraft({ category: undefined })
   const resetPrice = () => updateDraft({ price: undefined })
-  const resetAll = () => setDraft({})
+  const resetAll = () => setDraft({})  // gồm cả `need`
 
   // Accurate "Xem N sản phẩm": count the DRAFT filters (not the applied ones) via a lightweight API.
   const draftKey = serializeListQuery({
     search: draft.search?.trim() || undefined,
     category: draft.category,
     price: draft.price,
+    need: draft.need,
   })
   const sameAsApplied = draftKey === serializeListQuery(values)
   // Trang tĩnh: đếm ngay trên trình duyệt, không cần gọi API.
@@ -65,6 +67,7 @@ export default function MobileFilter({
     search: draft.search?.trim() || undefined,
     category: draft.category,
     price: draft.price,
+    need: draft.need,
     sort: "newest",
     page: 1,
   }).length
@@ -76,6 +79,7 @@ export default function MobileFilter({
       search: draft.search?.trim() || undefined,
       category: draft.category,
       price: draft.price,
+      need: draft.need,
     })
     setIsOpen(false)
   }

@@ -14,6 +14,7 @@ interface ProductListControlsProps {
   search?: string
   category?: string
   price?: string
+  need?: string
   sort: string
   sortOptions: ReadonlyArray<SortOption>
   categories: MobileFilterOption[]
@@ -30,6 +31,7 @@ export default function ProductListControls({
   search,
   category,
   price,
+  need,
   sort,
   sortOptions,
   categories,
@@ -45,7 +47,7 @@ export default function ProductListControls({
   // Keeps the <select> on the chosen value while the new page is loading instead of snapping back.
   const [optimisticSort, setOptimisticSort] = useOptimistic(sort)
 
-  const updateQuery = (changes: { search?: string; category?: string; price?: string; sort?: string }) => {
+  const updateQuery = (changes: { search?: string; category?: string; price?: string; need?: string; sort?: string }) => {
     const current = parseProductListQuery(new URLSearchParams(window.location.search))
     const next = { ...current, ...changes } as typeof current
     // A changed filter/sort must always start at the first result page.
@@ -70,7 +72,7 @@ export default function ProductListControls({
           <MobileFilter
             categories={categories}
             priceRanges={priceRanges}
-            values={{ search, category, price }}
+            values={{ search, category, price, need }}
             activeFilterCount={activeFilterCount}
             resultCount={total}
             onApply={(values) => updateQuery(values)}

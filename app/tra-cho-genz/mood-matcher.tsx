@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useCart } from "@/contexts/cart-context"
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
+import { track } from "@/lib/analytics"
 import { getProductBySlug } from "@/lib/data/products"
 import { formatVnd } from "@/lib/format"
 
@@ -25,13 +26,13 @@ const MOODS: MoodData[] = [
   {
     key: "deadline",
     label: "Cày Deadline",
-    sub: "Trà đậm vị cho buổi làm việc dài",
+    sub: "Trà hậu ngọt cho buổi làm việc dài",
     badge: "Chế độ: Deadline Slayer",
-    title: "Shan Tuyết đậm vị cho buổi làm việc dài",
-    desc: "Trà Shan Tuyết cổ thụ hậu vị đậm, ngọt dịu. Hợp để pha một bình lớn đặt cạnh bàn làm việc.",
+    title: "Shan Tuyết hậu ngọt cho buổi làm việc dài",
+    desc: "Trà Shan Tuyết cổ thụ, hậu ngọt. Hợp để pha một bình lớn đặt cạnh bàn làm việc.",
     slug: "tra-tra-shan-tuyet-1",
-    prepTime: "60 giây đánh bọt",
-    tip: "Mẹo nhỏ: Pha cùng sữa yến mạch (Oat milk) thêm chút đá viên để có ly latte chuẩn quán.",
+    prepTime: "3 phút hãm nóng",
+    tip: "Mẹo nhỏ: Hãm một bình lớn buổi sáng, rót dần trong ngày.",
   },
   {
     key: "chill",
@@ -40,19 +41,19 @@ const MOODS: MoodData[] = [
     badge: "Chế độ: Chill Tối",
     title: "Trà thảo mộc dịu nhẹ buổi tối",
     desc: "Trà thảo mộc hương thơm nhẹ, không chứa lá trà nên hợp cho buổi tối. Hãm nóng và thưởng thức chậm sau một ngày dài.",
-    slug: "tra-tra-thao-moc-35",
+    slug: "tra-tra-thao-moc-37",
     prepTime: "3 phút hãm nóng",
     tip: "Mẹo nhỏ: Thưởng thức lúc 21:00 tối kết hợp nghe playlist Lofi chill.",
   },
   {
     key: "glow",
     label: "Nhẹ Nhàng Thanh Vị",
-    sub: "Vị thanh, hậu ngọt dịu",
+    sub: "Vị thanh, chát nhẹ, hậu ngọt",
     badge: "Chế độ: Thanh Vị",
-    title: "Shan Tuyết thanh nhẹ, hậu ngọt",
-    desc: "Hương vị thanh nhẹ, hậu ngọt dịu từ búp mầm Shan Tuyết Tây Côn Lĩnh. Hợp để thưởng thức nhẹ nhàng trong ngày.",
-    slug: "tra-tra-shan-tuyet-1",
-    prepTime: "Ủ lạnh 4 tiếng",
+    title: "Trà xanh thanh nhẹ, hậu ngọt",
+    desc: "Hương cốm non, vị chát nhẹ, hậu ngọt. Hợp để thưởng thức nhẹ nhàng trong ngày, uống nóng hoặc đổ lên đá.",
+    slug: "tra-tra-xanh-11",
+    prepTime: "Hãm 1–2 phút",
     tip: "Mẹo nhỏ: Thả thêm 2 lát dưa chuột hoặc chanh vàng vào bình nước để thêm hương thơm mát.",
   },
   {
@@ -105,6 +106,7 @@ export default function MoodMatcher() {
       image: resolved.image,
       quantity: 1,
     })
+    track("add_to_cart", { product: product.slug, variant: variant?.weight ?? "", quantity: 1, value: resolved.price, source: "mood_matcher" })
     toast({
       title: "Đã thêm vào giỏ hàng",
       description: `${current.productName} (${current.priceFormatted})`,
@@ -112,17 +114,17 @@ export default function MoodMatcher() {
   }
 
   return (
-    <section id="mood-matcher" className="py-16 md:py-24 bg-white border-y border-slate-100">
+    <section id="mood-matcher" className="py-16 md:py-24 bg-white border-y border-stone-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs uppercase tracking-[0.2em] font-extrabold text-emerald-600 block mb-1">
+          <span className="text-sm uppercase tracking-[0.2em] font-extrabold text-green-700 block mb-1">
             Chọn Theo Tâm Trạng
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
             Hôm nay tâm trạng bạn thế nào?
           </h2>
-          <p className="text-slate-600 text-sm mt-2">
+          <p className="text-stone-600 text-sm mt-2">
             Chọn trạng thái hiện tại, SIPVY gợi ý một loại trà cùng cách thưởng thức:
           </p>
         </div>
@@ -138,11 +140,11 @@ export default function MoodMatcher() {
                 onClick={() => setSelectedKey(mood.key)}
                 className={`p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3.5 group cursor-pointer ${
                   isActive
-                    ? "border-emerald-600 bg-emerald-50/70 shadow-md"
-                    : "border-slate-200 bg-white hover:border-emerald-400 hover:shadow-sm"
+                    ? "border-green-600 bg-green-50/70 shadow-md"
+                    : "border-stone-200 bg-white hover:border-green-400 hover:shadow-sm"
                 }`}
               >
-                <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-200">
+                <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-stone-200">
                   <Image
                     src={resolveProduct(mood.slug)?.image ?? "/art/cat-xanh.svg"}
                     alt={mood.label}
@@ -152,8 +154,8 @@ export default function MoodMatcher() {
                   />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-slate-900">{mood.label}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-2">
+                  <div className="font-bold text-sm text-stone-900">{mood.label}</div>
+                  <div className="text-xs text-stone-500 mt-0.5 leading-snug line-clamp-2">
                     {mood.sub}
                   </div>
                 </div>
@@ -163,11 +165,11 @@ export default function MoodMatcher() {
         </div>
 
         {/* Dynamic Recommendation Box */}
-        <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-emerald-900/60">
+        <div className="max-w-4xl mx-auto bg-gradient-to-br from-stone-900 to-green-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-green-900/60">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             
             {/* Real Product Image */}
-            <div className="md:col-span-4 relative rounded-2xl overflow-hidden h-52 sm:h-56 border border-slate-700/80 bg-slate-900">
+            <div className="md:col-span-4 relative rounded-2xl overflow-hidden h-52 sm:h-56 border border-stone-700/80 bg-stone-900">
               <Image
                 src={current.img}
                 alt={current.productName}
@@ -179,31 +181,31 @@ export default function MoodMatcher() {
 
             {/* Content Details */}
             <div className="md:col-span-5 space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              <span className="inline-block px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-sm font-bold uppercase tracking-wider">
                 {current.badge}
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-white">
                 {current.title}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              <p className="text-sm sm:text-sm text-stone-300 leading-relaxed font-normal">
                 {current.desc}
               </p>
-              <div className="p-3 bg-white/5 rounded-xl border border-white/10 text-xs text-emerald-300">
+              <div className="p-3 bg-white/5 rounded-xl border border-white/10 text-sm text-green-300">
                 <span>{current.tip}</span>
               </div>
             </div>
 
             {/* Pricing & CTA Card */}
-            <div className="md:col-span-3 bg-slate-800/90 p-4 rounded-2xl border border-slate-700 text-center space-y-2.5">
-              <div className="text-[11px] text-slate-400 font-bold uppercase">Gợi ý chuẩn gu</div>
+            <div className="md:col-span-3 bg-stone-800/90 p-4 rounded-2xl border border-stone-700 text-center space-y-2.5">
+              <div className="text-xs text-stone-400 font-bold uppercase">Gợi ý chuẩn gu</div>
               <div className="font-bold text-sm text-white line-clamp-1">{current.productName}</div>
-              <div className="text-2xl font-black text-emerald-400">{current.priceFormatted}</div>
-              <div className="text-[11px] text-slate-400">Thời gian: {current.prepTime}</div>
+              <div className="text-2xl font-black text-green-400">{current.priceFormatted}</div>
+              <div className="text-xs text-stone-400">Thời gian: {current.prepTime}</div>
               
               <Button
                 type="button"
                 onClick={handleQuickAdd}
-                className="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs tracking-wider uppercase transition-all shadow-md"
+                className="w-full h-10 rounded-xl bg-green-500 hover:bg-green-400 text-stone-950 font-extrabold text-sm tracking-wider uppercase transition-all shadow-md"
               >
                 Chọn vị này ngay
               </Button>

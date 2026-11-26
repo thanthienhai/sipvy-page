@@ -29,7 +29,7 @@ export default function Breadcrumb({ items, tone = "light", className }: Breadcr
             <li key={`${index}-${String(item.label)}`} className="flex min-w-0 items-center gap-1.5">
               {index > 0 && <ChevronRight className={cn("h-3.5 w-3.5 shrink-0", dark ? "text-stone-400" : "text-stone-500")} aria-hidden="true" />}
               {item.href && !isLast ? (
-                <Link href={item.href} className={cn("truncate transition-colors", dark ? "hover:text-white" : "hover:text-green-800")}>
+                <Link href={item.href} className={cn("inline-block truncate py-2 transition-colors", dark ? "hover:text-white" : "hover:text-green-800")}>
                   {item.label}
                 </Link>
               ) : (

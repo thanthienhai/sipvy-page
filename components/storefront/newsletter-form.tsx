@@ -6,6 +6,7 @@ import { Mail, CheckCircle2, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { submitForm } from "@/lib/submit-form"
+import { track } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 
 interface NewsletterFormProps {
@@ -46,7 +47,8 @@ export default function NewsletterForm({ source = "website", className }: Newsle
         consent,
       })
       setDone(true)
-      toast({ title: "Đăng ký thành công", description: "SIPVY sẽ gửi ưu đãi và cẩm nang qua email của bạn." })
+      track("newsletter_signup", { source })
+      toast({ title: "Đăng ký thành công", description: "SIPVY sẽ gửi cẩm nang và tin mới qua email của bạn." })
     } catch (err) {
       const message = err instanceof Error ? err.message : "Lỗi đăng ký, vui lòng thử lại"
       setError(message)
@@ -63,7 +65,7 @@ export default function NewsletterForm({ source = "website", className }: Newsle
         className={cn("flex items-center justify-center gap-2 rounded-full border-2 border-green-200 bg-green-100 px-6 py-3 font-medium text-green-900", className)}
       >
         <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-        Cảm ơn bạn đã đăng ký! SIPVY sẽ gửi ưu đãi và cẩm nang qua email.
+        Cảm ơn bạn đã đăng ký! SIPVY sẽ gửi cẩm nang và tin mới qua email.
       </div>
     )
   }
@@ -80,7 +82,7 @@ export default function NewsletterForm({ source = "website", className }: Newsle
           className="absolute -left-[9999px] h-px w-px opacity-0"
           aria-hidden="true"
         />
-        <label htmlFor={emailId} className="sr-only">Email nhận tin ưu đãi</label>
+        <label htmlFor={emailId} className="sr-only">Email nhận tin từ SIPVY</label>
         <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-600" aria-hidden="true" />
         <input
           id={emailId}
@@ -99,7 +101,7 @@ export default function NewsletterForm({ source = "website", className }: Newsle
           disabled={loading}
           className="absolute right-1.5 top-1/2 h-11 -translate-y-1/2 rounded-full bg-green-700 px-5 font-medium text-white hover:bg-green-800 sm:px-7"
         >
-          {loading ? "Đang gửi..." : "Nhận mã"}
+          {loading ? "Đang gửi..." : "Đăng ký"}
         </Button>
       </div>
       <label className="mt-3 flex items-start justify-center gap-2 text-left text-xs text-stone-600">
@@ -109,7 +111,7 @@ export default function NewsletterForm({ source = "website", className }: Newsle
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 h-4 w-4 shrink-0 accent-green-700"
         />
-        <span>Tôi đồng ý nhận email ưu đãi và cẩm nang từ SIPVY. Có thể hủy bất cứ lúc nào.</span>
+        <span>Tôi đồng ý nhận email cẩm nang và tin mới từ SIPVY. Có thể hủy bất cứ lúc nào.</span>
       </label>
       {error && (
         <p id={statusId} role="alert" className="mt-3 flex items-center justify-center gap-1.5 text-sm font-medium text-red-700">

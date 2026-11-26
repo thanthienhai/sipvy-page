@@ -7,6 +7,7 @@ import { Check, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/contexts/cart-context"
 import { useToast } from "@/hooks/use-toast"
+import { track } from "@/lib/analytics"
 
 export interface RelatedProductActionVariant {
   id: string
@@ -70,6 +71,7 @@ export default function RelatedProductAction({
       stockQuantity: defaultVariant.stockQuantity,
       quantity: 1,
     })
+    track("add_to_cart", { product: slug, variant: defaultVariant.weight, quantity: 1, value: defaultVariant.price, source: "related" })
     setAdded(true)
     toast({ title: "Đã thêm vào giỏ hàng", description: `${name} · ${defaultVariant.weight}` })
     window.setTimeout(() => setAdded(false), 2000)
@@ -81,7 +83,7 @@ export default function RelatedProductAction({
       size="sm"
       className="bg-green-800 hover:bg-green-900 text-white w-full xs:w-auto"
       onClick={handleAdd}
-      aria-label={`Thêm ${name} vào giỏ hàng`}
+      aria-label={`Thêm vào giỏ: ${name}`}
     >
       {added ? <Check className="h-4 w-4 mr-1" aria-hidden="true" /> : <ShoppingCart className="h-4 w-4 mr-1" aria-hidden="true" />}
       {added ? "Đã thêm" : "Thêm vào giỏ"}

@@ -7,6 +7,7 @@ import { User, ArrowLeft, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/data/articles"
+import { productsForArticle } from "@/lib/data/article-products"
 import { renderArticleWithToc } from "@/lib/article-sanitizer"
 import { BASE_PATH, SITE_URL } from "@/lib/config"
 import { formatDate } from "@/lib/format"
@@ -17,6 +18,7 @@ import SectionHeading from "@/components/storefront/section-heading"
 import StorefrontContainer from "@/components/storefront/storefront-container"
 import { ArticleReadingProgress, ArticleToc } from "@/components/storefront/article-reading-tools"
 import { MarketingButtonLink } from "@/components/storefront/marketing-link"
+import ProductCard from "@/components/storefront/product-card"
 
 const ARTICLE_BODY_ID = "article-body"
 
@@ -65,6 +67,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound()
 
   const related = getRelatedArticles(article, 3)
+  const products = productsForArticle(article)
+  const allArticles = getAllArticles()
+  const nextArticle = allArticles[allArticles.findIndex((a) => a.slug === article.slug) + 1] ?? null
   const { html, headings } = renderArticleWithToc(article.content)
   const renderedArticle = withSiteLinks(html)
   const hasToc = headings.length >= 2
@@ -152,6 +157,41 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </article>
         </div>
       </StorefrontContainer>
+
+      {/* ============ TRÀ TRONG BÀI NÀY ============ */}
+      {products.length > 0 && (
+        <section className="border-t border-stone-200 bg-white py-10 md:py-14" aria-labelledby="article-products-heading">
+          <StorefrontContainer>
+            <SectionHeading
+              title={<span id="article-products-heading">Trà trong bài này</span>}
+              description="Muốn thử ngay? Chọn gói nhỏ trước, hợp vị rồi mua gói lớn."
+              level={2}
+            />
+            <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+              {products.map((item) => (
+                <li key={item.slug}>
+                  <ProductCard item={item} showStock={false} />
+                </li>
+              ))}
+            </ul>
+          </StorefrontContainer>
+        </section>
+      )}
+
+      {/* ============ BÀI TIẾP THEO ============ */}
+      {nextArticle && (
+        <section className="border-t border-stone-200 bg-stone-50 py-8" aria-label="Bài tiếp theo">
+          <StorefrontContainer>
+            <Link href={`/tin-tuc/${nextArticle.slug}`} className="group flex items-center justify-between gap-4">
+              <span>
+                <span className="block text-sm font-semibold uppercase tracking-wider text-green-700">Bài tiếp theo</span>
+                <span className="mt-1 block text-lg font-semibold text-stone-900 group-hover:text-green-800">{nextArticle.title}</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-green-800 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            </Link>
+          </StorefrontContainer>
+        </section>
+      )}
 
       {/* ============ RELATED ============ */}
       {related.length > 0 && (

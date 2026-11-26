@@ -19,11 +19,15 @@ const SHEETS = {
   order: {
     name: "Đơn hàng",
     header: ["Thời gian", "Mã tham chiếu", "Họ tên", "Số điện thoại", "Email", "Địa chỉ", "Ghi chú",
-             "Thanh toán", "Sản phẩm", "Tạm tính", "Phí giao hàng", "Tổng dự kiến", "Đồng ý xử lý dữ liệu", "Trạng thái"],
+             "Thanh toán", "Sản phẩm", "Tạm tính", "Phí giao hàng", "Tổng dự kiến", "Đồng ý xử lý dữ liệu", "Trạng thái",
+             "Là quà", "Người nhận", "SĐT người nhận", "Địa chỉ người nhận", "Lời nhắn thiệp"],
+    // Cột SĐT (4, 17) ghi dạng văn bản, nếu không Sheets biến "0912..." thành số 912... và mất số 0 đầu.
+    textCols: [4, 17],
   },
   contact: {
     name: "Liên hệ",
     header: ["Thời gian", "Họ tên", "Email", "Số điện thoại", "Chủ đề", "Nội dung", "Trang gửi"],
+    textCols: [4],
   },
   newsletter: {
     name: "Đăng ký nhận tin",
@@ -53,10 +57,16 @@ function doPost(e) {
       const itemsText = items
         .map(function (i) { return i.name + " (" + i.weight + (i.boxType ? ", " + i.boxType : "") + ") x" + i.quantity + " = " + i.lineTotal })
         .join("\n")
+      const g = data.gift && data.gift.isGift === true ? data.gift : null
+      if (g && (!g.recipientName || !g.recipientPhone)) return json_({ ok: false, error: "thiếu thông tin người nhận quà" })
       row = [now_(), data.reference, c.name, c.phone, c.email || "", c.address, c.note || "",
-             data.payment === "bank" ? "Chuyển khoản" : "COD", itemsText, t.subtotal, t.shipping, t.total, "Có", "Mới"]
+             data.payment === "bank" ? "Chuyển khoản" : "COD", itemsText, t.subtotal, t.shipping, t.total, "Có", "Mới",
+             g ? "Có" : "", g ? g.recipientName : "", g ? g.recipientPhone : "",
+             g ? (g.recipientAddress || "(giao tới địa chỉ người đặt)") : "", g ? String(g.message || "").slice(0, 200) : ""]
       subject = "Đơn hàng mới " + data.reference
-      body = [c.name, c.phone, c.address, "", itemsText, "", "Tổng dự kiến: " + t.total].join("\n")
+      body = [c.name, c.phone, c.address, "", itemsText, "", "Tổng dự kiến: " + t.total]
+        .concat(g ? ["", "QUÀ TẶNG cho " + g.recipientName + " (" + g.recipientPhone + ")", "Lời nhắn: " + (g.message || "")] : [])
+        .join("\n")
     } else if (kind === "contact") {
       if (!data.name || !data.email || !data.message) return json_({ ok: false, error: "thiếu dữ liệu liên hệ" })
       row = [now_(), data.name, data.email, data.phone || "", data.subject || "", data.message, data.page || ""]
@@ -68,7 +78,11 @@ function doPost(e) {
       row = [now_(), data.email, data.source || "website", "Có", data.page || ""]
     }
 
-    sheet_(kind).appendRow(row.map(safe_))
+    const sh = sheet_(kind)
+    const rowIndex = sh.getLastRow() + 1
+    ;(SHEETS[kind].textCols || []).forEach(function (col) { sh.getRange(rowIndex, col).setNumberFormat("@") })
+    const textCols = SHEETS[kind].textCols || []
+    sh.getRange(rowIndex, 1, 1, row.length).setValues([row.map(function (v, i) { return textCols.indexOf(i + 1) >= 0 ? String(v) : safe_(v) })])
     if (NOTIFY_EMAIL && body) MailApp.sendEmail(NOTIFY_EMAIL, "[SIPVY] " + subject, body)
     return json_({ ok: true })
   } catch (err) {
@@ -92,6 +106,9 @@ function sheet_(kind) {
     sh.appendRow(cfg.header)
     sh.setFrozenRows(1)
     sh.getRange(1, 1, 1, cfg.header.length).setFontWeight("bold")
+  } else if (sh.getLastColumn() < cfg.header.length) {
+    // Sheet tạo từ bản cũ: bổ sung tiêu đề các cột mới ở cuối (không đụng dữ liệu cũ).
+    sh.getRange(1, 1, 1, cfg.header.length).setValues([cfg.header]).setFontWeight("bold")
   }
   return sh
 }

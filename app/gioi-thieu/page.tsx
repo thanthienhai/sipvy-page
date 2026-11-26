@@ -24,18 +24,11 @@ export const metadata: Metadata = {
   },
 }
 
-const coreValues = [
-  { icon: Leaf, title: "Chất Lượng", description: "Chọn lọc kỹ, mô tả đúng sản phẩm, nói đúng những gì mình có" },
-  { icon: Heart, title: "Tận Tâm", description: "Lắng nghe, tư vấn gần gũi, hỗ trợ khi bạn cần" },
-  { icon: Users, title: "Gần Gũi", description: "Nói chuyện đơn giản, dễ hiểu, không cần rành về trà" },
-  { icon: Award, title: "Minh Bạch", description: "Thông tin sản phẩm, giá và chính sách rõ ràng" },
-]
-
-const sourcingProcess = [
-  { title: "Tìm hiểu vùng trà", description: "Tìm hiểu và lựa chọn các vùng trà Việt Nam" },
-  { title: "Chọn lọc nguyên liệu", description: "Kiểm tra và chọn lọc nguyên liệu theo tiêu chí của SIPVY" },
-  { title: "Chế biến", description: "Chế biến theo từng dòng trà, từ trà sao đến trà ướp hương" },
-  { title: "Kiểm định chất lượng", description: "Kiểm tra lại trước khi đóng gói và giao đến bạn" },
+// Chỉ nêu những cam kết kiểm chứng được bằng chính sách đang có trên site (xem các trang chính sách và lib/shipping.ts).
+const commitments = [
+  { icon: Award, title: "Xác nhận trước khi giao", description: "SIPVY gọi hoặc nhắn xác nhận từng đơn. Bạn chưa phải trả tiền trước khi đơn được xác nhận." },
+  { icon: Leaf, title: "Giao 2–5 ngày làm việc", description: "Giao toàn quốc. Miễn phí vận chuyển cho đơn từ 500.000₫, dưới mức đó phí cố định 30.000₫." },
+  { icon: Heart, title: "Đổi trả trong 7 ngày", description: "Khi sản phẩm lỗi, hư hỏng do vận chuyển hoặc giao sai, phí gửi lại do SIPVY chịu." },
 ]
 
 export default function AboutPage() {
@@ -64,8 +57,8 @@ export default function AboutPage() {
               nhấp một ngụm và kết nối với người bên cạnh.
             </p>
             <p className="mb-6 leading-relaxed text-stone-700">
-              Từ trà cổ thụ ở Hà Giang đến trà búp ở Thái Nguyên, mỗi sản phẩm của SIPVY được chọn lọc từ các vùng
-              trà Việt Nam, kèm hướng dẫn pha rõ ràng để bạn tự pha được tách trà vừa gu.
+              Mỗi sản phẩm của SIPVY có trang riêng ghi xuất xứ, thành phần, cách bảo quản và hướng dẫn pha rõ ràng,
+              để bạn tự pha được tách trà vừa gu.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <MarketingButtonLink
@@ -130,10 +123,10 @@ export default function AboutPage() {
         </div>
       </StorySection>
 
-      {/* ============ CORE VALUES ============ */}
-      <TrustSection title="Giá trị cốt lõi" className="bg-white">
-        <ul className="grid gap-6 md:grid-cols-4">
-          {coreValues.map((value) => (
+      {/* ============ CAM KẾT ============ */}
+      <TrustSection title="Ba cam kết SIPVY giữ được" className="bg-white">
+        <ul className="grid gap-6 md:grid-cols-3">
+          {commitments.map((value) => (
             <li key={value.title} className="text-center">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
                 <value.icon className="h-8 w-8 text-green-700" aria-hidden="true" />
@@ -166,21 +159,6 @@ export default function AboutPage() {
           </ul>
         </TrustSection>
       )}
-
-      {/* ============ SOURCING PROCESS ============ */}
-      <TrustSection title="Quy trình chọn lọc trà" className="bg-green-50">
-        <ol className="grid gap-6 md:grid-cols-4">
-          {sourcingProcess.map((step, index) => (
-            <li key={step.title} className="text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-700 font-bold text-white" aria-hidden="true">
-                {index + 1}
-              </div>
-              <h3 className="mb-2 font-medium text-green-900">{step.title}</h3>
-              <p className="text-sm text-stone-600">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </TrustSection>
 
       {/* ============ VERIFIED FIGURES / CERTIFICATES (hidden until real data exists) ============ */}
       {(stats.length > 0 || certifications.length > 0) && (

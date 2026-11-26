@@ -25,6 +25,25 @@ export const SITE_CONTACT = {
   sundayHours: "9:00 - 18:00",
 } as const
 
+/**
+ * Kênh nhắn tin. Chỉ kênh có link (không null) mới hiện nút trên site.
+ * TODO(content): link Messenger dưới đây CHƯA được chủ shop xác nhận; Zalo chưa có.
+ */
+export const SITE_CHANNELS: { messengerHref: string | null; zaloHref: string | null } = {
+  messengerHref: "https://m.me/sipvy",
+  zaloHref: null,
+}
+
+/**
+ * Thông tin pháp nhân hiển thị ở chân trang khi có đủ. Để null cho tới khi chủ shop cung cấp
+ * (tên pháp nhân, mã số thuế, địa chỉ đầy đủ). Không điền theo ước đoán.
+ */
+export const SITE_LEGAL: { companyName: string | null; taxCode: string | null; address: string | null } = {
+  companyName: null,
+  taxCode: null,
+  address: null,
+}
+
 export interface ProofStat extends Placeholdable {
   value: string
   label: string

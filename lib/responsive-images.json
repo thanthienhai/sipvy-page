@@ -1,0 +1,27 @@
+{
+  "/san-pham-noi-bat/co-thu.jpg": [
+    480,
+    800
+  ],
+  "/san-pham-noi-bat/o-long.jpg": [
+    480,
+    800
+  ],
+  "/san-pham-noi-bat/sen-tay-ho.jpeg": [
+    480,
+    800
+  ],
+  "/san-pham-noi-bat/tra-lai.jpg": [
+    480,
+    800
+  ],
+  "/banner/hieu-ve-tra.jpg": [
+    480,
+    800,
+    1200
+  ],
+  "/logo.png": [
+    96,
+    192
+  ]
+}

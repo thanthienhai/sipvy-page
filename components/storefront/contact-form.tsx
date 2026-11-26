@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
+import { track } from "@/lib/analytics"
 import { submitForm } from "@/lib/submit-form"
 
 interface Subject {
@@ -36,8 +37,8 @@ const SUBJECTS: Subject[] = [
   },
   {
     value: "qua-doanh-nghiep",
-    label: "Quà tặng doanh nghiệp",
-    hint: "Nhận đơn từ 50 hộp, hỗ trợ in logo, thiệp cá nhân hoá, giao nhiều địa chỉ. Báo giá riêng trong 24h.",
+    label: "Đặt nhiều hộp quà",
+    hint: "Cho SIPVY biết số lượng, dịp tặng và ngân sách để được tư vấn. Hiện mỗi đơn giao tới một địa chỉ.",
   },
   {
     value: "hop-tac",
@@ -54,7 +55,7 @@ const SUBJECTS: Subject[] = [
   {
     value: "khac",
     label: "Khác",
-    hint: "Viết bất cứ điều gì bạn cần — chúng tôi phản hồi trong 24h (ngày làm việc).",
+    hint: "Viết bất cứ điều gì bạn cần — chúng tôi phản hồi trong giờ hỗ trợ.",
   },
 ]
 
@@ -99,9 +100,10 @@ export default function ContactForm() {
       await submitForm("contact", payload)
 
       setSuccess(true)
+      track("contact_submitted", { topic: String(payload.subject ?? "") })
       toast({
         title: "Đã nhận tin nhắn!",
-        description: "Chúng tôi sẽ phản hồi bạn trong 24h.",
+        description: "Chúng tôi sẽ phản hồi bạn trong giờ hỗ trợ.",
       })
     } catch (err) {
       toast({
@@ -233,7 +235,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-[46ch] text-[13px] leading-5 text-stone-500">
+        <p className="max-w-[46ch] text-sm leading-5 text-stone-500">
           SIPVY dùng thông tin bạn gửi để phản hồi yêu cầu này, theo{" "}
           <Link href="/chinh-sach-bao-mat" className="font-medium text-green-800 hover:underline">Chính sách bảo mật</Link>.
         </p>

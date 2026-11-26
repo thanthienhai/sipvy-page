@@ -8,15 +8,17 @@ import {
   Mail,
   MapPin,
   Clock,
-  Shield,
   ChevronDown,
 } from "lucide-react"
 
+import { SITE_LEGAL } from "@/lib/site-config"
+
 const SHOP_LINKS = [
   { href: "/san-pham", label: "Tất cả sản phẩm" },
-  { href: "/san-pham?category=tra-co-thu", label: "Trà cổ thụ" },
-  { href: "/san-pham?category=tra-oolong", label: "Trà oolong" },
-  { href: "/san-pham?category=tra-huong-hoa", label: "Trà hương hoa" },
+  { href: "/san-pham?category=dung-thu", label: "Gói dùng thử" },
+  { href: "/san-pham?category=tra-shan-tuyet", label: "Trà Shan Tuyết" },
+  { href: "/san-pham?category=tra-o-long", label: "Trà ô long" },
+  { href: "/san-pham?category=tra-xanh", label: "Trà xanh" },
   { href: "/qua-tang", label: "Quà tặng" },
   { href: "/qua-tet", label: "Quà Tết" },
 ]
@@ -86,12 +88,6 @@ export default function Footer() {
                 )
               })}
             </div>
-
-            {/* Business cert */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-green-700/60 text-xs text-green-200">
-              <Shield className="h-3.5 w-3.5" />
-              Đã đăng ký với Bộ Công Thương
-            </div>
           </div>
 
           {/* Mua sắm */}
@@ -104,7 +100,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-green-100/80 hover:text-white transition-colors"
+                    className="inline-block py-2 text-sm text-green-100/80 hover:text-white transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -123,7 +119,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-green-100/80 hover:text-white transition-colors"
+                    className="inline-block py-2 text-sm text-green-100/80 hover:text-white transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -154,7 +150,7 @@ export default function Footer() {
                 <Mail className="h-4 w-4 shrink-0 mt-0.5 text-green-300" />
                 <a
                   href="mailto:sipvy@sipvy.com"
-                  className="text-green-100/90 hover:text-white transition-colors"
+                  className="inline-block py-2 text-green-100/90 hover:text-white transition-colors"
                 >
                   sipvy@sipvy.com
                 </a>
@@ -211,7 +207,7 @@ export default function Footer() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-green-100/80 hover:text-white transition-colors"
+              className="inline-block py-2 text-green-100/80 hover:text-white transition-colors"
             >
               {l.label}
             </Link>
@@ -224,16 +220,18 @@ export default function Footer() {
         <div className="container mx-auto px-4 md:px-6 py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <p className="text-green-200/70">
-              © {new Date().getFullYear()} <span className="font-semibold text-white">SIPVY</span>.
+              © {new Date().getFullYear()} <span className="font-semibold text-white">{SITE_LEGAL.companyName ?? "SIPVY"}</span>.
               Tất cả các quyền được bảo lưu.
+              {SITE_LEGAL.taxCode && <> Mã số thuế: {SITE_LEGAL.taxCode}.</>}
+              {SITE_LEGAL.address && <> Địa chỉ: {SITE_LEGAL.address}.</>}
             </p>
             <div className="flex items-center gap-4 text-green-200/70">
               <span>Phương thức thanh toán:</span>
               <div className="flex items-center gap-1.5">
-                {["COD", "VISA", "MOMO", "VNPay"].map((m) => (
+                {["COD", "Chuyển khoản"].map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-1 rounded bg-white/10 text-white/90 text-[10px] font-semibold tracking-wider"
+                    className="px-2 py-1 rounded bg-white/10 text-white/90 text-xs font-semibold tracking-wider"
                   >
                     {m}
                   </span>

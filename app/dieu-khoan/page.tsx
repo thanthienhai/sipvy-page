@@ -63,7 +63,7 @@ export default function TermsPage() {
       },
       {
         title: "Sản phẩm, giá và khuyến mại",
-        paragraphs: ["Thông tin sản phẩm, biến thể, tồn kho, giá bán và giá so sánh được hiển thị tại thời điểm đặt hàng. Hình ảnh có thể khác biệt nhẹ do màn hình và lô đóng gói. Các chương trình khuyến mại (nếu có) áp dụng theo điều kiện công bố tại thời điểm đó."]
+        paragraphs: ["Thông tin sản phẩm, biến thể, tồn kho, giá bán được hiển thị tại thời điểm đặt hàng. Hình ảnh có thể khác biệt nhẹ do màn hình và lô đóng gói. Các chương trình khuyến mại (nếu có) áp dụng theo điều kiện công bố tại thời điểm đó."]
       },
       {
         title: "Đặt hàng và thanh toán",
