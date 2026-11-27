@@ -43,7 +43,7 @@ export default function AboutPage() {
         variant="subtle"
         breadcrumbs={[{ href: "/", label: "Trang chủ" }, { label: "Giới thiệu" }]}
         title="Về SIPVY"
-        description="Câu chuyện về việc mang hương vị trà Việt đến gần hơn với người trẻ"
+        description="Cách SIPVY đưa chén trà Việt vào nhịp sống mỗi ngày của người trẻ."
       />
 
       {/* ============ STORY ============ */}

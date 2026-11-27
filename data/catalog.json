@@ -48,6 +48,24 @@
   "_promos_doc": "Giảm giá có chủ đích: { slug: { \"100g\": giá_gốc, \"200g\": giá_gốc } }. Giá gốc phải LỚN HƠN giá bán, build sẽ báo lỗi nếu không. Để trống = không sản phẩm nào đang giảm (dữ liệu gốc gạch giá ở cả 52 sản phẩm và gạch sai ở biến thể 200g/500g).",
   "promos": {},
 
+  "_pricing_doc": "Chỉnh giá cho người trẻ (2026-11-27), TẠM THỜI chờ đối chiếu giá vốn. priceOverrides: đổi giá biến thể gốc của data/seed-data.json ({ slug: { \"100g\": giá } }), không sửa file seed. extraWeights: thêm gói nhỏ ({ slug: [{ \"weight\": \"50g\", \"price\": giá }] }). Quy tắc đang dùng: gói 200g = 2 x giá 100g x 0,95; 500g = 5 x giá 100g x 0,90 (giống seed); gói 50g = 0,55 x giá 100g, làm tròn 5.000đ (đắt hơn khoảng 8 đến 12% theo gram so với gói 100g). Build báo lỗi nếu gói lớn hơn mà đắt hơn theo gram. Cơ sở: research/bao-cao-doi-thu.md, mục B1.",
+  "priceOverrides": {
+    "tra-tra-xanh-11": { "100g": 120000, "200g": 228000, "500g": 540000 },
+    "tra-tra-xanh-12": { "100g": 250000, "200g": 475000, "500g": 1125000 }
+  },
+  "extraWeights": {
+    "tra-tra-shan-tuyet-6": [{ "weight": "50g", "price": 90000 }],
+    "tra-tra-shan-tuyet-1": [{ "weight": "50g", "price": 150000 }],
+    "tra-tra-xanh-11": [{ "weight": "50g", "price": 65000 }],
+    "tra-tra-xanh-12": [{ "weight": "50g", "price": 140000 }],
+    "tra-tra-o-long-21": [{ "weight": "50g", "price": 110000 }],
+    "tra-tra-o-long-23": [{ "weight": "50g", "price": 160000 }],
+    "tra-tra-sen-33": [{ "weight": "50g", "price": 125000 }],
+    "tra-tra-sen-34": [{ "weight": "50g", "price": 260000 }],
+    "tra-tra-thao-moc-37": [{ "weight": "50g", "price": 140000 }],
+    "tra-tra-thao-moc-40": [{ "weight": "50g", "price": 185000 }]
+  },
+
   "newCategories": [
     { "slug": "dung-thu", "name": "Dùng thử" },
     { "slug": "qua-tang", "name": "Hộp quà" }
@@ -59,10 +77,10 @@
       "slug": "hop-kham-pha-4-vi",
       "name": "Hộp khám phá 4 vị",
       "categoryId": "dung-thu",
-      "shortDescription": "Bốn gói trà 20g: Shan Tuyết, trà xanh, ô long, trà sen. Mỗi gói pha được khoảng 2–4 lần, đủ để biết mình hợp vị nào trước khi mua gói lớn.",
-      "price": 179000,
+      "shortDescription": "4 gói 20g gồm Shan Tuyết, trà xanh, ô long và trà sen, mỗi gói pha được khoảng 2–4 lần. Đủ để bạn nếm qua bốn sắc trà Việt quen thuộc và tìm ra vị uống hợp nhất.",
+      "price": 165000,
       "images": ["/banner/hieu-ve-tra.jpg"],
-      "weights": [{ "weight": "1 hộp", "price": 179000 }],
+      "weights": [{ "weight": "1 hộp", "price": 165000 }],
       "specifications": [
         { "label": "Bên trong", "value": "4 gói x 20g: Shan Tuyết · Hằng ngày, Trà Xanh Tân Cương · Hằng ngày, Trà Ô Long · Hằng ngày, Trà Sen · Hằng ngày" },
         { "label": "Thành phần", "value": "trà tự nhiên" },
@@ -88,9 +106,9 @@
       "name": "Gói thử Trà Xanh 20g",
       "categoryId": "dung-thu",
       "shortDescription": "Gói trà xanh 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hợp uống lúc làm việc.",
-      "price": 45000,
+      "price": 29000,
       "images": ["/san-pham-noi-bat/tra-lai.jpg"],
-      "weights": [{ "weight": "20g", "price": 45000 }],
+      "weights": [{ "weight": "20g", "price": 29000 }],
       "brewFrom": "tra-tra-xanh-11",
       "tags": ["dung-thu", "moi-uong-tra", "genz"],
       "provisional": true
@@ -123,7 +141,7 @@
       "slug": "hop-qua-tang-ban",
       "name": "Hộp quà Tặng bạn",
       "categoryId": "qua-tang",
-      "shortDescription": "Hộp nhỏ gồm hai gói trà 40g (ô long và trà xanh, hạng Hằng ngày) kèm thiệp lời nhắn. Gọn, dễ pha, hợp sinh nhật, tân gia, tốt nghiệp.",
+      "shortDescription": "Hai gói ô long và trà xanh 40g dễ pha kèm thiệp lời nhắn, gọn đẹp cho sinh nhật, tân gia hay ngày tốt nghiệp. Món quà nhỏ vừa túi tiền, bạn mở ra là pha uống được ngay.",
       "price": 199000,
       "images": ["/banner/hieu-ve-tra.jpg"],
       "weights": [{ "weight": "1 hộp", "price": 199000 }],
@@ -140,7 +158,7 @@
       "slug": "hop-qua-tang-nguoi-thuong",
       "name": "Hộp quà Tặng người thương",
       "categoryId": "qua-tang",
-      "shortDescription": "Ba gói trà 50g (ô long, trà sen, trà xanh, hạng Hằng ngày) trong hộp quà, kèm thiệp lời nhắn. Nhẹ nhàng, hợp tặng người yêu hoặc đồng nghiệp.",
+      "shortDescription": "Ba gói ô long, trà sen, trà xanh (50g/gói) đóng hộp chỉn chu kèm thiệp riêng để bạn gửi vài dòng nhắn nhủ. Không cần chờ dịp lớn, một hộp trà thơm cũng đủ thay lời quan tâm.",
       "price": 399000,
       "images": ["/banner/hieu-ve-tra.jpg"],
       "weights": [{ "weight": "1 hộp", "price": 399000 }],
@@ -156,7 +174,7 @@
       "slug": "hop-qua-bieu-bo-me",
       "name": "Hộp quà Biếu bố mẹ",
       "categoryId": "qua-tang",
-      "shortDescription": "Một gói Shan Tuyết Tuyển chọn 100g và một gói Trà Sen Quà biếu 50g trong hộp cứng, kèm thiệp lời nhắn. Các vị quen, dễ cất, dễ dùng cho bố mẹ, ông bà.",
+      "shortDescription": "Gồm Shan Tuyết Tuyển chọn 100g và Trà Sen Quà biếu 50g trong hộp cứng trang nhã, hợp gu trà truyền thống của gia đình. Vị trà quen, hộp đứng dáng, thay bạn gửi lời hỏi thăm chu đáo về nhà.",
       "price": 699000,
       "images": ["/banner/hieu-ve-tra.jpg"],
       "weights": [{ "weight": "1 hộp", "price": 699000 }],

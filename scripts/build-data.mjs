@@ -70,7 +70,23 @@ const curated = seed.products
   .map((p) => {
     const o = catalog.overrides?.[p.slug] ?? {}
     const promo = catalog.promos?.[p.slug] ?? {}
-    const weights = (p.weights ?? []).map((w) => ({ ...w, originalPrice: promo[w.weight] }))
+    // priceOverrides: đổi giá một biến thể gốc ({ slug: { "100g": 120000 } }). extraWeights: thêm gói mới ({ slug: [{ weight, price }] }).
+    // Cả hai nằm trong data/catalog.json, không sửa data/seed-data.json (nguồn gốc).
+    const priceOv = catalog.priceOverrides?.[p.slug] ?? {}
+    const extra = catalog.extraWeights?.[p.slug] ?? []
+    for (const key of Object.keys(priceOv)) {
+      if (!(p.weights ?? []).some((w) => w.weight === key)) {
+        console.error(`LỖI catalog.priceOverrides: ${p.slug} không có biến thể ${key}`)
+        process.exit(1)
+      }
+    }
+    const grams = (w) => parseFloat(String(w.weight).replace(/[^\d.]/g, "")) || 0
+    const weights = [
+      ...(p.weights ?? []).map((w) => ({ ...w, price: priceOv[w.weight] ?? w.price })),
+      ...extra.map((e) => ({ weight: e.weight, price: e.price, boxType: "standard" })),
+    ]
+      .map((w) => ({ ...w, originalPrice: promo[w.weight] }))
+      .sort((a, b) => grams(a) - grams(b))
     return {
       ...p,
       ...(o.name ? { name: o.name } : {}),
@@ -174,10 +190,27 @@ const slugs = new Set()
 for (const p of products) {
   if (slugs.has(p.slug)) problems.push(`slug trùng: ${p.slug}`)
   slugs.add(p.slug)
+  // Gói lớn hơn không được đắt hơn theo từng gram so với gói nhỏ hơn (cùng sản phẩm, cùng loại hộp).
+  const gramsOf = (v) => parseFloat(String(v.weight).replace(/[^\d.]/g, "")) || 0
+  const sized = p.variants.filter((v) => gramsOf(v) > 0 && v.boxType === "standard").sort((a, b) => gramsOf(a) - gramsOf(b))
+  for (let i = 1; i < sized.length; i++) {
+    if (sized[i].price / gramsOf(sized[i]) > sized[i - 1].price / gramsOf(sized[i - 1]) + 1e-9) {
+      problems.push(`${p.slug}: ${sized[i].weight} đắt hơn ${sized[i - 1].weight} tính theo gram`)
+    }
+  }
   for (const v of p.variants) {
     if (v.originalPrice != null && v.originalPrice <= v.price) {
       problems.push(`${p.slug} (${v.weight}): giá gạch ${v.originalPrice} không lớn hơn giá bán ${v.price}`)
     }
+  }
+}
+// Hộp khám phá phải rẻ hơn tổng 4 gói thử lẻ (nếu không, mua lẻ có lợi hơn mua hộp).
+{
+  const box = products.find((p) => p.slug === "hop-kham-pha-4-vi")
+  const singles = products.filter((p) => p.slug.startsWith("goi-thu-"))
+  if (box && singles.length === 4) {
+    const sum = singles.reduce((t, p) => t + p.price, 0)
+    if (box.price >= sum) problems.push(`hop-kham-pha-4-vi: giá ${box.price} không rẻ hơn tổng 4 gói thử lẻ ${sum}`)
   }
 }
 if (problems.length) {

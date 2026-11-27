@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useCart } from "@/contexts/cart-context"
 import { useToast } from "@/hooks/use-toast"
 import { track } from "@/lib/analytics"
+import { readAttribution } from "@/lib/attribution"
 import { formatVnd } from "@/lib/format"
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping"
 import { SITE_CONTACT } from "@/lib/site-config"
@@ -23,6 +24,18 @@ const PHONE_PATTERN = /^(0\d{9,10}|\+84[1-9]\d{8,9})$/
 const cleanPhone = (value: string) => value.replace(/[\s.\-()]/g, "")
 const fieldClass = "h-11 rounded-xl border-stone-300 bg-white text-[15px]"
 const GIFT_MESSAGE_MAX = 200
+const REFERRAL_CODE_MAX = 50
+
+const HEARD_FROM_OPTIONS = [
+  { value: "", label: "-- Chọn nguồn (tuỳ chọn) --" },
+  { value: "tiktok", label: "TikTok" },
+  { value: "facebook", label: "Facebook / Instagram" },
+  { value: "google", label: "Tìm kiếm Google" },
+  { value: "friend", label: "Bạn bè / Người quen giới thiệu" },
+  { value: "koc", label: "KOC / Video review" },
+  { value: "returning", label: "Đã từng mua tại SIPVY" },
+  { value: "other", label: "Khác" },
+] as const
 
 const PAYMENTS = [
   { value: "cod", label: "Thanh toán khi nhận hàng (COD)" },
@@ -170,6 +183,15 @@ export default function OrderForm({ onDone }: { onDone: (result: OrderResult) =>
       lineTotal: item.price * item.quantity,
     }))
     const totals = { subtotal: cart.subtotal, shipping: cart.shipping, total: cart.total }
+    const heardFrom = get("heardFrom")
+    const heardFromLabel = HEARD_FROM_OPTIONS.find((opt) => opt.value === heardFrom)?.label || ""
+    const referralCode = get("referralCode").slice(0, REFERRAL_CODE_MAX)
+    const utm = readAttribution()
+    const attribution = {
+      ...(heardFrom ? { heardFrom, heardFromLabel } : {}),
+      ...(referralCode ? { referralCode } : {}),
+      ...(utm || {}),
+    }
 
     setLoading(true)
     try {
@@ -191,8 +213,20 @@ export default function OrderForm({ onDone }: { onDone: (result: OrderResult) =>
         consent: true,
         items,
         totals,
+        attribution,
       })
-      track("order_submitted", { reference, value: totals.total, items: items.length, payment, gift: isGift })
+      track("order_submitted", {
+        reference,
+        value: totals.total,
+        items: items.length,
+        payment,
+        gift: isGift,
+        ...(heardFrom ? { heard_from: heardFrom } : {}),
+        ...(referralCode ? { has_referral_code: true } : {}),
+        ...(utm?.utm_source ? { utm_source: utm.utm_source } : {}),
+        ...(utm?.utm_medium ? { utm_medium: utm.utm_medium } : {}),
+        ...(utm?.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
+      })
       clearCart()
       onDone({
         reference,
@@ -342,6 +376,35 @@ export default function OrderForm({ onDone }: { onDone: (result: OrderResult) =>
           <div className="space-y-1.5">
             <Label htmlFor="order-note">Ghi chú</Label>
             <Textarea id="order-note" name="note" rows={2} className="rounded-xl border-stone-300 bg-white text-[15px]" />
+          </div>
+
+          <div className="grid gap-3 rounded-xl border border-stone-200 bg-stone-50/60 p-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="order-heard-from">Bạn biết SIPVY qua đâu? (không bắt buộc)</Label>
+              <select
+                id="order-heard-from"
+                name="heardFrom"
+                defaultValue=""
+                className="h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-[15px] text-stone-900 focus:outline-none focus:ring-2 focus:ring-green-700"
+              >
+                {HEARD_FROM_OPTIONS.map((opt) => (
+                  <option key={opt.value || "empty"} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="order-referral-code">Mã giới thiệu / tên KOC (nếu có)</Label>
+              <Input
+                id="order-referral-code"
+                name="referralCode"
+                maxLength={REFERRAL_CODE_MAX}
+                autoComplete="off"
+                placeholder="Ví dụ: SV-LINH"
+                className={fieldClass}
+              />
+            </div>
           </div>
 
           <fieldset>

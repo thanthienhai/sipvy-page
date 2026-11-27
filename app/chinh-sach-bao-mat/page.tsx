@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
       },
       {
         title: "Lưu trữ trên trình duyệt và liên hệ",
-        paragraphs: [<>Website lưu giỏ hàng và trạng thái đóng thông báo trong bộ nhớ trình duyệt của bạn (localStorage); dữ liệu này không được gửi đi cho tới khi bạn gửi đơn. Hiện SIPVY không dùng công cụ phân tích hoặc quảng cáo của bên thứ ba. Nếu sau này có, chúng tôi sẽ xin sự đồng ý của bạn trước khi kích hoạt. Mọi yêu cầu về dữ liệu gửi tới <a href={`mailto:${SITE_CONTACT.email}`} className={linkClass}>{SITE_CONTACT.email}</a> hoặc hotline <a href={SITE_CONTACT.hotlineHref} className={linkClass}>{SITE_CONTACT.hotline}</a> sẽ được tiếp nhận và phản hồi trong thời gian hợp lý.</>, "Trang Liên hệ có bản đồ Google Maps. Khi bạn mở bản đồ, Google có thể nhận địa chỉ IP và thông tin trình duyệt theo chính sách riêng của Google."]
+        paragraphs: [<>Website lưu giỏ hàng, trạng thái đóng thông báo và tham số nguồn truy cập (UTM, nếu có) trong bộ nhớ trình duyệt của bạn (localStorage); dữ liệu này không được gửi đi cho tới khi bạn gửi đơn. Hiện SIPVY không dùng công cụ phân tích hoặc quảng cáo của bên thứ ba. Nếu sau này có, chúng tôi sẽ xin sự đồng ý của bạn trước khi kích hoạt. Mọi yêu cầu về dữ liệu gửi tới <a href={`mailto:${SITE_CONTACT.email}`} className={linkClass}>{SITE_CONTACT.email}</a> hoặc hotline <a href={SITE_CONTACT.hotlineHref} className={linkClass}>{SITE_CONTACT.hotline}</a> sẽ được tiếp nhận và phản hồi trong thời gian hợp lý.</>, "Trang Liên hệ có bản đồ Google Maps. Khi bạn mở bản đồ, Google có thể nhận địa chỉ IP và thông tin trình duyệt theo chính sách riêng của Google."]
       }
     ]}
     help={{

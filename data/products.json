@@ -41,9 +41,9 @@
       "id": "hop-kham-pha-4-vi",
       "name": "Hộp khám phá 4 vị",
       "slug": "hop-kham-pha-4-vi",
-      "description": "Bốn gói trà 20g: Shan Tuyết, trà xanh, ô long, trà sen. Mỗi gói pha được khoảng 2–4 lần, đủ để biết mình hợp vị nào trước khi mua gói lớn.",
-      "shortDescription": "Bốn gói trà 20g: Shan Tuyết, trà xanh, ô long, trà sen. Mỗi gói pha được khoảng 2–4 lần, đủ để biết mình hợp vị nào trước khi mua gói lớn.",
-      "price": 179000,
+      "description": "4 gói 20g gồm Shan Tuyết, trà xanh, ô long và trà sen, mỗi gói pha được khoảng 2–4 lần. Đủ để bạn nếm qua bốn sắc trà Việt quen thuộc và tìm ra vị uống hợp nhất.",
+      "shortDescription": "4 gói 20g gồm Shan Tuyết, trà xanh, ô long và trà sen, mỗi gói pha được khoảng 2–4 lần. Đủ để bạn nếm qua bốn sắc trà Việt quen thuộc và tìm ra vị uống hợp nhất.",
+      "price": 165000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
         {
@@ -64,7 +64,7 @@
           "weight": "1 hộp",
           "boxType": "standard",
           "sku": "HOP-KHAM-PHA-4-VI-1-H-P-STANDARD",
-          "price": 179000,
+          "price": 165000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -76,7 +76,7 @@
           "weight": "1 hộp",
           "boxType": "standard",
           "sku": "HOP-KHAM-PHA-4-VI-1-H-P-STANDARD",
-          "price": 179000,
+          "price": 165000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -234,7 +234,7 @@
       "slug": "goi-thu-tra-xanh",
       "description": "Gói trà xanh 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hợp uống lúc làm việc.",
       "shortDescription": "Gói trà xanh 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hợp uống lúc làm việc.",
-      "price": 45000,
+      "price": 29000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -256,7 +256,7 @@
           "weight": "20g",
           "boxType": "standard",
           "sku": "GOI-THU-TRA-XANH-20G-STANDARD",
-          "price": 45000,
+          "price": 29000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -268,7 +268,7 @@
           "weight": "20g",
           "boxType": "standard",
           "sku": "GOI-THU-TRA-XANH-20G-STANDARD",
-          "price": 45000,
+          "price": 29000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -575,8 +575,8 @@
       "id": "hop-qua-tang-ban",
       "name": "Hộp quà Tặng bạn",
       "slug": "hop-qua-tang-ban",
-      "description": "Hộp nhỏ gồm hai gói trà 40g (ô long và trà xanh, hạng Hằng ngày) kèm thiệp lời nhắn. Gọn, dễ pha, hợp sinh nhật, tân gia, tốt nghiệp.",
-      "shortDescription": "Hộp nhỏ gồm hai gói trà 40g (ô long và trà xanh, hạng Hằng ngày) kèm thiệp lời nhắn. Gọn, dễ pha, hợp sinh nhật, tân gia, tốt nghiệp.",
+      "description": "Hai gói ô long và trà xanh 40g dễ pha kèm thiệp lời nhắn, gọn đẹp cho sinh nhật, tân gia hay ngày tốt nghiệp. Món quà nhỏ vừa túi tiền, bạn mở ra là pha uống được ngay.",
+      "shortDescription": "Hai gói ô long và trà xanh 40g dễ pha kèm thiệp lời nhắn, gọn đẹp cho sinh nhật, tân gia hay ngày tốt nghiệp. Món quà nhỏ vừa túi tiền, bạn mở ra là pha uống được ngay.",
       "price": 199000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -649,8 +649,8 @@
       "id": "hop-qua-tang-nguoi-thuong",
       "name": "Hộp quà Tặng người thương",
       "slug": "hop-qua-tang-nguoi-thuong",
-      "description": "Ba gói trà 50g (ô long, trà sen, trà xanh, hạng Hằng ngày) trong hộp quà, kèm thiệp lời nhắn. Nhẹ nhàng, hợp tặng người yêu hoặc đồng nghiệp.",
-      "shortDescription": "Ba gói trà 50g (ô long, trà sen, trà xanh, hạng Hằng ngày) trong hộp quà, kèm thiệp lời nhắn. Nhẹ nhàng, hợp tặng người yêu hoặc đồng nghiệp.",
+      "description": "Ba gói ô long, trà sen, trà xanh (50g/gói) đóng hộp chỉn chu kèm thiệp riêng để bạn gửi vài dòng nhắn nhủ. Không cần chờ dịp lớn, một hộp trà thơm cũng đủ thay lời quan tâm.",
+      "shortDescription": "Ba gói ô long, trà sen, trà xanh (50g/gói) đóng hộp chỉn chu kèm thiệp riêng để bạn gửi vài dòng nhắn nhủ. Không cần chờ dịp lớn, một hộp trà thơm cũng đủ thay lời quan tâm.",
       "price": 399000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -723,8 +723,8 @@
       "id": "hop-qua-bieu-bo-me",
       "name": "Hộp quà Biếu bố mẹ",
       "slug": "hop-qua-bieu-bo-me",
-      "description": "Một gói Shan Tuyết Tuyển chọn 100g và một gói Trà Sen Quà biếu 50g trong hộp cứng, kèm thiệp lời nhắn. Các vị quen, dễ cất, dễ dùng cho bố mẹ, ông bà.",
-      "shortDescription": "Một gói Shan Tuyết Tuyển chọn 100g và một gói Trà Sen Quà biếu 50g trong hộp cứng, kèm thiệp lời nhắn. Các vị quen, dễ cất, dễ dùng cho bố mẹ, ông bà.",
+      "description": "Gồm Shan Tuyết Tuyển chọn 100g và Trà Sen Quà biếu 50g trong hộp cứng trang nhã, hợp gu trà truyền thống của gia đình. Vị trà quen, hộp đứng dáng, thay bạn gửi lời hỏi thăm chu đáo về nhà.",
+      "shortDescription": "Gồm Shan Tuyết Tuyển chọn 100g và Trà Sen Quà biếu 50g trong hộp cứng trang nhã, hợp gu trà truyền thống của gia đình. Vị trà quen, hộp đứng dáng, thay bạn gửi lời hỏi thăm chu đáo về nhà.",
       "price": 699000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -799,7 +799,7 @@
       "slug": "tra-tra-shan-tuyet-6",
       "description": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Hậu ngọt, dễ pha một ấm hay một bình lớn. Mức giá dễ bắt đầu trong dòng Shan Tuyết, hợp uống mỗi ngày.",
       "shortDescription": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Hậu ngọt, dễ pha một ấm hay một bình lớn. Mức giá dễ bắt đầu trong dòng Shan Tuyết, hợp uống mỗi ngày.",
-      "price": 160000,
+      "price": 90000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -818,6 +818,16 @@
       "weight": [
         {
           "id": "tra-tra-shan-tuyet-6:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SHAN-TUYET-6-50G-STANDARD",
+          "price": 90000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-shan-tuyet-6:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-100G-STANDARD",
@@ -827,7 +837,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-6:1",
+          "id": "tra-tra-shan-tuyet-6:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-200G-STANDARD",
@@ -837,7 +847,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-6:2",
+          "id": "tra-tra-shan-tuyet-6:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-500G-STANDARD",
@@ -850,6 +860,16 @@
       "variants": [
         {
           "id": "tra-tra-shan-tuyet-6:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SHAN-TUYET-6-50G-STANDARD",
+          "price": 90000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-shan-tuyet-6:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-100G-STANDARD",
@@ -859,7 +879,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-6:1",
+          "id": "tra-tra-shan-tuyet-6:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-200G-STANDARD",
@@ -869,7 +889,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-6:2",
+          "id": "tra-tra-shan-tuyet-6:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-6-500G-STANDARD",
@@ -953,7 +973,7 @@
       "slug": "tra-tra-shan-tuyet-1",
       "description": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Hậu ngọt, dễ pha một ấm hay một bình lớn. Mức giá tầm trung trong dòng Shan Tuyết.",
       "shortDescription": "Trà Shan Tuyết hái từ những cây chè cổ thụ trên núi cao Tây Bắc. Hậu ngọt, dễ pha một ấm hay một bình lớn. Mức giá tầm trung trong dòng Shan Tuyết.",
-      "price": 270000,
+      "price": 150000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -972,6 +992,16 @@
       "weight": [
         {
           "id": "tra-tra-shan-tuyet-1:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SHAN-TUYET-1-50G-STANDARD",
+          "price": 150000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-shan-tuyet-1:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-100G-STANDARD",
@@ -981,7 +1011,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-1:1",
+          "id": "tra-tra-shan-tuyet-1:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-200G-STANDARD",
@@ -991,7 +1021,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-1:2",
+          "id": "tra-tra-shan-tuyet-1:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-500G-STANDARD",
@@ -1004,6 +1034,16 @@
       "variants": [
         {
           "id": "tra-tra-shan-tuyet-1:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SHAN-TUYET-1-50G-STANDARD",
+          "price": 150000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-shan-tuyet-1:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-100G-STANDARD",
@@ -1013,7 +1053,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-1:1",
+          "id": "tra-tra-shan-tuyet-1:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-200G-STANDARD",
@@ -1023,7 +1063,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-shan-tuyet-1:2",
+          "id": "tra-tra-shan-tuyet-1:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SHAN-TUYET-1-500G-STANDARD",
@@ -1260,7 +1300,7 @@
       "slug": "tra-tra-xanh-11",
       "description": "Trà xanh Tân Cương Thái Nguyên với hương cốm non, vị chát nhẹ và hậu ngọt. Pha nhanh, hợp uống lúc làm việc. Mức giá dễ bắt đầu trong dòng trà xanh, hợp uống mỗi ngày.",
       "shortDescription": "Trà xanh Tân Cương Thái Nguyên với hương cốm non, vị chát nhẹ và hậu ngọt. Pha nhanh, hợp uống lúc làm việc. Mức giá dễ bắt đầu trong dòng trà xanh, hợp uống mỗi ngày.",
-      "price": 180000,
+      "price": 65000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -1279,30 +1319,40 @@
       "weight": [
         {
           "id": "tra-tra-xanh-11:0",
-          "weight": "100g",
+          "weight": "50g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-11-100G-STANDARD",
-          "price": 180000,
+          "sku": "TRA-TRA-XANH-11-50G-STANDARD",
+          "price": 65000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-11:1",
-          "weight": "200g",
+          "weight": "100g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-11-200G-STANDARD",
-          "price": 342000,
+          "sku": "TRA-TRA-XANH-11-100G-STANDARD",
+          "price": 120000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-11:2",
+          "weight": "200g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-XANH-11-200G-STANDARD",
+          "price": 228000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-xanh-11:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-XANH-11-500G-STANDARD",
-          "price": 810000,
+          "price": 540000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -1311,30 +1361,40 @@
       "variants": [
         {
           "id": "tra-tra-xanh-11:0",
-          "weight": "100g",
+          "weight": "50g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-11-100G-STANDARD",
-          "price": 180000,
+          "sku": "TRA-TRA-XANH-11-50G-STANDARD",
+          "price": 65000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-11:1",
-          "weight": "200g",
+          "weight": "100g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-11-200G-STANDARD",
-          "price": 342000,
+          "sku": "TRA-TRA-XANH-11-100G-STANDARD",
+          "price": 120000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-11:2",
+          "weight": "200g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-XANH-11-200G-STANDARD",
+          "price": 228000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-xanh-11:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-XANH-11-500G-STANDARD",
-          "price": 810000,
+          "price": 540000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -1414,7 +1474,7 @@
       "slug": "tra-tra-xanh-12",
       "description": "Trà xanh Tân Cương Thái Nguyên với hương cốm non, vị chát nhẹ và hậu ngọt. Pha nhanh, hợp uống lúc làm việc. Mức giá tầm trung trong dòng trà xanh.",
       "shortDescription": "Trà xanh Tân Cương Thái Nguyên với hương cốm non, vị chát nhẹ và hậu ngọt. Pha nhanh, hợp uống lúc làm việc. Mức giá tầm trung trong dòng trà xanh.",
-      "price": 410000,
+      "price": 140000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -1433,30 +1493,40 @@
       "weight": [
         {
           "id": "tra-tra-xanh-12:0",
-          "weight": "100g",
+          "weight": "50g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-12-100G-STANDARD",
-          "price": 410000,
+          "sku": "TRA-TRA-XANH-12-50G-STANDARD",
+          "price": 140000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-12:1",
-          "weight": "200g",
+          "weight": "100g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-12-200G-STANDARD",
-          "price": 779000,
+          "sku": "TRA-TRA-XANH-12-100G-STANDARD",
+          "price": 250000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-12:2",
+          "weight": "200g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-XANH-12-200G-STANDARD",
+          "price": 475000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-xanh-12:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-XANH-12-500G-STANDARD",
-          "price": 1845000,
+          "price": 1125000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -1465,30 +1535,40 @@
       "variants": [
         {
           "id": "tra-tra-xanh-12:0",
-          "weight": "100g",
+          "weight": "50g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-12-100G-STANDARD",
-          "price": 410000,
+          "sku": "TRA-TRA-XANH-12-50G-STANDARD",
+          "price": 140000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-12:1",
-          "weight": "200g",
+          "weight": "100g",
           "boxType": "standard",
-          "sku": "TRA-TRA-XANH-12-200G-STANDARD",
-          "price": 779000,
+          "sku": "TRA-TRA-XANH-12-100G-STANDARD",
+          "price": 250000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
         },
         {
           "id": "tra-tra-xanh-12:2",
+          "weight": "200g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-XANH-12-200G-STANDARD",
+          "price": 475000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-xanh-12:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-XANH-12-500G-STANDARD",
-          "price": 1845000,
+          "price": 1125000,
           "stockQuantity": 100,
           "inStock": true,
           "status": "ACTIVE"
@@ -1721,7 +1801,7 @@
       "slug": "tra-tra-o-long-21",
       "description": "Trà Ô Long lên men bán phần, hương hoa cỏ nhẹ và vị ngọt dịu. Uống nóng hay ủ lạnh đều hợp. Mức giá dễ bắt đầu trong dòng ô long, hợp uống mỗi ngày và ủ lạnh.",
       "shortDescription": "Trà Ô Long lên men bán phần, hương hoa cỏ nhẹ và vị ngọt dịu. Uống nóng hay ủ lạnh đều hợp. Mức giá dễ bắt đầu trong dòng ô long, hợp uống mỗi ngày và ủ lạnh.",
-      "price": 200000,
+      "price": 110000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -1740,6 +1820,16 @@
       "weight": [
         {
           "id": "tra-tra-o-long-21:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-O-LONG-21-50G-STANDARD",
+          "price": 110000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-o-long-21:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-100G-STANDARD",
@@ -1749,7 +1839,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-21:1",
+          "id": "tra-tra-o-long-21:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-200G-STANDARD",
@@ -1759,7 +1849,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-21:2",
+          "id": "tra-tra-o-long-21:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-500G-STANDARD",
@@ -1772,6 +1862,16 @@
       "variants": [
         {
           "id": "tra-tra-o-long-21:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-O-LONG-21-50G-STANDARD",
+          "price": 110000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-o-long-21:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-100G-STANDARD",
@@ -1781,7 +1881,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-21:1",
+          "id": "tra-tra-o-long-21:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-200G-STANDARD",
@@ -1791,7 +1891,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-21:2",
+          "id": "tra-tra-o-long-21:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-21-500G-STANDARD",
@@ -1876,7 +1976,7 @@
       "slug": "tra-tra-o-long-23",
       "description": "Trà Ô Long lên men bán phần, hương hoa cỏ nhẹ và vị ngọt dịu. Uống nóng hay ủ lạnh đều hợp. Mức giá tầm trung trong dòng ô long.",
       "shortDescription": "Trà Ô Long lên men bán phần, hương hoa cỏ nhẹ và vị ngọt dịu. Uống nóng hay ủ lạnh đều hợp. Mức giá tầm trung trong dòng ô long.",
-      "price": 290000,
+      "price": 160000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -1895,6 +1995,16 @@
       "weight": [
         {
           "id": "tra-tra-o-long-23:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-O-LONG-23-50G-STANDARD",
+          "price": 160000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-o-long-23:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-100G-STANDARD",
@@ -1904,7 +2014,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-23:1",
+          "id": "tra-tra-o-long-23:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-200G-STANDARD",
@@ -1914,7 +2024,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-23:2",
+          "id": "tra-tra-o-long-23:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-500G-STANDARD",
@@ -1927,6 +2037,16 @@
       "variants": [
         {
           "id": "tra-tra-o-long-23:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-O-LONG-23-50G-STANDARD",
+          "price": 160000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-o-long-23:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-100G-STANDARD",
@@ -1936,7 +2056,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-23:1",
+          "id": "tra-tra-o-long-23:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-200G-STANDARD",
@@ -1946,7 +2066,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-o-long-23:2",
+          "id": "tra-tra-o-long-23:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-O-LONG-23-500G-STANDARD",
@@ -2184,7 +2304,7 @@
       "slug": "tra-tra-sen-33",
       "description": "Trà Sen ướp thủ công với hoa sen tươi, hương sen thanh nhẹ. Một món trà Việt dễ uống cho buổi chiều. Mức giá dễ bắt đầu trong dòng trà sen, hợp uống buổi chiều.",
       "shortDescription": "Trà Sen ướp thủ công với hoa sen tươi, hương sen thanh nhẹ. Một món trà Việt dễ uống cho buổi chiều. Mức giá dễ bắt đầu trong dòng trà sen, hợp uống buổi chiều.",
-      "price": 230000,
+      "price": 125000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -2203,6 +2323,16 @@
       "weight": [
         {
           "id": "tra-tra-sen-33:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SEN-33-50G-STANDARD",
+          "price": 125000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-sen-33:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-100G-STANDARD",
@@ -2212,7 +2342,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-33:1",
+          "id": "tra-tra-sen-33:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-200G-STANDARD",
@@ -2222,7 +2352,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-33:2",
+          "id": "tra-tra-sen-33:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-500G-STANDARD",
@@ -2235,6 +2365,16 @@
       "variants": [
         {
           "id": "tra-tra-sen-33:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SEN-33-50G-STANDARD",
+          "price": 125000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-sen-33:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-100G-STANDARD",
@@ -2244,7 +2384,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-33:1",
+          "id": "tra-tra-sen-33:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-200G-STANDARD",
@@ -2254,7 +2394,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-33:2",
+          "id": "tra-tra-sen-33:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-33-500G-STANDARD",
@@ -2338,7 +2478,7 @@
       "slug": "tra-tra-sen-34",
       "description": "Trà Sen ướp thủ công với hoa sen tươi, hương sen thanh nhẹ. Một món trà Việt dễ uống cho buổi chiều. Mức giá tầm trung trong dòng trà sen.",
       "shortDescription": "Trà Sen ướp thủ công với hoa sen tươi, hương sen thanh nhẹ. Một món trà Việt dễ uống cho buổi chiều. Mức giá tầm trung trong dòng trà sen.",
-      "price": 470000,
+      "price": 260000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -2357,6 +2497,16 @@
       "weight": [
         {
           "id": "tra-tra-sen-34:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SEN-34-50G-STANDARD",
+          "price": 260000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-sen-34:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-100G-STANDARD",
@@ -2366,7 +2516,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-34:1",
+          "id": "tra-tra-sen-34:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-200G-STANDARD",
@@ -2376,7 +2526,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-34:2",
+          "id": "tra-tra-sen-34:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-500G-STANDARD",
@@ -2389,6 +2539,16 @@
       "variants": [
         {
           "id": "tra-tra-sen-34:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-SEN-34-50G-STANDARD",
+          "price": 260000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-sen-34:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-100G-STANDARD",
@@ -2398,7 +2558,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-34:1",
+          "id": "tra-tra-sen-34:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-200G-STANDARD",
@@ -2408,7 +2568,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-sen-34:2",
+          "id": "tra-tra-sen-34:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-SEN-34-500G-STANDARD",
@@ -2645,7 +2805,7 @@
       "slug": "tra-tra-thao-moc-37",
       "description": "Trà thảo mộc hương thơm nhẹ, không chứa trà, dễ uống vào buổi tối. Hãm nóng và thưởng thức chậm. Mức giá dễ bắt đầu trong dòng thảo mộc, uống buổi tối.",
       "shortDescription": "Trà thảo mộc hương thơm nhẹ, không chứa trà, dễ uống vào buổi tối. Hãm nóng và thưởng thức chậm. Mức giá dễ bắt đầu trong dòng thảo mộc, uống buổi tối.",
-      "price": 250000,
+      "price": 140000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -2664,6 +2824,16 @@
       "weight": [
         {
           "id": "tra-tra-thao-moc-37:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-THAO-MOC-37-50G-STANDARD",
+          "price": 140000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-thao-moc-37:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-100G-STANDARD",
@@ -2673,7 +2843,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-37:1",
+          "id": "tra-tra-thao-moc-37:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-200G-STANDARD",
@@ -2683,7 +2853,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-37:2",
+          "id": "tra-tra-thao-moc-37:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-500G-STANDARD",
@@ -2696,6 +2866,16 @@
       "variants": [
         {
           "id": "tra-tra-thao-moc-37:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-THAO-MOC-37-50G-STANDARD",
+          "price": 140000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-thao-moc-37:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-100G-STANDARD",
@@ -2705,7 +2885,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-37:1",
+          "id": "tra-tra-thao-moc-37:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-200G-STANDARD",
@@ -2715,7 +2895,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-37:2",
+          "id": "tra-tra-thao-moc-37:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-37-500G-STANDARD",
@@ -2794,7 +2974,7 @@
       "slug": "tra-tra-thao-moc-40",
       "description": "Trà thảo mộc hương thơm nhẹ, không chứa trà, dễ uống vào buổi tối. Hãm nóng và thưởng thức chậm. Mức giá tầm trung trong dòng thảo mộc.",
       "shortDescription": "Trà thảo mộc hương thơm nhẹ, không chứa trà, dễ uống vào buổi tối. Hãm nóng và thưởng thức chậm. Mức giá tầm trung trong dòng thảo mộc.",
-      "price": 340000,
+      "price": 185000,
       "origin": "Việt Nam",
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
       "images": [
@@ -2813,6 +2993,16 @@
       "weight": [
         {
           "id": "tra-tra-thao-moc-40:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-THAO-MOC-40-50G-STANDARD",
+          "price": 185000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-thao-moc-40:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-100G-STANDARD",
@@ -2822,7 +3012,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-40:1",
+          "id": "tra-tra-thao-moc-40:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-200G-STANDARD",
@@ -2832,7 +3022,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-40:2",
+          "id": "tra-tra-thao-moc-40:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-500G-STANDARD",
@@ -2845,6 +3035,16 @@
       "variants": [
         {
           "id": "tra-tra-thao-moc-40:0",
+          "weight": "50g",
+          "boxType": "standard",
+          "sku": "TRA-TRA-THAO-MOC-40-50G-STANDARD",
+          "price": 185000,
+          "stockQuantity": 100,
+          "inStock": true,
+          "status": "ACTIVE"
+        },
+        {
+          "id": "tra-tra-thao-moc-40:1",
           "weight": "100g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-100G-STANDARD",
@@ -2854,7 +3054,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-40:1",
+          "id": "tra-tra-thao-moc-40:2",
           "weight": "200g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-200G-STANDARD",
@@ -2864,7 +3064,7 @@
           "status": "ACTIVE"
         },
         {
-          "id": "tra-tra-thao-moc-40:2",
+          "id": "tra-tra-thao-moc-40:3",
           "weight": "500g",
           "boxType": "standard",
           "sku": "TRA-TRA-THAO-MOC-40-500G-STANDARD",
@@ -3091,16 +3291,16 @@
     "tra-tra-shan-tuyet-2": "tra-tra-shan-tuyet-1",
     "tra-tra-shan-tuyet-3": "tra-tra-shan-tuyet-1",
     "tra-tra-shan-tuyet-4": "tra-tra-shan-tuyet-5",
-    "tra-tra-shan-tuyet-7": "tra-tra-shan-tuyet-6",
+    "tra-tra-shan-tuyet-7": "tra-tra-shan-tuyet-1",
     "tra-tra-shan-tuyet-8": "tra-tra-shan-tuyet-1",
     "tra-tra-shan-tuyet-9": "tra-tra-shan-tuyet-5",
     "tra-tra-shan-tuyet-10": "tra-tra-shan-tuyet-1",
     "tra-tra-xanh-14": "tra-tra-xanh-13",
-    "tra-tra-xanh-15": "tra-tra-xanh-11",
+    "tra-tra-xanh-15": "tra-tra-xanh-12",
     "tra-tra-xanh-16": "tra-tra-xanh-13",
-    "tra-tra-xanh-17": "tra-tra-xanh-12",
-    "tra-tra-xanh-18": "tra-tra-xanh-11",
-    "tra-tra-xanh-19": "tra-tra-xanh-12",
+    "tra-tra-xanh-17": "tra-tra-xanh-13",
+    "tra-tra-xanh-18": "tra-tra-xanh-12",
+    "tra-tra-xanh-19": "tra-tra-xanh-13",
     "tra-tra-xanh-20": "tra-tra-xanh-13",
     "tra-tra-o-long-24": "tra-tra-o-long-22",
     "tra-tra-o-long-25": "tra-tra-o-long-22",

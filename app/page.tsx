@@ -179,10 +179,10 @@ export default function Home() {
         <StorefrontContainer className="relative flex min-h-[60svh] items-center justify-center py-12 md:min-h-[65svh] md:py-20 lg:min-h-[70svh] lg:py-24">
           <div className="relative w-full max-w-3xl text-center">
             <h1 className="mb-6 text-4xl font-bold tracking-tight text-green-950 md:text-5xl lg:text-6xl">
-              Trà Việt cho người trẻ, nhấp một ngụm là vào nhịp
+              Trà Việt cho người trẻ: dễ pha, hợp gu mỗi ngày
             </h1>
             <p className="mx-auto mb-7 max-w-xl text-base text-stone-700 md:text-lg">
-              Pha dễ, không cần dụng cụ cầu kỳ. Bắt đầu bằng một hộp nhỏ để biết mình hợp vị nào.
+              Không cần ấm chén cầu kỳ. Thử một hộp nhỏ 4 vị để tìm ra ly trà quen của riêng bạn.
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <MarketingButtonLink
@@ -240,7 +240,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Mới uống trà?"
               title={<span id="home-starter-heading">Thử trước, chọn sau</span>}
-              description="Gói nhỏ 20g, giá nhẹ, để biết mình hợp vị nào rồi hãy mua gói lớn."
+              description="Gói nhỏ 20g vừa túi tiền: uống thử vài lần cho chắc vị, thích rồi mới chọn gói lớn."
               action={
                 <Button asChild variant="outline" className="rounded-full border-stone-300 text-stone-800">
                   <Link href="/san-pham?category=dung-thu">
@@ -546,7 +546,7 @@ export default function Home() {
         className="bg-gradient-to-br from-stone-50 to-amber-50/30"
         icon={<Gift className="h-6 w-6" aria-hidden="true" />}
         title="Nhận tin từ SIPVY"
-        description="Đăng ký để nhận công thức cold brew, mẹo pha trà và tin trà mới qua email. Không gửi quá nhiều."
+        description="Nhận công thức cold brew, mẹo pha trà và tin trà mới qua email — chỉ gửi khi có nội dung mới, không gửi dày."
       />
     </>
   )

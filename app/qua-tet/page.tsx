@@ -111,7 +111,7 @@ export default function TetGiftsPage() {
           </h1>
 
           <p className="mb-8 max-w-xl text-base leading-relaxed text-[#fbe3a1]/90 md:text-lg">
-            Hộp quà trà SIPVY gọn đẹp, kèm thiệp ghi đúng tên người nhận, để gửi lời chúc đến gia đình, bạn bè và đồng nghiệp dịp xuân Đinh Mùi.
+            Hộp quà trà SIPVY gọn đẹp, kèm thiệp ghi đúng tên người nhận — cùng bạn gửi lời chúc bình an tới gia đình, bạn bè và đồng nghiệp dịp xuân Đinh Mùi.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

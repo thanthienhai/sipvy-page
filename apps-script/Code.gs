@@ -20,7 +20,8 @@ const SHEETS = {
     name: "Đơn hàng",
     header: ["Thời gian", "Mã tham chiếu", "Họ tên", "Số điện thoại", "Email", "Địa chỉ", "Ghi chú",
              "Thanh toán", "Sản phẩm", "Tạm tính", "Phí giao hàng", "Tổng dự kiến", "Đồng ý xử lý dữ liệu", "Trạng thái",
-             "Là quà", "Người nhận", "SĐT người nhận", "Địa chỉ người nhận", "Lời nhắn thiệp"],
+             "Là quà", "Người nhận", "SĐT người nhận", "Địa chỉ người nhận", "Lời nhắn thiệp",
+             "Nguồn", "Mã giới thiệu", "UTM"],
     // Cột SĐT (4, 17) ghi dạng văn bản, nếu không Sheets biến "0912..." thành số 912... và mất số 0 đầu.
     textCols: [4, 17],
   },
@@ -59,13 +60,28 @@ function doPost(e) {
         .join("\n")
       const g = data.gift && data.gift.isGift === true ? data.gift : null
       if (g && (!g.recipientName || !g.recipientPhone)) return json_({ ok: false, error: "thiếu thông tin người nhận quà" })
+      const a = data.attribution || {}
+      const heardFrom = String(a.heardFromLabel || a.heardFrom || "").slice(0, 100)
+      const referralCode = String(a.referralCode || "").slice(0, 50)
+      const utmSummary = [
+        a.utm_source ? "utm_source=" + a.utm_source : "",
+        a.utm_medium ? "utm_medium=" + a.utm_medium : "",
+        a.utm_campaign ? "utm_campaign=" + a.utm_campaign : "",
+        a.utm_content ? "utm_content=" + a.utm_content : "",
+        a.utm_term ? "utm_term=" + a.utm_term : "",
+        a.landingPath ? "landing=" + a.landingPath : "",
+      ].filter(Boolean).join("&").slice(0, 300)
+      const utmLabel = a.utm_source ? String(a.utm_source) + (a.utm_medium ? " (" + a.utm_medium + ")" : "") : ""
+      const sourceText = heardFrom || utmLabel
       row = [now_(), data.reference, c.name, c.phone, c.email || "", c.address, c.note || "",
              data.payment === "bank" ? "Chuyển khoản" : "COD", itemsText, t.subtotal, t.shipping, t.total, "Có", "Mới",
              g ? "Có" : "", g ? g.recipientName : "", g ? g.recipientPhone : "",
-             g ? (g.recipientAddress || "(giao tới địa chỉ người đặt)") : "", g ? String(g.message || "").slice(0, 200) : ""]
+             g ? (g.recipientAddress || "(giao tới địa chỉ người đặt)") : "", g ? String(g.message || "").slice(0, 200) : "",
+             sourceText, referralCode, utmSummary]
       subject = "Đơn hàng mới " + data.reference
       body = [c.name, c.phone, c.address, "", itemsText, "", "Tổng dự kiến: " + t.total]
         .concat(g ? ["", "QUÀ TẶNG cho " + g.recipientName + " (" + g.recipientPhone + ")", "Lời nhắn: " + (g.message || "")] : [])
+        .concat(sourceText || referralCode ? ["", "Nguồn: " + (sourceText || "(trống)") + (referralCode ? " · Mã: " + referralCode : "")] : [])
         .join("\n")
     } else if (kind === "contact") {
       if (!data.name || !data.email || !data.message) return json_({ ok: false, error: "thiếu dữ liệu liên hệ" })

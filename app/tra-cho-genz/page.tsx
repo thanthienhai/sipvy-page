@@ -70,11 +70,10 @@ export default function GenZPage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 leading-[1.12] tracking-tight">
-                Trà cho người trẻ.
+                Trà cho người trẻ:
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-green-600 to-green-500">
-                  Dễ pha, tự chọn độ ngọt,
+                  pha gọn, tự chọn độ ngọt.
                 </span>
-                pha gọn, không cầu kỳ.
               </h1>
 
               <p className="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
