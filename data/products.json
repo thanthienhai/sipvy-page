@@ -48,7 +48,7 @@
       "images": [
         {
           "id": "hop-kham-pha-4-vi:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
+          "url": "/products/hop-kham-pha-4-vi.png",
           "alt": "Hộp khám phá 4 vị",
           "isPrimary": true
         }
@@ -582,7 +582,7 @@
       "images": [
         {
           "id": "hop-qua-tang-ban:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
+          "url": "/products/hop-qua-tang-ban.png",
           "alt": "Hộp quà Tặng bạn",
           "isPrimary": true
         }
@@ -656,7 +656,7 @@
       "images": [
         {
           "id": "hop-qua-tang-nguoi-thuong:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
+          "url": "/products/hop-qua-tang-nguoi-thuong.png",
           "alt": "Hộp quà Tặng người thương",
           "isPrimary": true
         }
@@ -730,7 +730,7 @@
       "images": [
         {
           "id": "hop-qua-bieu-bo-me:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
+          "url": "/products/hop-qua-bieu-bo-me.png",
           "alt": "Hộp quà Biếu bố mẹ",
           "isPrimary": true
         }
