@@ -40,7 +40,7 @@
     "tra-tra-sen-34": { "name": "Trà Sen · Tuyển chọn", "note": "Mức giá tầm trung trong dòng trà sen.", "tags": ["tuyen-chon"], "provisional": true },
     "tra-tra-sen-29": { "name": "Trà Sen · Quà biếu", "note": "Mức giá cao trong dòng trà sen, hợp để làm quà biếu.", "tags": ["qua-tang", "qua-tet"], "provisional": true },
 
-    "tra-tra-thao-moc-37": { "name": "Trà Thảo Mộc · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng thảo mộc, uống buổi tối.", "tags": ["hang-ngay"], "featured": true, "provisional": true },
+    "tra-tra-thao-moc-37": { "name": "Trà Thảo Mộc · Hằng ngày", "note": "Mức giá dễ bắt đầu trong dòng thảo mộc, uống buổi tối.", "tags": ["hang-ngay"], "provisional": true },
     "tra-tra-thao-moc-40": { "name": "Trà Thảo Mộc · Tuyển chọn", "note": "Mức giá tầm trung trong dòng thảo mộc.", "tags": ["tuyen-chon"], "provisional": true },
     "tra-tra-thao-moc-35": { "name": "Trà Thảo Mộc · Quà biếu", "note": "Mức giá cao trong dòng thảo mộc, hợp để làm quà.", "tags": ["qua-tang"], "provisional": true }
   },

@@ -19,7 +19,8 @@ import StorefrontContainer from '@/components/storefront/storefront-container'
 export default function CartPage() {
   const { cart } = useCart()
   const [order, setOrder] = useState<OrderResult | null>(null)
-  const upsellItems = getCrossSellItems()
+  // Hộp quà Tặng bạn (199.000đ) và Hộp khám phá (165.000đ) giúp gom đủ mức miễn phí vận chuyển nhanh hơn gói thử 20g.
+  const upsellItems = getCrossSellItems(undefined, 8, { extraSlugs: ["hop-qua-tang-ban"], sortByPriceDesc: true })
 
   return (
     // The mobile checkout bar below is sticky (not fixed): it rests above the footer at the end of
@@ -62,7 +63,7 @@ export default function CartPage() {
                 </CardContent>
               </Card>
 
-              <CrossSell items={upsellItems} />
+              <CrossSell items={upsellItems} max={4} />
 
               {/* Continue Shopping */}
               <div className="flex justify-start">
