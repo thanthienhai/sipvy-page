@@ -25,6 +25,7 @@ import ProductRail from "@/components/storefront/product-rail"
 import SectionHeading from "@/components/storefront/section-heading"
 import StorefrontContainer from "@/components/storefront/storefront-container"
 import { MarketingButtonLink } from "@/components/storefront/marketing-link"
+import PreorderBadge from "@/components/tet/preorder-badge"
 import DeadlineCountdown from "@/components/tet/deadline-countdown"
 import { Coin, Couplet, DaoBranch, LATTICE_BG, Lantern, MaiBranch, PatternStrip, RedEnvelope } from "@/components/tet/ornaments"
 
@@ -57,7 +58,7 @@ const SERVICES = [
   {
     icon: Truck,
     title: "Giao hàng dịp Tết",
-    desc: "Thời gian giao dự kiến 2–5 ngày làm việc (sau 1 ngày xử lý đơn); đặt sớm để kịp dịp Tết. Mỗi đơn giao tới một địa chỉ; tặng nhiều nơi thì đặt nhiều đơn.",
+    desc: "Hộp quà bắt đầu giao từ 15/12/2026; sau mốc này thời gian giao dự kiến 2–5 ngày làm việc (sau 1 ngày xử lý đơn). Đặt sớm để kịp dịp Tết. Mỗi đơn giao tới một địa chỉ; tặng nhiều nơi thì đặt nhiều đơn.",
   },
   {
     icon: ShieldCheck,
@@ -73,7 +74,8 @@ const TIMELINE = [
   { date: "Từ 03/02/2027 (27/12 Âm)", label: "Ngừng nhận đơn mới", desc: "Đơn đặt từ ngày này khó kịp giao trước Tết; SIPVY tập trung giao các đơn đã đặt" },
 ]
 
-const WISHES = ["Phúc", "Lộc", "Thọ", "An khang", "Thịnh vượng"]
+// Nói thẳng với người mua 25–35 tuổi: chọn nhanh, có thiệp, giao thẳng đến người nhận.
+const BENEFITS = ["Chọn gọn trong 1 phút", "Thiệp ghi sẵn lời nhắn của bạn", "Giao thẳng đến địa chỉ bố mẹ, người thương"]
 
 export default function TetGiftsPage() {
   // Hộp quà có sẵn (danh mục "qua-tang") hiện riêng; trà lẻ gắn thẻ Tết nằm ở khu bên dưới.
@@ -144,13 +146,13 @@ export default function TetGiftsPage() {
         <PatternStrip className="absolute inset-x-0 bottom-0 opacity-80" />
       </EditorialHero>
 
-      {/* ============ LỜI CHÚC ============ */}
-      <div className="bg-[#f2c14e] py-2.5 text-[#5a080f]" aria-hidden="true">
-        <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 text-sm font-bold uppercase tracking-[0.2em]">
-          {WISHES.map((w, i) => (
-            <li key={w} className="flex items-center gap-5">
-              {w}
-              {i < WISHES.length - 1 && <Coin size={16} className="hidden sm:block" />}
+      {/* ============ LỢI ÍCH NHANH ============ */}
+      <div className="bg-[#f2c14e] py-3 text-[#5a080f]">
+        <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 text-sm font-semibold sm:text-base">
+          {BENEFITS.map((b, i) => (
+            <li key={b} className="flex items-center gap-6">
+              {b}
+              {i < BENEFITS.length - 1 && <Coin size={16} className="hidden lg:block" />}
             </li>
           ))}
         </ul>
@@ -164,12 +166,16 @@ export default function TetGiftsPage() {
           className="bg-white"
           eyebrow="Hộp quà Tết"
           title="Hộp quà có sẵn"
-          description="Mỗi hộp kèm thiệp lời nhắn. Ở bước đặt hàng, bật mục “Đây là quà tặng” để ghi lời nhắn và thông tin người nhận."
+          description="Mỗi hộp kèm thiệp lời nhắn. Ở bước đặt hàng, bật mục “Đây là quà tặng” để ghi lời nhắn và thông tin người nhận. Hộp quà nhận đặt trước và bắt đầu giao từ 15/12/2026."
         >
           <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {boxes.map((item) => (
               <li key={item.slug}>
-                <ProductCard item={item} tone="amber" />
+                <ProductCard
+                  item={item}
+                  tone="amber"
+                  stockBadge={<PreorderBadge inStock={item.inStock} stockQuantity={item.stockQuantity} />}
+                />
               </li>
             ))}
           </ul>

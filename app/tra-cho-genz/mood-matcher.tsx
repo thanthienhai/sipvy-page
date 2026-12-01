@@ -17,7 +17,11 @@ interface MoodData {
   badge: string
   title: string
   desc: string
+  /** Sản phẩm gợi ý: gói thử 20g hoặc Hộp khám phá (phễu "Thử trước, chọn sau"). */
   slug: string
+  /** Gói lớn tương ứng, để người dùng chuyển sang sau khi thử. */
+  fullSlug: string
+  fullLabel?: string
   prepTime: string
   tip: string
 }
@@ -27,21 +31,24 @@ const MOODS: MoodData[] = [
     key: "deadline",
     label: "Cày Deadline",
     sub: "Trà hậu ngọt cho buổi làm việc dài",
-    badge: "Chế độ: Deadline Slayer",
-    title: "Shan Tuyết hậu ngọt cho buổi làm việc dài",
-    desc: "Trà Shan Tuyết cổ thụ, hậu ngọt. Hợp để pha một bình lớn đặt cạnh bàn làm việc.",
-    slug: "tra-tra-shan-tuyet-1",
+    badge: "Gợi ý cho lúc chạy deadline",
+    title: "Thử Shan Tuyết hậu ngọt cho buổi làm việc dài",
+    desc: "Gói thử 20g trà Shan Tuyết cổ thụ, hậu ngọt, pha được khoảng 2–4 lần. Hợp để hãm một bình đặt cạnh bàn làm việc; thích rồi hãy chọn gói lớn.",
+    slug: "goi-thu-shan-tuyet",
+    fullSlug: "tra-tra-shan-tuyet-1",
     prepTime: "3 phút hãm nóng",
-    tip: "Mẹo nhỏ: Hãm một bình lớn buổi sáng, rót dần trong ngày.",
+    tip: "Mẹo nhỏ: Hãm một bình buổi sáng, rót dần trong ngày.",
   },
   {
     key: "chill",
     label: "Chill Buổi Tối",
-    sub: "Trà thảo mộc dịu nhẹ buổi tối",
-    badge: "Chế độ: Chill Tối",
-    title: "Trà thảo mộc dịu nhẹ buổi tối",
-    desc: "Trà thảo mộc hương thơm nhẹ, không chứa lá trà nên hợp cho buổi tối. Hãm nóng và thưởng thức chậm sau một ngày dài.",
-    slug: "tra-tra-thao-moc-37",
+    sub: "Nhẹ nhàng cho buổi tối",
+    badge: "Gợi ý cho buổi tối thư giãn",
+    title: "Thử 4 vị, chọn vị dịu nhẹ cho buổi tối",
+    desc: "Hộp khám phá gồm 4 gói 20g (Shan Tuyết, trà xanh, ô long, trà sen) để bạn nếm thử và chọn vị hợp mình. Trà sen và ô long thường dịu hơn; nếu nhạy caffeine, hãy hỏi SIPVY trước.",
+    slug: "hop-kham-pha-4-vi",
+    fullSlug: "tra-tra-thao-moc-37",
+    fullLabel: "Muốn trà thảo mộc không chứa lá trà? Xem gói 50g",
     prepTime: "3 phút hãm nóng",
     tip: "Mẹo nhỏ: Thưởng thức lúc 21:00 tối kết hợp nghe playlist Lofi chill.",
   },
@@ -49,10 +56,11 @@ const MOODS: MoodData[] = [
     key: "glow",
     label: "Nhẹ Nhàng Thanh Vị",
     sub: "Vị thanh, chát nhẹ, hậu ngọt",
-    badge: "Chế độ: Thanh Vị",
-    title: "Trà xanh thanh nhẹ, hậu ngọt",
-    desc: "Hương cốm non, vị chát nhẹ, hậu ngọt. Hợp để thưởng thức nhẹ nhàng trong ngày, uống nóng hoặc đổ lên đá.",
-    slug: "tra-tra-xanh-11",
+    badge: "Gợi ý cho ngày muốn uống thanh nhẹ",
+    title: "Thử trà xanh thanh nhẹ, hậu ngọt",
+    desc: "Gói thử 20g trà xanh, hương cốm non, vị chát nhẹ, hậu ngọt, pha được khoảng 2–4 lần. Uống nóng hoặc đổ lên đá đều hợp.",
+    slug: "goi-thu-tra-xanh",
+    fullSlug: "tra-tra-xanh-11",
     prepTime: "Hãm 1–2 phút",
     tip: "Mẹo nhỏ: Thả thêm 2 lát dưa chuột hoặc chanh vàng vào bình nước để thêm hương thơm mát.",
   },
@@ -60,10 +68,11 @@ const MOODS: MoodData[] = [
     key: "milktea",
     label: "Thèm Trà Sữa",
     sub: "Thơm dịu, hợp pha cùng sữa",
-    badge: "Chế độ: Trà Sữa Mộc",
-    title: "Ô Long thơm dịu, hợp pha cùng sữa",
-    desc: "Ô Long thơm dịu, hậu ngọt. Pha đậm rồi thêm sữa và đá để có ly trà sữa mộc tại bàn làm việc.",
-    slug: "tra-tra-o-long-21",
+    badge: "Gợi ý cho lúc thèm trà sữa",
+    title: "Thử Ô Long thơm dịu, hợp pha cùng sữa",
+    desc: "Gói thử 20g trà ô long thơm dịu, hậu ngọt, pha được khoảng 2–4 lần. Pha đậm rồi thêm sữa và đá để có ly trà sữa mộc tại bàn làm việc.",
+    slug: "goi-thu-o-long",
+    fullSlug: "tra-tra-o-long-21",
     prepTime: "5 phút tại bàn làm việc",
     tip: "Mẹo nhỏ: Dùng sữa tươi thanh trùng + 1 thìa mật ong, béo ngậy và dễ uống.",
   },
@@ -77,7 +86,7 @@ function resolveProduct(slug: string) {
   return {
     product,
     variant,
-    name: `${product.name}${variant ? ` (${variant.weight})` : ""}`,
+    name: product.category.slug === "dung-thu" || !variant ? product.name : `${product.name} (${variant.weight})`,
     price: variant?.price ?? product.price,
     image: product.images?.[0]?.url ?? "/art/cat-xanh.svg",
   }
@@ -207,8 +216,11 @@ export default function MoodMatcher() {
                 onClick={handleQuickAdd}
                 className="w-full h-10 rounded-xl bg-green-500 hover:bg-green-400 text-stone-950 font-extrabold text-sm tracking-wider uppercase transition-all shadow-md"
               >
-                Chọn vị này ngay
+                Thêm vào giỏ
               </Button>
+              <Link href={`/san-pham/${mood.fullSlug}`} className="block text-xs text-green-300 underline-offset-2 hover:underline">
+                {mood.fullLabel ?? "Thích vị này? Xem gói lớn"}
+              </Link>
             </div>
 
           </div>

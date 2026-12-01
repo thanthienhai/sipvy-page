@@ -350,7 +350,7 @@ export default function Header() {
                 size="icon"
                 onClick={dismissAnnouncement}
                 className="-my-1.5 h-11 w-11 shrink-0 rounded-full text-white hover:bg-green-700 hover:text-white"
-                aria-label="Đóng thông báo khuyến mãi"
+                aria-label="Đóng thông báo"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </Button>

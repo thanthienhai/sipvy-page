@@ -2,9 +2,10 @@ import { getProducts } from "@/lib/data/products"
 import type { CrossSellItem } from "@/components/product/cross-sell"
 
 /** Gói dùng thử (mỗi gói đúng một biến thể bán được) để gợi ý mua kèm / thêm cho đủ miễn phí vận chuyển. */
-export function getCrossSellItems(excludeSlug?: string, limit = 8): CrossSellItem[] {
-  return getProducts()
-    .filter((p) => p.slug !== excludeSlug && p.category.slug === "dung-thu" && p.inStock)
+export function getCrossSellItems(excludeSlug?: string, limit = 8, options: { extraSlugs?: string[]; sortByPriceDesc?: boolean } = {}): CrossSellItem[] {
+  const extra = options.extraSlugs ?? []
+  const items = getProducts()
+    .filter((p) => p.slug !== excludeSlug && (p.category.slug === "dung-thu" || extra.includes(p.slug)) && p.inStock)
     .flatMap((p): CrossSellItem[] => {
       const sellable = (p.variants || p.weight).filter((v) => v.status === "ACTIVE" && v.inStock && v.stockQuantity > 0)
       if (sellable.length !== 1) return []
@@ -20,5 +21,7 @@ export function getCrossSellItems(excludeSlug?: string, limit = 8): CrossSellIte
         },
       ]
     })
-    .slice(0, limit)
+  // Giỏ hàng: món giá cao đứng trước để khách dễ gom đủ mức miễn phí vận chuyển bằng ít món hơn.
+  if (options.sortByPriceDesc) items.sort((a, b) => b.price - a.price)
+  return items.slice(0, limit)
 }

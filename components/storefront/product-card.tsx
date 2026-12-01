@@ -40,6 +40,8 @@ interface ProductCardProps {
   sizes?: string
   priority?: boolean
   showStock?: boolean
+  /** Thay nhãn tình trạng mặc định (ví dụ nhãn "Nhận đặt trước"). Chỉ hiện khi showStock bật. */
+  stockBadge?: ReactNode
   /** Overrides the default detail URL (e.g. to append a `returnTo` query). */
   href?: string
   /** Saves the catalog scroll position before navigating (client link; the card itself stays a server component). */
@@ -63,6 +65,7 @@ export default function ProductCard({
   sizes,
   priority = false,
   showStock = true,
+  stockBadge,
   footer,
   href: hrefOverride,
   trackListNavigation = false,
@@ -152,7 +155,7 @@ export default function ProductCard({
                 <span className="sr-only">Khoảng</span> {formatVnd(item.perServing)} mỗi lần pha
               </p>
             ) : null}
-            {showStock && <StatusBadge kind="stock" status={stockKey} label={stockLabel} />}
+            {showStock && (stockBadge ?? <StatusBadge kind="stock" status={stockKey} label={stockLabel} />)}
           </div>
           {footer && <div className="mt-3">{footer}</div>}
         </div>
