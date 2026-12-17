@@ -4,11 +4,12 @@ import { ImageIcon } from "lucide-react"
 
 import PageHeader from "@/components/storefront/page-header"
 import StorefrontContainer from "@/components/storefront/storefront-container"
+import { withBase } from "@/lib/config"
 import { teaCredits, TEA_META, TEA_IDS, type TeaId } from "@/lib/data/tea-visuals"
 
 export const metadata: Metadata = {
   title: "Nguồn ảnh và ghi công | SIPVY",
-  description: "Danh sách tác giả, giấy phép và nguồn của các ảnh lá trà đã tách nền được dùng trên website SIPVY.",
+  description: "Danh sách tác giả, giấy phép và nguồn của các ảnh lá trà, hoa sen và thảo mộc được dùng trên website SIPVY.",
   alternates: { canonical: "/nguon-anh" },
   robots: { index: true, follow: true },
 }
@@ -24,7 +25,7 @@ export default function ImageCreditsPage() {
         breadcrumbs={[{ href: "/", label: "Trang chủ" }, { label: "Nguồn ảnh" }]}
         icon={<ImageIcon className="h-7 w-7" aria-hidden="true" />}
         title="Nguồn ảnh và ghi công"
-        description="Các ảnh lá trà trên website được cắt nền từ ảnh do các tác giả chia sẻ theo giấy phép mở. Cảm ơn các tác giả dưới đây."
+        description="Các ảnh lá trà, hoa sen và thảo mộc trên website được chỉnh sửa từ ảnh do các tác giả chia sẻ theo giấy phép mở. Cảm ơn các tác giả dưới đây."
       />
 
       <StorefrontContainer className="py-10 md:py-14">
@@ -35,6 +36,32 @@ export default function ImageCreditsPage() {
           </p>
           <p>
             Hình minh hoạ chỉ thể hiện hình dáng chung của từng loại trà; không đại diện cho một sản phẩm, vùng trồng hay lô hàng cụ thể.
+          </p>
+          <p>
+            Một số ảnh trong danh sách dưới đây cũng là ảnh thô được SIPVY tách nền, cân màu và ghép cùng typography/mã màu để tạo ảnh sản phẩm SIPVY POP
+            và NIGHT BREW, đồng thời ghép thành thumbnail tối giản (chỉ cụm lá trà thành phần) cho các hộp combo ở giỏ hàng và mục Mua kèm, và thành ô danh mục
+            lá trà thật ở trang chủ. Riêng ảnh hỗn hợp thảo mộc khô trung tính dùng cho dòng Trà Thảo Mộc là ảnh của{" "}
+            <span className="font-semibold text-stone-800">lil artsy</span> trên Pexels, theo{" "}
+            <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer" className="text-green-800 underline-offset-2 hover:underline">
+              Pexels License
+            </a>
+            ; ảnh đã được cắt, cân màu và ghép vào thiết kế sản phẩm.{" "}
+            <a
+              href="https://www.pexels.com/photo/white-and-brown-ceramic-bowl-1793035/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-green-800 underline-offset-2 hover:underline"
+            >
+              Xem ảnh gốc trên Pexels
+            </a>
+            .
+          </p>
+          <p>
+            Hồ sơ nguồn chi tiết theo từng ảnh sản phẩm (tác giả, giấy phép, URL nguồn và ghi chú chỉnh sửa) được lưu tại{" "}
+            <a href={withBase("/products/manifest.json")} className="text-green-800 underline-offset-2 hover:underline">
+              manifest ảnh sản phẩm
+            </a>
+            .
           </p>
         </div>
 

@@ -26,6 +26,11 @@ interface RelatedProductActionProps {
   inStock: boolean
   /** Set only when the product has exactly one ACTIVE in-stock variant (the unambiguous default). */
   defaultVariant: RelatedProductActionVariant | null
+  /** Nhãn khi phải vào trang chi tiết để chọn quy cách. */
+  chooseLabel?: string
+  /** Nguồn đo lường add_to_cart. */
+  source?: string
+  className?: string
 }
 
 /** Real add-to-cart for the unambiguous case; otherwise a link to the product page to pick a variant. */
@@ -36,6 +41,9 @@ export default function RelatedProductAction({
   image,
   inStock,
   defaultVariant,
+  chooseLabel = "Chọn biến thể",
+  source = "related",
+  className,
 }: RelatedProductActionProps) {
   const { addToCart } = useCart()
   const { toast } = useToast()
@@ -43,7 +51,7 @@ export default function RelatedProductAction({
 
   if (!inStock) {
     return (
-      <Button size="sm" className="w-full xs:w-auto" disabled>
+      <Button size="sm" className={className ?? "w-full xs:w-auto"} disabled>
         Hết hàng
       </Button>
     )
@@ -51,8 +59,8 @@ export default function RelatedProductAction({
 
   if (!defaultVariant) {
     return (
-      <Button asChild size="sm" className="bg-green-800 text-white hover:bg-green-900 w-full xs:w-auto">
-        <Link href={`/san-pham/${slug}`}>Chọn biến thể</Link>
+      <Button asChild size="sm" className={`bg-green-800 text-white hover:bg-green-900 ${className ?? "w-full xs:w-auto"}`}>
+        <Link href={`/san-pham/${slug}`} aria-label={`${chooseLabel}: ${name}`}>{chooseLabel}</Link>
       </Button>
     )
   }
@@ -71,7 +79,7 @@ export default function RelatedProductAction({
       stockQuantity: defaultVariant.stockQuantity,
       quantity: 1,
     })
-    track("add_to_cart", { product: slug, variant: defaultVariant.weight, quantity: 1, value: defaultVariant.price, source: "related" })
+    track("add_to_cart", { product: slug, variant: defaultVariant.weight, quantity: 1, value: defaultVariant.price, source })
     setAdded(true)
     toast({ title: "Đã thêm vào giỏ hàng", description: `${name} · ${defaultVariant.weight}` })
     window.setTimeout(() => setAdded(false), 2000)
@@ -81,12 +89,13 @@ export default function RelatedProductAction({
     <Button
       type="button"
       size="sm"
-      className="bg-green-800 hover:bg-green-900 text-white w-full xs:w-auto"
+      className={`bg-green-800 hover:bg-green-900 text-white ${className ?? "w-full xs:w-auto"}`}
       onClick={handleAdd}
-      aria-label={`Thêm vào giỏ: ${name}`}
+      aria-live="polite"
+      aria-label={`Thêm vào giỏ: ${name} (${defaultVariant.weight})`}
     >
       {added ? <Check className="h-4 w-4 mr-1" aria-hidden="true" /> : <ShoppingCart className="h-4 w-4 mr-1" aria-hidden="true" />}
-      {added ? "Đã thêm" : "Thêm vào giỏ"}
+      {added ? "Đã thêm vào giỏ" : `Thêm vào giỏ · ${defaultVariant.weight}`}
     </Button>
   )
 }

@@ -11,7 +11,7 @@ import {
   ChevronDown,
 } from "lucide-react"
 
-import { SITE_LEGAL } from "@/lib/site-config"
+import { SITE_CONTACT, SITE_LEGAL } from "@/lib/site-config"
 
 const SHOP_LINKS = [
   { href: "/san-pham", label: "Tất cả sản phẩm" },
@@ -19,6 +19,8 @@ const SHOP_LINKS = [
   { href: "/san-pham?category=tra-shan-tuyet", label: "Trà Shan Tuyết" },
   { href: "/san-pham?category=tra-o-long", label: "Trà ô long" },
   { href: "/san-pham?category=tra-xanh", label: "Trà xanh" },
+  { href: "/san-pham?category=tra-sen", label: "Trà sen" },
+  { href: "/san-pham?category=tra-thao-moc", label: "Trà thảo mộc" },
   { href: "/qua-tang", label: "Quà tặng" },
   { href: "/qua-tet", label: "Quà Tết" },
 ]
@@ -138,10 +140,10 @@ export default function Footer() {
                 <Phone className="h-4 w-4 shrink-0 mt-0.5 text-green-300" />
                 <div>
                   <a
-                    href="tel:0362023048"
+                    href={SITE_CONTACT.hotlineHref}
                     className="text-white font-medium hover:text-green-200 transition-colors block"
                   >
-                    0362 023 048
+                    {SITE_CONTACT.hotline}
                   </a>
                   <p className="text-xs text-green-200/70">Hotline 8:00 - 22:00</p>
                 </div>
@@ -149,10 +151,10 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 shrink-0 mt-0.5 text-green-300" />
                 <a
-                  href="mailto:sipvy@sipvy.com"
+                  href={`mailto:${SITE_CONTACT.email}`}
                   className="inline-block py-2 text-green-100/90 hover:text-white transition-colors"
                 >
-                  sipvy@sipvy.com
+                  {SITE_CONTACT.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -217,7 +219,7 @@ export default function Footer() {
 
       {/* ============ BOTTOM BAR ============ */}
       <div className="border-t border-green-800/60 bg-green-950/40">
-        <div className="container mx-auto px-4 md:px-6 py-4">
+        <div className="container mx-auto px-4 md:px-6 pt-4 pb-24 sm:pb-20">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <p className="text-green-200/70">
               © {new Date().getFullYear()} <span className="font-semibold text-white">{SITE_LEGAL.companyName ?? "SIPVY"}</span>.

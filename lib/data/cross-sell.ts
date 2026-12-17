@@ -1,4 +1,4 @@
-import { getProducts } from "@/lib/data/products"
+import { getProducts, getProductThumbnail } from "@/lib/data/products"
 import type { CrossSellItem } from "@/components/product/cross-sell"
 
 /** Gói dùng thử (mỗi gói đúng một biến thể bán được) để gợi ý mua kèm / thêm cho đủ miễn phí vận chuyển. */
@@ -15,7 +15,8 @@ export function getCrossSellItems(excludeSlug?: string, limit = 8, options: { ex
           productId: p.id,
           slug: p.slug,
           name: p.name,
-          image: p.images[0]?.url ?? "/placeholder.svg",
+          // Mua kèm chỉ hiện ảnh 80px: dùng thumbnail tối giản của combo, fallback ảnh chính.
+          image: getProductThumbnail(p),
           price: v.price,
           defaultVariant: { id: v.id, sku: v.sku, boxType: v.boxType, weight: v.weight, price: v.price, stockQuantity: v.stockQuantity },
         },

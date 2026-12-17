@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { formatVnd } from "@/lib/format"
 import { parseGrams, pricePerServing } from "@/lib/product-labels"
 import { useRouter } from "next/navigation"
-import { RefreshCw, Share2, ShoppingCart, Truck, Gift, Zap } from "lucide-react"
+import { Banknote, Minus, Phone, Plus, RefreshCw, Share2, ShoppingCart, Truck, Zap } from "lucide-react"
 
 import { useCart } from "@/contexts/cart-context"
 import { Product } from "@/lib/types"
@@ -14,7 +14,8 @@ import { Input } from "@/components/ui/input"
 import ChatLink from "@/components/storefront/chat-link"
 import { useToast } from "@/hooks/use-toast"
 import { track } from "@/lib/analytics"
-import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping"
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FLAT_FEE } from "@/lib/shipping"
+import { SITE_CONTACT } from "@/lib/site-config"
 
 /** "100g", hoặc "100g · hộp quà" khi loại hộp khác mặc định "standard" (mã kỹ thuật không hiện cho khách). */
 function variantLabel(variant: { weight: string; boxType?: string | null }) {
@@ -54,7 +55,8 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
     selectedWeight?.originalPrice && selectedWeight.originalPrice > selectedWeight.price ? selectedWeight.originalPrice : undefined
   const discountPercent = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0
   const perServing = pricePerServing(parseGrams(selectedWeight?.weight ?? ""), product.servingGrams, price)
-  const image = product.images.find((item) => item.isPrimary)?.url || product.images[0]?.url || "/placeholder.svg"
+  // Ảnh lưu vào giỏ là thumbnail nhỏ (combo tối giản); gallery/chi tiết vẫn dùng ảnh chính.
+  const image = product.thumbnail || product.images.find((item) => item.isPrimary)?.url || product.images[0]?.url || "/placeholder.svg"
 
   useEffect(() => {
     const target = purchaseButtonRef.current
@@ -203,7 +205,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
             {variants.map((weight) => {
               const disabled = weight.status !== "ACTIVE" || !weight.inStock || weight.stockQuantity < 1
               const grams = parseGrams(weight.weight)
-              const per100 = grams && grams !== 100 ? Math.round(weight.price / grams * 100 / 1000) * 1000 : null
+              const per100 = grams ? Math.round(weight.price / grams * 100 / 1000) * 1000 : null
               const checked = selectedWeightId === weight.id
               return (
                 <label
@@ -227,7 +229,7 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
                   />
                   <span className="font-semibold text-stone-900">{variantLabel(weight)}</span>
                   <span className="text-green-800">{formatVnd(weight.price)}</span>
-                  {per100 ? <span className="text-xs text-stone-600">≈ {formatVnd(per100)}/100g</span> : null}
+                  <span className="min-h-4 text-xs text-stone-600">{per100 ? `≈ ${formatVnd(per100)}/100g` : "\u00a0"}</span>
                   {disabled ? <span className="text-xs text-red-700">Hết hàng</span> : null}
                 </label>
               )
@@ -242,21 +244,56 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
 
       <div className="space-y-2">
         <label htmlFor="product-quantity" className="text-sm font-medium text-green-900">Số lượng:</label>
-        <Input
-          id="product-quantity"
-          type="number"
-          min={1}
-          max={Math.max(1, stockQuantity)}
-          value={quantityInput}
-          onChange={(event) => {
-            setQuantityInput(event.target.value)
-            setError(null)
-            setSuccess(false)
-          }}
-          className="w-28"
-          disabled={!isInStock}
-          aria-describedby="product-purchase-message"
-        />
+        <div className="flex w-fit items-stretch overflow-hidden rounded-lg border border-stone-300">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-11 w-11 rounded-none"
+            disabled={!isInStock || !(Number(quantityInput) > 1)}
+            aria-label="Giảm số lượng"
+            onClick={() => {
+              const next = Math.max(1, (Number.parseInt(quantityInput, 10) || 1) - 1)
+              setQuantityInput(String(next))
+              setError(null)
+              setSuccess(false)
+            }}
+          >
+            <Minus className="h-4 w-4" aria-hidden="true" />
+          </Button>
+          <Input
+            id="product-quantity"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={Math.max(1, stockQuantity)}
+            value={quantityInput}
+            onChange={(event) => {
+              setQuantityInput(event.target.value)
+              setError(null)
+              setSuccess(false)
+            }}
+            className="h-11 w-16 rounded-none border-0 text-center focus-visible:ring-inset"
+            disabled={!isInStock}
+            aria-describedby="product-purchase-message"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-11 w-11 rounded-none"
+            disabled={!isInStock || Number(quantityInput) >= stockQuantity}
+            aria-label="Tăng số lượng"
+            onClick={() => {
+              const next = Math.min(Math.max(1, stockQuantity), (Number.parseInt(quantityInput, 10) || 0) + 1)
+              setQuantityInput(String(next))
+              setError(null)
+              setSuccess(false)
+            }}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex items-center gap-2">
@@ -288,15 +325,22 @@ export default function ProductPurchaseControls({ product }: ProductPurchaseCont
             Mua ngay
           </Button>
         )}
-        <ul className="space-y-1.5 pt-1 text-sm text-stone-700">
+        <ul className="space-y-1.5 rounded-xl border border-green-100 bg-green-50/60 p-3 text-sm text-stone-700" aria-label="Cam kết khi đặt hàng">
           <li className="flex items-center gap-2">
-            <Truck className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Giao toàn quốc 2–5 ngày làm việc (sau 1 ngày xử lý đơn)
+            <Banknote className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Thanh toán khi nhận hàng (COD) hoặc chuyển khoản khi SIPVY xác nhận đơn
           </li>
           <li className="flex items-center gap-2">
-            <RefreshCw className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Đổi trả 7 ngày nếu lỗi hoặc giao sai
+            <Truck className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Giao toàn quốc 2–5 ngày làm việc · Phí giao {formatVnd(SHIPPING_FLAT_FEE)}, miễn phí từ {formatVnd(FREE_SHIPPING_THRESHOLD)}
           </li>
           <li className="flex items-center gap-2">
-            <Gift className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Miễn phí vận chuyển từ {formatVnd(FREE_SHIPPING_THRESHOLD)}
+            <RefreshCw className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Đổi trả 7 ngày nếu lỗi, hư hỏng do vận chuyển hoặc giao sai
+          </li>
+          <li className="flex items-center gap-2">
+            <Phone className="h-4 w-4 shrink-0 text-green-800" aria-hidden="true" /> Cần tư vấn? Gọi{" "}
+            <a href={SITE_CONTACT.hotlineHref} className="font-semibold text-green-900 underline-offset-2 hover:underline">
+              {SITE_CONTACT.hotline}
+            </a>{" "}
+            ({SITE_CONTACT.supportHours})
           </li>
         </ul>
         <div className="flex gap-2">

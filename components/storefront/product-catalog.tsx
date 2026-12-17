@@ -1,9 +1,8 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
-import { ChevronRight, ChevronLeft, Search, X, Package } from "lucide-react"
+import { useSearchParams } from "next/navigation"
+import { ChevronRight, ChevronLeft, X, Package } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -48,10 +47,8 @@ function getPaginationItems(current: number, total: number): PaginationItem[] {
 
 export default function ProductCatalog() {
   const searchParams = useSearchParams()
-  const router = useRouter()
   const query = parseProductListQuery(searchParams)
   const { search, category, sort, price: priceRange, need } = query
-  const [searchDraft, setSearchDraft] = useState(search ?? "")
 
   const categories = categoryCounts()
   const all = listAllProducts(query)
@@ -116,28 +113,6 @@ export default function ProductCatalog() {
         <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8">
           {/* ============ SIDEBAR FILTERS ============ */}
           <aside className="hidden space-y-6 lg:sticky lg:top-[calc(var(--storefront-compact-header-height)+1rem)] lg:block lg:h-fit">
-            {/* Search */}
-            <form
-              role="search"
-              aria-label="Tìm sản phẩm"
-              className="relative"
-              onSubmit={(e) => {
-                e.preventDefault()
-                router.push(buildListUrl({ ...query, search: searchDraft.trim() || undefined, page: 1 }))
-              }}
-            >
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" aria-hidden="true" />
-              <input
-                type="search"
-                name="search"
-                value={searchDraft}
-                onChange={(e) => setSearchDraft(e.target.value)}
-                placeholder="Tìm sản phẩm..."
-                aria-label="Tìm sản phẩm"
-                className="w-full h-10 pl-9 pr-3 rounded-lg border border-stone-300 bg-white text-sm focus:border-green-700 focus:ring-2 focus:ring-stone-200 outline-none"
-              />
-            </form>
-
             {/* Active filters */}
             {hasFilters && (
               <div className="rounded-lg border border-stone-200 bg-stone-50 p-3">
@@ -328,9 +303,12 @@ function ProductResults({
             trackListNavigation
             sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 33vw"
             item={{
+              productId: p.id,
+              quickAddVariant: p.quickAddVariant,
               name: p.name,
               slug: p.slug,
               image: p.image,
+              thumbnail: p.thumbnail,
               price: p.price,
               originalPrice: p.originalPrice,
               categoryName: p.categoryName,

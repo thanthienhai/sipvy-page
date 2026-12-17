@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { Star } from "lucide-react"
 
 import { ProductListLink } from "@/components/product/product-list-navigation"
+import RelatedProductAction, { type RelatedProductActionVariant } from "@/components/product/related-product-action"
 import PriceDisplay from "@/components/storefront/price-display"
 import StatusBadge, { stockStatus } from "@/components/storefront/status-badge"
 import { discountPercent, formatVnd } from "@/lib/format"
@@ -11,10 +12,15 @@ import { cn } from "@/lib/utils"
 
 /** Minimal shape shared by storefront products, Prisma rows and combos. */
 export interface ProductCardData {
+  productId?: string
+  /** Chỉ đặt khi sản phẩm có đúng một biến thể bán được; null = khách chọn quy cách ở trang chi tiết. */
+  quickAddVariant?: RelatedProductActionVariant | null
   name: string
   slug: string
   /** Image URL; a placeholder is used when missing. */
   image?: string | null
+  /** Ảnh nhỏ cho giỏ hàng khi thêm nhanh; trống thì dùng image. */
+  thumbnail?: string | null
   price: number
   originalPrice?: number | null
   categoryName?: string | null
@@ -46,8 +52,10 @@ interface ProductCardProps {
   href?: string
   /** Saves the catalog scroll position before navigating (client link; the card itself stays a server component). */
   trackListNavigation?: boolean
-  /** Optional footer slot (e.g. a price note). Must not contain links or buttons: the card is one link. */
+  /** Optional footer slot (e.g. a price note), rendered below the card link. */
   footer?: ReactNode
+  /** Tắt nhãn "Nổi bật" ở khu vực mà mọi thẻ đều nổi bật (tránh lặp nhãn). */
+  showFeaturedBadge?: boolean
   className?: string
 }
 
@@ -56,7 +64,8 @@ const COMBO_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 
 /**
  * Server component: one product/combo card used by home, campaign landings and
- * the combo grid. The whole card is a single link (no nested interactive content).
+ * the combo grid. Image + text form one link; the quick-add button sits outside
+ * that link (no nested interactive content).
  */
 export default function ProductCard({
   item,
@@ -69,6 +78,7 @@ export default function ProductCard({
   footer,
   href: hrefOverride,
   trackListNavigation = false,
+  showFeaturedBadge = true,
   className,
 }: ProductCardProps) {
   const isCombo = variant === "combo"
@@ -84,18 +94,11 @@ export default function ProductCard({
   const linkProps = {
     href,
     prefetch: false,
-    className: cn(
-      "group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2",
-      className,
-    ),
+    className:
+      "flex flex-1 flex-col rounded-t-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700",
   }
-  const card = (
-      <article
-        className={cn(
-          "flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md",
-          amber ? "hover:border-amber-700" : "hover:border-green-700",
-        )}
-      >
+  const cardBody = (
+    <>
         <div className={cn("relative w-full overflow-hidden bg-stone-100", isCombo ? "aspect-[4/3]" : "aspect-square")}>
           <Image
             src={item.image || "/placeholder.svg"}
@@ -110,7 +113,7 @@ export default function ProductCard({
               -{percent}%
             </span>
           ) : (
-            item.featured && (
+            showFeaturedBadge && item.featured && (
               <span className="absolute left-3 top-3 inline-flex items-center gap-0.5 rounded-md bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">
                 <Star className="h-3 w-3 fill-white" aria-hidden="true" /> Nổi bật
               </span>
@@ -157,10 +160,40 @@ export default function ProductCard({
             ) : null}
             {showStock && (stockBadge ?? <StatusBadge kind="stock" status={stockKey} label={stockLabel} />)}
           </div>
-          {footer && <div className="mt-3">{footer}</div>}
         </div>
-      </article>
+    </>
   )
 
-  return trackListNavigation ? <ProductListLink {...linkProps}>{card}</ProductListLink> : <Link {...linkProps}>{card}</Link>
+  const showAction = !isCombo && Boolean(item.productId)
+  return (
+    <article
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md",
+        amber ? "hover:border-amber-700" : "hover:border-green-700",
+        className,
+      )}
+    >
+      {trackListNavigation ? (
+        <ProductListLink {...linkProps}>{cardBody}</ProductListLink>
+      ) : (
+        <Link {...linkProps}>{cardBody}</Link>
+      )}
+      {showAction && (
+        <div className="px-3 pb-3 md:px-4 md:pb-4">
+          <RelatedProductAction
+            productId={item.productId!}
+            slug={item.slug}
+            name={item.name}
+            image={item.thumbnail || item.image || "/placeholder.svg"}
+            inStock={item.inStock ?? true}
+            defaultVariant={item.quickAddVariant ?? null}
+            chooseLabel="Chọn khối lượng"
+            source="product_card"
+            className="h-10 w-full"
+          />
+        </div>
+      )}
+      {footer && <div className="px-3 pb-3 md:px-4 md:pb-4">{footer}</div>}
+    </article>
+  )
 }

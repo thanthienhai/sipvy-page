@@ -12,6 +12,11 @@ export const getCategories = (): ProductCategory[] => data.categories
 export const getProductBySlug = (slug: string): Product | null => data.products.find((p) => p.slug === slug) ?? null
 export const getFeaturedProducts = (limit = 4): Product[] => data.products.filter((p) => p.featured).slice(0, limit)
 
+/** Ảnh cho ngữ cảnh nhỏ (giỏ hàng, Mua kèm, gợi ý nhỏ): thumbnail combo nếu có, không thì ảnh chính. */
+export function getProductThumbnail(product: Product): string {
+  return product.thumbnail ?? product.images?.[0]?.url ?? "/placeholder.svg"
+}
+
 export function getRelatedProducts(slug: string, limit = 4): Product[] {
   const current = getProductBySlug(slug)
   if (!current) return []
@@ -23,10 +28,19 @@ export function getRelatedProducts(slug: string, limit = 4): Product[] {
 /** Dữ liệu thẻ sản phẩm (trang chủ, các trang chiến dịch). */
 export function toProductCardData(product: Product): ProductCardData {
   const maxVariantPrice = product.weight.reduce((max, v) => Math.max(max, v.price), product.price)
+  const sellable = (product.variants ?? product.weight).filter(
+    (v) => v.status === "ACTIVE" && v.inStock && v.stockQuantity > 0,
+  )
+  const only = sellable.length === 1 ? sellable[0] : null
   return {
+    productId: product.id,
+    quickAddVariant: only
+      ? { id: only.id, sku: only.sku, boxType: only.boxType, weight: only.weight, price: only.price, stockQuantity: only.stockQuantity }
+      : null,
     name: product.name,
     slug: product.slug,
     image: product.images?.[0]?.url,
+    thumbnail: getProductThumbnail(product),
     price: product.price,
     originalPrice: product.originalPrice,
     categoryName: product.category?.name,

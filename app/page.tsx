@@ -67,11 +67,14 @@ export const metadata: Metadata = {
 
 
 
-const FALLBACK_CATEGORY_IMG: Record<string, string> = {
-  "tra-shan-tuyet": "/san-pham-noi-bat/co-thu.jpg",
-  "tra-o-long": "/san-pham-noi-bat/o-long.jpg",
-  "tra-sen": "/san-pham-noi-bat/sen-tay-ho.jpeg",
-  "tra-xanh": "/san-pham-noi-bat/tra-lai.jpg",
+// Ô danh mục SIPVY POP: lá trà thật trên nền màu nhận diện từng dòng trà
+// (scripts/make-category-tiles.py), cùng hệ với ảnh sản phẩm v5.
+const CATEGORY_IMG: Record<string, string> = {
+  "tra-shan-tuyet": "/categories/tra-shan-tuyet.webp",
+  "tra-o-long": "/categories/tra-o-long.webp",
+  "tra-sen": "/categories/tra-sen.webp",
+  "tra-xanh": "/categories/tra-xanh.webp",
+  "tra-thao-moc": "/categories/tra-thao-moc.webp",
 }
 
 /** Danh mục có khu riêng, không hiện trong lưới "Khám phá theo danh mục". */
@@ -98,7 +101,7 @@ export default function Home() {
   const blogPosts = picked.length === 3 ? picked : getRecentArticles(3)
 
   // Dùng thử và Hộp quà có khu riêng; ô danh mục chỉ dành cho các dòng trà.
-  const visibleCategories = categories.filter((c) => !STARTER_CATEGORY_SLUGS.includes(c.slug)).slice(0, 4)
+  const visibleCategories = categories.filter((c) => !STARTER_CATEGORY_SLUGS.includes(c.slug)).slice(0, 5)
 
   // Khu "Thử trước": Hộp khám phá làm thẻ lớn, các gói thử nằm cạnh.
   const starterProducts = getProducts().filter((p) => p.category.slug === "dung-thu")
@@ -164,7 +167,7 @@ export default function Home() {
 
       {/* ============ 1. HERO (the page's only H1) ============ */}
       <EditorialHero contained={false} className="bg-gradient-to-br from-stone-50 via-white to-stone-50">
-        <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 opacity-55">
           <Image
             src="/banner/banner_tra-1600.webp"
             alt=""
@@ -174,7 +177,7 @@ export default function Home() {
             sizes="100vw"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/55 to-white/80" />
 
         <StorefrontContainer className="relative flex min-h-[60svh] items-center justify-center py-12 md:min-h-[65svh] md:py-20 lg:min-h-[70svh] lg:py-24">
           <div className="relative w-full max-w-3xl text-center">
@@ -253,21 +256,44 @@ export default function Home() {
               {starterBox && (
                 <Link
                   href={`/san-pham/${starterBox.slug}`}
-                  className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl bg-green-900 text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+                  className="group relative flex flex-col overflow-hidden rounded-3xl bg-green-950 text-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
                 >
-                  <Image
-                    src={starterBox.images[0]?.url ?? "/placeholder.svg"}
-                    alt=""
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover opacity-60 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-green-950/90 via-green-900/50 to-transparent" />
-                  <div className="relative p-6">
-                    <p className="mb-2 inline-flex rounded-full bg-amber-300 px-3 py-1 text-xs font-semibold text-stone-900">Bắt đầu từ đây</p>
+                  <div className="relative aspect-[8/5] overflow-hidden lg:aspect-[2/3]">
+                    {/* Màn nhỏ thẻ trải ngang dùng bản ngang; từ lg thẻ là cột dọc
+                        cao bằng hai hàng gói thử nên dùng bản dọc đúng khung. */}
+                    <Image
+                      src="/products/hop-kham-pha-4-vi-wide.webp"
+                      alt={`Ảnh minh họa sản phẩm ${starterBox.name}`}
+                      fill
+                      sizes="100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:hidden"
+                    />
+                    <Image
+                      src="/products/hop-kham-pha-4-vi-portrait.webp"
+                      alt={`Ảnh minh họa sản phẩm ${starterBox.name}`}
+                      fill
+                      sizes="40vw"
+                      className="hidden object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:block"
+                    />
+                  </div>
+                  <div className="relative flex flex-1 flex-col p-6">
+                    <p className="mb-2 inline-flex self-start rounded-full bg-amber-300 px-3 py-1 text-xs font-semibold text-stone-900">Bắt đầu từ đây</p>
                     <h3 className="text-2xl font-bold">{starterBox.name}</h3>
                     <p className="mt-2 line-clamp-3 text-sm text-green-50">{starterBox.shortDescription}</p>
-                    <p className="mt-4 flex items-center gap-3">
+                    <ul className="mt-4 grid grid-cols-2 gap-2 text-xs font-medium text-green-50">
+                      {[
+                        ["Shan Tuyết", "bg-lime-300"],
+                        ["Trà Xanh", "bg-emerald-300"],
+                        ["Ô Long", "bg-orange-300"],
+                        ["Trà Sen", "bg-pink-300"],
+                      ].map(([flavor, dot]) => (
+                        <li key={flavor} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5">
+                          <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+                          {flavor} · 20g
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-auto flex items-center gap-3 pt-5">
                       <span className="text-2xl font-bold">{formatVnd(starterBox.price)}</span>
                       <span className="inline-flex items-center gap-1 text-sm font-medium transition-all group-hover:gap-2">
                         Xem hộp <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -298,25 +324,29 @@ export default function Home() {
               description="Mỗi dòng trà một hương vị riêng, chọn theo gu và theo lúc bạn cần"
             />
 
-            <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-              {visibleCategories.map((cat) => (
-                <li key={cat.id}>
+            <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 xl:grid-cols-5">
+              {visibleCategories.map((cat, index) => (
+                <li key={cat.id} className={index === visibleCategories.length - 1 ? "col-span-2 md:col-span-1" : undefined}>
                   <Link
                     href={`/san-pham?category=${cat.slug}`}
-                    className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-green-100 shadow-sm transition-all duration-300 hover:shadow-xl"
+                    className={`group relative block overflow-hidden rounded-3xl bg-green-100 shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                      index === visibleCategories.length - 1 ? "aspect-[2/1] md:aspect-[4/5]" : "aspect-[4/5]"
+                    }`}
                   >
                     <Image
-                      src={FALLBACK_CATEGORY_IMG[cat.slug] || "/banner/banner_tra-768.webp"}
-                      alt=""
+                      src={CATEGORY_IMG[cat.slug] || "/banner/banner_tra-768.webp"}
+                      alt={`Ảnh minh họa danh mục ${cat.name}`}
                       fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 20vw"
+                      className="object-cover object-[center_38%] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-green-900/80 via-green-900/30 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 text-white md:p-5">
-                      <h3 className="mb-1 text-lg font-semibold md:text-xl">{cat.name}</h3>
-                      <span className="flex items-center gap-1 text-xs transition-all group-hover:gap-2 md:text-sm">
-                        Xem ngay <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-white/95 px-4 py-3 text-green-950 shadow-lg backdrop-blur md:inset-x-4 md:bottom-4">
+                      <span>
+                        <h3 className="text-base font-bold leading-tight md:text-lg">{cat.name}</h3>
+                        <span className="mt-0.5 block text-xs font-medium text-green-800">Xem ngay</span>
+                      </span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-700 text-white transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
                   </Link>
@@ -358,7 +388,7 @@ export default function Home() {
             <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
               {featuredProducts.map((product, index) => (
                 <li key={product.id}>
-                  <ProductCard item={toProductCardData(product)} priority={index < 2} />
+                  <ProductCard item={toProductCardData(product)} priority={index < 2} showFeaturedBadge={false} />
                 </li>
               ))}
             </ul>
@@ -528,8 +558,8 @@ export default function Home() {
               </div>
             </div>
             <div className="relative hidden md:block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
-                <Image src="/banner/banner_tra-1200.webp" alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <div className="relative mx-auto aspect-square max-w-[520px] overflow-hidden rounded-3xl bg-green-950 shadow-lg ring-1 ring-white/10">
+                <Image src="/products/hop-qua-bieu-bo-me.webp" alt="Ảnh minh họa sản phẩm Hộp quà Biếu bố mẹ" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
               <div className="absolute -bottom-4 -left-4 max-w-[200px] rounded-xl bg-white p-4 shadow-lg">
                 <p className="text-2xl font-bold text-amber-800">Đặt sớm</p>

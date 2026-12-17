@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useReducer, useRef, ReactNode } from "react"
 import { Cart, CartItem } from "@/lib/types"
 import { calcTotals, cartReducer, initialCartState } from "@/lib/cart-reducer"
-import { getProductBySlug } from "@/lib/data/products"
+import { getProductBySlug, getProductThumbnail } from "@/lib/data/products"
 
 /**
  * Giỏ lưu trong trình duyệt có thể cũ: sản phẩm đã ngừng bán thì bỏ, giá khác danh mục hiện tại thì lấy giá mới
@@ -14,7 +14,8 @@ function reconcileWithCatalog(items: CartItem[]): CartItem[] {
     const product = item.slug ? getProductBySlug(item.slug) : null
     const variant = (product?.variants ?? product?.weight ?? []).find((v) => v.id === item.variantId)
     if (!product || !variant || variant.status !== "ACTIVE" || !variant.inStock || variant.stockQuantity < 1) return []
-    return [{ ...item, price: variant.price, stockQuantity: variant.stockQuantity, quantity: Math.min(item.quantity, variant.stockQuantity) }]
+    // Làm mới cả ảnh nhỏ để giỏ cũ (đã lưu ảnh chính nhiều chữ) cũng chuyển sang thumbnail combo.
+    return [{ ...item, image: getProductThumbnail(product), price: variant.price, stockQuantity: variant.stockQuantity, quantity: Math.min(item.quantity, variant.stockQuantity) }]
   })
 }
 

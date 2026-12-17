@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/contexts/cart-context"
+import { SITE_CONTACT } from "@/lib/site-config"
 const ANNOUNCEMENT_KEY = "sipvy-page-announcement-dismissed"
 
 // `also`: các đường dẫn con/liên quan cũng làm mục này sáng lên (Quà Tết thuộc Quà tặng, Blog thuộc Học pha trà).
@@ -135,12 +136,12 @@ function MobileNavSheet({ open, onOpenChange, pathname, onCloseAutoFocus }: Mobi
           </nav>
 
           <a
-            href="tel:0362023048"
+            href={SITE_CONTACT.hotlineHref}
             onClick={close}
             className="flex min-h-11 items-center gap-2 rounded-lg border border-stone-200 px-3 text-sm font-medium text-stone-700 hover:bg-stone-50"
           >
             <Phone className="h-4 w-4 text-green-700" aria-hidden="true" />
-            Hotline 0362 023 048
+            Hotline {SITE_CONTACT.hotline}
           </a>
         </div>
       </SheetContent>
@@ -188,7 +189,6 @@ export default function Header() {
   useEffect(() => {
     let lastY = window.scrollY
     let pastHeader = false
-    let initialized = false
     let frame = 0
 
     const update = () => {
@@ -202,23 +202,14 @@ export default function Header() {
         setShowCompact(false)
         setCompactVisible(false)
         lastY = y
-        initialized = true
         return
       }
 
+      // Thanh gọn luôn hiện khi đã cuộn qua header đầy đủ (kể cả cuộn xuống),
+      // để tìm kiếm/giỏ hàng không biến mất giữa trang.
       setShowCompact(true)
-      if (!initialized) {
-        setCompactVisible(true)
-        lastY = y
-        initialized = true
-        return
-      }
-
-      const delta = y - lastY
-      if (Math.abs(delta) >= SCROLL_HYSTERESIS) {
-        setCompactVisible(delta < 0)
-        lastY = y
-      }
+      setCompactVisible(true)
+      lastY = y
     }
 
     const onScroll = () => {
@@ -291,9 +282,9 @@ export default function Header() {
       variant="ghost"
       className="h-10 rounded-full px-2.5 text-stone-700 hover:bg-stone-100 lg:px-3"
     >
-      <a href="tel:0362023048" aria-label="Gọi hotline 0362 023 048">
+      <a href={SITE_CONTACT.hotlineHref} aria-label={`Gọi hotline ${SITE_CONTACT.hotline}`}>
         <Phone className="h-5 w-5 text-green-800" aria-hidden="true" />
-        <span className="ml-2 hidden text-sm font-semibold lg:inline">0362 023 048</span>
+        <span className="ml-2 hidden text-sm font-semibold lg:inline">{SITE_CONTACT.hotline}</span>
       </a>
     </Button>
   )
@@ -337,12 +328,8 @@ export default function Header() {
         {announcementVisible && (
           <div className="on-dark hidden bg-green-800 text-xs text-white md:block">
             <div className="container mx-auto flex h-8 items-center justify-between gap-4 px-4 md:px-6">
-              <span className="hidden items-center gap-1.5 sm:flex">
-                <Phone className="h-3 w-3" aria-hidden="true" />
-                Hotline: <strong>0362 023 048</strong>
-              </span>
-              <span className="hidden md:inline">🚚 Giao hàng toàn quốc 2–5 ngày làm việc</span>
-              <Link href="/qua-tet" className="font-medium text-amber-300 hover:text-amber-200">
+              <span className="hidden md:inline">🚚 Giao hàng toàn quốc 2–5 ngày làm việc · Phí giao 30.000₫, miễn phí từ 500.000₫</span>
+              <Link href="/qua-tet" className="font-semibold text-amber-200 underline-offset-2 hover:text-white hover:underline">
                 🎁 Quà Tết 2027: đặt sớm để kịp giao
               </Link>
               <Button
@@ -366,7 +353,8 @@ export default function Header() {
                 alt=""
                 width={40}
                 height={40}
-                className="h-10 w-10 rounded-full shadow-sm transition-shadow group-hover:shadow-md"
+                priority
+                className="h-10 w-10 shrink-0 rounded-full bg-green-100 object-cover shadow-sm ring-1 ring-green-200 transition-shadow group-hover:shadow-md"
               />
               <span className="text-xl font-bold tracking-tight text-green-800 transition-colors group-hover:text-green-900 md:text-2xl">
                 SIPVY
@@ -431,7 +419,7 @@ export default function Header() {
         >
           <div className="container mx-auto flex h-14 items-center gap-2 px-4 md:gap-4 md:px-6">
             <Link href="/" aria-label="SIPVY - Trang chủ" className="group flex shrink-0 items-center gap-2">
-              <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-full" />
+              <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full bg-green-100 object-cover ring-1 ring-green-200" />
               <span className="hidden text-lg font-bold tracking-tight text-green-800 sm:inline">SIPVY</span>
             </Link>
 
