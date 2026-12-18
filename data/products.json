@@ -45,11 +45,12 @@
       "shortDescription": "4 gói 20g gồm Shan Tuyết, trà xanh, ô long và trà sen, mỗi gói pha được khoảng 2–4 lần. Đủ để bạn nếm qua bốn sắc trà Việt quen thuộc và tìm ra vị uống hợp nhất.",
       "price": 165000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "thumbnail": "/products/thumbnails/hop-kham-pha-4-vi.webp",
       "images": [
         {
           "id": "hop-kham-pha-4-vi:img0",
-          "url": "/products/hop-kham-pha-4-vi.png",
-          "alt": "Hộp khám phá 4 vị",
+          "url": "/products/hop-kham-pha-4-vi.webp",
+          "alt": "Ảnh minh họa sản phẩm Hộp khám phá 4 vị",
           "isPrimary": true
         }
       ],
@@ -124,8 +125,8 @@
       "images": [
         {
           "id": "goi-thu-o-long:img0",
-          "url": "/san-pham-noi-bat/o-long.jpg",
-          "alt": "Gói thử Ô Long 20g",
+          "url": "/products/goi-thu-o-long.webp",
+          "alt": "Ảnh minh họa sản phẩm Gói thử Ô Long 20g",
           "isPrimary": true
         }
       ],
@@ -240,8 +241,8 @@
       "images": [
         {
           "id": "goi-thu-tra-xanh:img0",
-          "url": "/san-pham-noi-bat/tra-lai.jpg",
-          "alt": "Gói thử Trà Xanh 20g",
+          "url": "/products/goi-thu-tra-xanh.webp",
+          "alt": "Ảnh minh họa sản phẩm Gói thử Trà Xanh 20g",
           "isPrimary": true
         }
       ],
@@ -355,8 +356,8 @@
       "images": [
         {
           "id": "goi-thu-shan-tuyet:img0",
-          "url": "/san-pham-noi-bat/co-thu.jpg",
-          "alt": "Gói thử Shan Tuyết 20g",
+          "url": "/products/goi-thu-shan-tuyet.webp",
+          "alt": "Ảnh minh họa sản phẩm Gói thử Shan Tuyết 20g",
           "isPrimary": true
         }
       ],
@@ -469,8 +470,8 @@
       "images": [
         {
           "id": "goi-thu-tra-sen:img0",
-          "url": "/san-pham-noi-bat/sen-tay-ho.jpeg",
-          "alt": "Gói thử Trà Sen 20g",
+          "url": "/products/goi-thu-tra-sen.webp",
+          "alt": "Ảnh minh họa sản phẩm Gói thử Trà Sen 20g",
           "isPrimary": true
         }
       ],
@@ -579,11 +580,12 @@
       "shortDescription": "Hai gói ô long và trà xanh 40g dễ pha kèm thiệp lời nhắn, gọn đẹp cho sinh nhật, tân gia hay ngày tốt nghiệp. Món quà nhỏ vừa túi tiền, bạn mở ra là pha uống được ngay.",
       "price": 199000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "thumbnail": "/products/thumbnails/hop-qua-tang-ban.webp",
       "images": [
         {
           "id": "hop-qua-tang-ban:img0",
-          "url": "/products/hop-qua-tang-ban.png",
-          "alt": "Hộp quà Tặng bạn",
+          "url": "/products/hop-qua-tang-ban.webp",
+          "alt": "Ảnh minh họa sản phẩm Hộp quà Tặng bạn",
           "isPrimary": true
         }
       ],
@@ -653,11 +655,12 @@
       "shortDescription": "Ba gói ô long, trà sen, trà xanh (50g/gói) đóng hộp chỉn chu kèm thiệp riêng để bạn gửi vài dòng nhắn nhủ. Không cần chờ dịp lớn, một hộp trà thơm cũng đủ thay lời quan tâm.",
       "price": 399000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "thumbnail": "/products/thumbnails/hop-qua-tang-nguoi-thuong.webp",
       "images": [
         {
           "id": "hop-qua-tang-nguoi-thuong:img0",
-          "url": "/products/hop-qua-tang-nguoi-thuong.png",
-          "alt": "Hộp quà Tặng người thương",
+          "url": "/products/hop-qua-tang-nguoi-thuong.webp",
+          "alt": "Ảnh minh họa sản phẩm Hộp quà Tặng người thương",
           "isPrimary": true
         }
       ],
@@ -727,11 +730,12 @@
       "shortDescription": "Gồm Shan Tuyết Tuyển chọn 100g và Trà Sen Quà biếu 50g trong hộp cứng trang nhã, hợp gu trà truyền thống của gia đình. Vị trà quen, hộp đứng dáng, thay bạn gửi lời hỏi thăm chu đáo về nhà.",
       "price": 699000,
       "storageInstructions": "Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "thumbnail": "/products/thumbnails/hop-qua-bieu-bo-me.webp",
       "images": [
         {
           "id": "hop-qua-bieu-bo-me:img0",
-          "url": "/products/hop-qua-bieu-bo-me.png",
-          "alt": "Hộp quà Biếu bố mẹ",
+          "url": "/products/hop-qua-bieu-bo-me.webp",
+          "alt": "Ảnh minh họa sản phẩm Hộp quà Biếu bố mẹ",
           "isPrimary": true
         }
       ],
@@ -805,8 +809,8 @@
       "images": [
         {
           "id": "tra-tra-shan-tuyet-6:img0",
-          "url": "/san-pham-noi-bat/co-thu.jpg",
-          "alt": "Shan Tuyết Cổ Thụ · Hằng ngày",
+          "url": "/products/tra-tra-shan-tuyet-6.webp",
+          "alt": "Ảnh minh họa sản phẩm Shan Tuyết Cổ Thụ · Hằng ngày",
           "isPrimary": true
         }
       ],
@@ -979,8 +983,8 @@
       "images": [
         {
           "id": "tra-tra-shan-tuyet-1:img0",
-          "url": "/san-pham-noi-bat/co-thu.jpg",
-          "alt": "Shan Tuyết Cổ Thụ · Tuyển chọn",
+          "url": "/products/tra-tra-shan-tuyet-1.webp",
+          "alt": "Ảnh minh họa sản phẩm Shan Tuyết Cổ Thụ · Tuyển chọn",
           "isPrimary": true
         }
       ],
@@ -1152,8 +1156,8 @@
       "images": [
         {
           "id": "tra-tra-shan-tuyet-5:img0",
-          "url": "/san-pham-noi-bat/co-thu.jpg",
-          "alt": "Shan Tuyết Cổ Thụ · Quà biếu",
+          "url": "/products/tra-tra-shan-tuyet-5.webp",
+          "alt": "Ảnh minh họa sản phẩm Shan Tuyết Cổ Thụ · Quà biếu",
           "isPrimary": true
         }
       ],
@@ -1306,8 +1310,8 @@
       "images": [
         {
           "id": "tra-tra-xanh-11:img0",
-          "url": "/san-pham-noi-bat/tra-lai.jpg",
-          "alt": "Trà Xanh Tân Cương · Hằng ngày",
+          "url": "/products/tra-tra-xanh-11.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Xanh Tân Cương · Hằng ngày",
           "isPrimary": true
         }
       ],
@@ -1480,8 +1484,8 @@
       "images": [
         {
           "id": "tra-tra-xanh-12:img0",
-          "url": "/san-pham-noi-bat/tra-lai.jpg",
-          "alt": "Trà Xanh Tân Cương · Tuyển chọn",
+          "url": "/products/tra-tra-xanh-12.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Xanh Tân Cương · Tuyển chọn",
           "isPrimary": true
         }
       ],
@@ -1653,8 +1657,8 @@
       "images": [
         {
           "id": "tra-tra-xanh-13:img0",
-          "url": "/san-pham-noi-bat/tra-lai.jpg",
-          "alt": "Trà Xanh Tân Cương · Quà biếu",
+          "url": "/products/tra-tra-xanh-13.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Xanh Tân Cương · Quà biếu",
           "isPrimary": true
         }
       ],
@@ -1807,8 +1811,8 @@
       "images": [
         {
           "id": "tra-tra-o-long-21:img0",
-          "url": "/san-pham-noi-bat/o-long.jpg",
-          "alt": "Trà Ô Long · Hằng ngày",
+          "url": "/products/tra-tra-o-long-21.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Ô Long · Hằng ngày",
           "isPrimary": true
         }
       ],
@@ -1982,8 +1986,8 @@
       "images": [
         {
           "id": "tra-tra-o-long-23:img0",
-          "url": "/san-pham-noi-bat/o-long.jpg",
-          "alt": "Trà Ô Long · Tuyển chọn",
+          "url": "/products/tra-tra-o-long-23.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Ô Long · Tuyển chọn",
           "isPrimary": true
         }
       ],
@@ -2156,8 +2160,8 @@
       "images": [
         {
           "id": "tra-tra-o-long-22:img0",
-          "url": "/san-pham-noi-bat/o-long.jpg",
-          "alt": "Trà Ô Long · Quà biếu",
+          "url": "/products/tra-tra-o-long-22.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Ô Long · Quà biếu",
           "isPrimary": true
         }
       ],
@@ -2310,8 +2314,8 @@
       "images": [
         {
           "id": "tra-tra-sen-33:img0",
-          "url": "/san-pham-noi-bat/sen-tay-ho.jpeg",
-          "alt": "Trà Sen · Hằng ngày",
+          "url": "/products/tra-tra-sen-33.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Sen · Hằng ngày",
           "isPrimary": true
         }
       ],
@@ -2484,8 +2488,8 @@
       "images": [
         {
           "id": "tra-tra-sen-34:img0",
-          "url": "/san-pham-noi-bat/sen-tay-ho.jpeg",
-          "alt": "Trà Sen · Tuyển chọn",
+          "url": "/products/tra-tra-sen-34.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Sen · Tuyển chọn",
           "isPrimary": true
         }
       ],
@@ -2657,8 +2661,8 @@
       "images": [
         {
           "id": "tra-tra-sen-29:img0",
-          "url": "/san-pham-noi-bat/sen-tay-ho.jpeg",
-          "alt": "Trà Sen · Quà biếu",
+          "url": "/products/tra-tra-sen-29.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Sen · Quà biếu",
           "isPrimary": true
         }
       ],
@@ -2811,8 +2815,8 @@
       "images": [
         {
           "id": "tra-tra-thao-moc-37:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
-          "alt": "Trà Thảo Mộc · Hằng ngày",
+          "url": "/products/tra-tra-thao-moc-37.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Thảo Mộc · Hằng ngày",
           "isPrimary": true
         }
       ],
@@ -2980,8 +2984,8 @@
       "images": [
         {
           "id": "tra-tra-thao-moc-40:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
-          "alt": "Trà Thảo Mộc · Tuyển chọn",
+          "url": "/products/tra-tra-thao-moc-40.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Thảo Mộc · Tuyển chọn",
           "isPrimary": true
         }
       ],
@@ -3149,8 +3153,8 @@
       "images": [
         {
           "id": "tra-tra-thao-moc-35:img0",
-          "url": "/banner/hieu-ve-tra.jpg",
-          "alt": "Trà Thảo Mộc · Quà biếu",
+          "url": "/products/tra-tra-thao-moc-35.webp",
+          "alt": "Ảnh minh họa sản phẩm Trà Thảo Mộc · Quà biếu",
           "isPrimary": true
         }
       ],

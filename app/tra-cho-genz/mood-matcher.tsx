@@ -89,6 +89,7 @@ function resolveProduct(slug: string) {
     name: product.category.slug === "dung-thu" || !variant ? product.name : `${product.name} (${variant.weight})`,
     price: variant?.price ?? product.price,
     image: product.images?.[0]?.url ?? "/art/cat-xanh.svg",
+    thumbnail: product.thumbnail ?? product.images?.[0]?.url ?? "/art/cat-xanh.svg",
   }
 }
 
@@ -112,7 +113,7 @@ export default function MoodMatcher() {
       price: resolved.price,
       weight: variant?.weight ?? "Tiêu chuẩn",
       boxType: variant?.boxType,
-      image: resolved.image,
+      image: resolved.thumbnail,
       quantity: 1,
     })
     track("add_to_cart", { product: product.slug, variant: variant?.weight ?? "", quantity: 1, value: resolved.price, source: "mood_matcher" })
@@ -155,7 +156,7 @@ export default function MoodMatcher() {
               >
                 <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-stone-200">
                   <Image
-                    src={resolveProduct(mood.slug)?.image ?? "/art/cat-xanh.svg"}
+                    src={resolveProduct(mood.slug)?.thumbnail ?? "/art/cat-xanh.svg"}
                     alt={mood.label}
                     fill
                     sizes="60px"

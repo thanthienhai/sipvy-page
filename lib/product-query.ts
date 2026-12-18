@@ -4,7 +4,8 @@
  * that every caller agrees on what a "list URL" is.
  */
 
-export const PAGE_SIZE = 12
+// Danh mục hiện có ~23 sản phẩm: 24/trang để khách xem hết trong một trang, vẫn giữ phân trang khi danh mục lớn hơn.
+export const PAGE_SIZE = 24
 export const LIST_PATH = "/san-pham"
 export const MAX_PAGE = 100_000
 export const MAX_SEARCH_LENGTH = 100

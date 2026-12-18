@@ -30,6 +30,18 @@ SOURCES = {
     "logo.png": [96, 192],
 }
 
+# Ảnh sản phẩm v5 đã duyệt: public/products/<slug>.webp (1200x1200).
+for product_image in sorted((PUBLIC / "products").glob("*.webp")):
+    SOURCES[f"products/{product_image.name}"] = [480, 800, 1200]
+
+# Thumbnail tối giản của combo (800x800) cho giỏ hàng/Mua kèm/gợi ý nhỏ.
+for thumbnail in sorted((PUBLIC / "products" / "thumbnails").glob("*.webp")):
+    SOURCES[f"products/thumbnails/{thumbnail.name}"] = [240, 480, 800]
+
+# Ô danh mục trang chủ SIPVY POP (1000x1250).
+for category_tile in sorted((PUBLIC / "categories").glob("*.webp")):
+    SOURCES[f"categories/{category_tile.name}"] = [480, 800, 1000]
+
 manifest = {}
 for rel, widths in SOURCES.items():
     src = PUBLIC / rel

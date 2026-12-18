@@ -1,0 +1,817 @@
+{
+  "version": "v5 — NIGHT BREW làm sáng, POP giữ nguyên từ v4",
+  "generatedAt": "2026-12-17",
+  "canvas": {
+    "width": 1200,
+    "height": 1200,
+    "format": "WebP",
+    "quality": 90
+  },
+  "summary": {
+    "total": 23,
+    "sipvyPop": 15,
+    "nightBrew": 8,
+    "nightBrewBrightened": 8,
+    "totalBytes": 2855478
+  },
+  "design": {
+    "SIPVY POP": "Nền màu tươi theo loại trà, typography Archivo Expanded Black lớn lệch, sticker vị trà, lá trà phóng lớn (trà thường/dùng thử). v5 giữ nguyên 15 ảnh POP của v4.",
+    "NIGHT BREW": "v5 làm sáng 8 ảnh quà biếu/hộp quà: nền xanh ngọc/xanh lá sáng thay xanh đen, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối/rõ chi tiết, chữ outline và chữ phụ sáng hơn; vẫn tối và cao cấp hơn POP, không bị chìm khi đặt cạnh POP.",
+    "typography": "Archivo Expanded Black (tiêu đề/logo) + Plus Jakarta Sans (chữ phụ/sticker/nhãn), Google Fonts OFL.",
+    "textOverlap": "Mọi vùng chữ được đăng ký bounding box và kiểm tra tự động; dấu tiếng Việt, sticker, nhãn thành phần không đè nhau.",
+    "packaging": "Không dùng mockup bao bì hoặc hộp quà giả.",
+    "comboThumbnails": "Thumbnail 800x800 không chữ cho 4 combo ở giỏ hàng/Mua kèm/gợi ý nhỏ, cùng hệ Bốn sắc/Thẻ xếp lớp với ảnh chính combo. Tạo bằng scripts/make-combo-images.py.",
+    "comboRedesign": "2026-12-17: 4 ảnh combo thiết kế lại theo hướng chủ shop chốt — Hộp khám phá \"Bốn sắc\" dải màu chéo POP với cụm lá trà lớn so le; 3 hộp quà \"Thẻ xếp lớp\" thẻ màu từng dòng trà xếp quạt trên nền xanh đậm. Bỏ ô lưới thành phần, nhãn li ti và tiêu đề lặp. Thumbnail combo 800x800 không chữ cùng hệ. Tạo bằng scripts/make-combo-images.py từ cùng ảnh thô đã ghi công."
+  },
+  "attributionGuidance": "Khi đưa lên website, tạo trang hoặc mục 'Ghi công hình ảnh' cho các nguồn CC BY/CC BY-SA: tác giả, tên giấy phép kèm link, link nguồn và ghi chú ảnh đã chỉnh sửa. Ảnh CC BY-SA còn yêu cầu chia sẻ bản chỉnh sửa của chính ảnh đó theo cùng giấy phép.",
+  "herbalNote": "Mô tả sản phẩm không nêu thành phần thảo mộc cụ thể. Bộ ảnh dùng hình hỗn hợp thảo mộc khô trung tính từ Pexels và không khẳng định đó là bạc hà, rooibos, honeybush hay thành phần nào khác. Chủ shop cần xác nhận thành phần thật để quyết định giữ hay thay ảnh.",
+  "contactSheet": "contact-sheet-23-san-pham.jpg",
+  "comparisonSheet": "so-sanh-night-brew-truoc-sau.jpg",
+  "products": [
+    {
+      "productId": "hop-kham-pha-4-vi",
+      "productName": "Hộp khám phá 4 vị",
+      "style": "SIPVY POP",
+      "outputFile": "hop-kham-pha-4-vi.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 105870,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        },
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-2.webp",
+          "description": "Hoa sen hồng",
+          "author": "Hong Zhang (jennyzhh2008), nguồn gốc Pixabay",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "",
+      "thumbnail": {
+        "outputFile": "thumbnails/hop-kham-pha-4-vi.webp",
+        "width": 800,
+        "height": 800,
+        "fileSizeBytes": 93678,
+        "usage": "Giỏ hàng, Mua kèm và gợi ý ảnh nhỏ; ảnh chính vẫn dùng ở danh mục/trang chi tiết.",
+        "sourceAssets": [
+          "shan-tuyet-1.webp",
+          "tra-xanh-3.webp",
+          "o-long-1.webp",
+          "tra-xanh-3.webp",
+          "tra-sen-2.webp"
+        ],
+        "changes": "Tách nền/cân sáng nhẹ các cụm lá trà thành phần, ghép lên panel màu nhận diện; bỏ typography và nhãn thành phần để đọc rõ ở 80–96px. Không vẽ bao bì giả."
+      }
+    },
+    {
+      "productId": "goi-thu-o-long",
+      "productName": "Gói thử Ô Long 20g",
+      "style": "SIPVY POP",
+      "outputFile": "goi-thu-o-long.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 145604,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "goi-thu-tra-xanh",
+      "productName": "Gói thử Trà Xanh 20g",
+      "style": "SIPVY POP",
+      "outputFile": "goi-thu-tra-xanh.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 138280,
+      "sources": [
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "Ảnh lá trà xanh xoắn minh họa đúng dáng lá nói chung; chủ shop nên đối chiếu dáng/màu với lá Tân Cương thật."
+    },
+    {
+      "productId": "goi-thu-shan-tuyet",
+      "productName": "Gói thử Shan Tuyết 20g",
+      "style": "SIPVY POP",
+      "outputFile": "goi-thu-shan-tuyet.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 129356,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "goi-thu-tra-sen",
+      "productName": "Gói thử Trà Sen 20g",
+      "style": "SIPVY POP",
+      "outputFile": "goi-thu-tra-sen.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 122064,
+      "sources": [
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-4.webp",
+          "description": "Nụ sen hồng sắp nở",
+          "author": "VasuVR",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:LPK23-92-Lepakshi-Lotus_bud_Nelumbo_nucifera_Nandi_garden_2795.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "hop-qua-tang-ban",
+      "productName": "Hộp quà Tặng bạn",
+      "style": "NIGHT BREW",
+      "outputFile": "hop-qua-tang-ban.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 118378,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": "",
+      "thumbnail": {
+        "outputFile": "thumbnails/hop-qua-tang-ban.webp",
+        "width": 800,
+        "height": 800,
+        "fileSizeBytes": 112164,
+        "usage": "Giỏ hàng, Mua kèm và gợi ý ảnh nhỏ; ảnh chính vẫn dùng ở danh mục/trang chi tiết.",
+        "sourceAssets": [
+          "o-long-1.webp",
+          "tra-xanh-3.webp"
+        ],
+        "changes": "Tách nền/cân sáng nhẹ các cụm lá trà thành phần, ghép lên panel màu nhận diện; bỏ typography và nhãn thành phần để đọc rõ ở 80–96px. Không vẽ bao bì giả."
+      }
+    },
+    {
+      "productId": "hop-qua-tang-nguoi-thuong",
+      "productName": "Hộp quà Tặng người thương",
+      "style": "NIGHT BREW",
+      "outputFile": "hop-qua-tang-nguoi-thuong.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 112538,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-2.webp",
+          "description": "Hoa sen hồng",
+          "author": "Hong Zhang (jennyzhh2008), nguồn gốc Pixabay",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        },
+        {
+          "asset": "tra-xanh-2.webp",
+          "description": "Trà xanh khô dạng sợi xoắn",
+          "author": "Marie-Lan Nguyen",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": "",
+      "thumbnail": {
+        "outputFile": "thumbnails/hop-qua-tang-nguoi-thuong.webp",
+        "width": 800,
+        "height": 800,
+        "fileSizeBytes": 83620,
+        "usage": "Giỏ hàng, Mua kèm và gợi ý ảnh nhỏ; ảnh chính vẫn dùng ở danh mục/trang chi tiết.",
+        "sourceAssets": [
+          "o-long-1.webp",
+          "tra-xanh-3.webp",
+          "tra-sen-2.webp",
+          "tra-xanh-2.webp"
+        ],
+        "changes": "Tách nền/cân sáng nhẹ các cụm lá trà thành phần, ghép lên panel màu nhận diện; bỏ typography và nhãn thành phần để đọc rõ ở 80–96px. Không vẽ bao bì giả."
+      }
+    },
+    {
+      "productId": "hop-qua-bieu-bo-me",
+      "productName": "Hộp quà Biếu bố mẹ",
+      "style": "NIGHT BREW",
+      "outputFile": "hop-qua-bieu-bo-me.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 87302,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        },
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-2.webp",
+          "description": "Hoa sen hồng",
+          "author": "Hong Zhang (jennyzhh2008), nguồn gốc Pixabay",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": "",
+      "thumbnail": {
+        "outputFile": "thumbnails/hop-qua-bieu-bo-me.webp",
+        "width": 800,
+        "height": 800,
+        "fileSizeBytes": 81152,
+        "usage": "Giỏ hàng, Mua kèm và gợi ý ảnh nhỏ; ảnh chính vẫn dùng ở danh mục/trang chi tiết.",
+        "sourceAssets": [
+          "shan-tuyet-1.webp",
+          "tra-xanh-3.webp",
+          "tra-sen-2.webp"
+        ],
+        "changes": "Tách nền/cân sáng nhẹ các cụm lá trà thành phần, ghép lên panel màu nhận diện; bỏ typography và nhãn thành phần để đọc rõ ở 80–96px. Không vẽ bao bì giả."
+      }
+    },
+    {
+      "productId": "tra-tra-shan-tuyet-6",
+      "productName": "Shan Tuyết Cổ Thụ · Hằng ngày",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-shan-tuyet-6.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 128686,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-shan-tuyet-1",
+      "productName": "Shan Tuyết Cổ Thụ · Tuyển chọn",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-shan-tuyet-1.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 126942,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-shan-tuyet-5",
+      "productName": "Shan Tuyết Cổ Thụ · Quà biếu",
+      "style": "NIGHT BREW",
+      "outputFile": "tra-tra-shan-tuyet-5.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 96668,
+      "sources": [
+        {
+          "asset": "shan-tuyet-1.webp",
+          "description": "Chè Shan tuyết khô (ghi nhận chụp tại Hà Nội)",
+          "author": "VuThiAnh",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che_Shan_tuyet.JPG",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-xanh-11",
+      "productName": "Trà Xanh Tân Cương · Hằng ngày",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-xanh-11.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 108160,
+      "sources": [
+        {
+          "asset": "tra-xanh-2.webp",
+          "description": "Trà xanh khô dạng sợi xoắn",
+          "author": "Marie-Lan Nguyen",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "Ảnh lá trà xanh xoắn minh họa đúng dáng lá nói chung; chủ shop nên đối chiếu dáng/màu với lá Tân Cương thật."
+    },
+    {
+      "productId": "tra-tra-xanh-12",
+      "productName": "Trà Xanh Tân Cương · Tuyển chọn",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-xanh-12.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 136682,
+      "sources": [
+        {
+          "asset": "tra-xanh-4.webp",
+          "description": "Trà xanh khô có lẫn búp",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:White-monkey-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "Ảnh lá trà xanh xoắn minh họa đúng dáng lá nói chung; chủ shop nên đối chiếu dáng/màu với lá Tân Cương thật."
+    },
+    {
+      "productId": "tra-tra-xanh-13",
+      "productName": "Trà Xanh Tân Cương · Quà biếu",
+      "style": "NIGHT BREW",
+      "outputFile": "tra-tra-xanh-13.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 90008,
+      "sources": [
+        {
+          "asset": "tra-xanh-2.webp",
+          "description": "Trà xanh khô dạng sợi xoắn",
+          "author": "Marie-Lan Nguyen",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": "Ảnh lá trà xanh xoắn minh họa đúng dáng lá nói chung; chủ shop nên đối chiếu dáng/màu với lá Tân Cương thật."
+    },
+    {
+      "productId": "tra-tra-o-long-21",
+      "productName": "Trà Ô Long · Hằng ngày",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-o-long-21.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 144580,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-o-long-23",
+      "productName": "Trà Ô Long · Tuyển chọn",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-o-long-23.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 156306,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-o-long-22",
+      "productName": "Trà Ô Long · Quà biếu",
+      "style": "NIGHT BREW",
+      "outputFile": "tra-tra-o-long-22.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 148204,
+      "sources": [
+        {
+          "asset": "o-long-1.webp",
+          "description": "Ô long khô vo viên",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-sen-33",
+      "productName": "Trà Sen · Hằng ngày",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-sen-33.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 134010,
+      "sources": [
+        {
+          "asset": "tra-xanh-3.webp",
+          "description": "Trà xanh khô dạng sợi xoắn nhỏ",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soultea_Gr%C3%BCner_Tee_Chun_Mee_gro%C3%9F.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-2.webp",
+          "description": "Hoa sen hồng",
+          "author": "Hong Zhang (jennyzhh2008), nguồn gốc Pixabay",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-sen-34",
+      "productName": "Trà Sen · Tuyển chọn",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-sen-34.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 81536,
+      "sources": [
+        {
+          "asset": "tra-xanh-2.webp",
+          "description": "Trà xanh khô dạng sợi xoắn",
+          "author": "Marie-Lan Nguyen",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maofeng_green_tea.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-4.webp",
+          "description": "Nụ sen hồng sắp nở",
+          "author": "VasuVR",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:LPK23-92-Lepakshi-Lotus_bud_Nelumbo_nucifera_Nandi_garden_2795.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-sen-29",
+      "productName": "Trà Sen · Quà biếu",
+      "style": "NIGHT BREW",
+      "outputFile": "tra-tra-sen-29.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 108058,
+      "sources": [
+        {
+          "asset": "tra-xanh-4.webp",
+          "description": "Trà xanh khô có lẫn búp",
+          "author": "soultea.de/André Helbig",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:White-monkey-gross.jpg",
+          "attributionRequired": true,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC BY/CC BY-SA: ghi tác giả, giấy phép kèm link, link nguồn và nêu ảnh đã chỉnh sửa."
+        },
+        {
+          "asset": "tra-sen-2.webp",
+          "description": "Hoa sen hồng",
+          "author": "Hong Zhang (jennyzhh2008), nguồn gốc Pixabay",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "CC0/Public domain: không bắt buộc ghi công; vẫn lưu nguồn để truy vết."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": ""
+    },
+    {
+      "productId": "tra-tra-thao-moc-37",
+      "productName": "Trà Thảo Mộc · Hằng ngày",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-thao-moc-37.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 130896,
+      "sources": [
+        {
+          "asset": "pexels-1793035.jpg",
+          "description": "Hỗn hợp thảo mộc khô trung tính trong tách (ảnh minh họa, chưa khẳng định thành phần)",
+          "author": "lil artsy",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/",
+          "source": "Pexels",
+          "sourceUrl": "https://www.pexels.com/photo/white-and-brown-ceramic-bowl-1793035/",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "Pexels License cho phép dùng thương mại và chỉnh sửa, không bắt buộc ghi công; vẫn ghi tác giả/nguồn trong manifest này."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "Cần chủ shop xác nhận thành phần thảo mộc thật; ảnh là hỗn hợp thảo mộc khô trung tính, không khẳng định thành phần."
+    },
+    {
+      "productId": "tra-tra-thao-moc-40",
+      "productName": "Trà Thảo Mộc · Tuyển chọn",
+      "style": "SIPVY POP",
+      "outputFile": "tra-tra-thao-moc-40.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 121784,
+      "sources": [
+        {
+          "asset": "pexels-1793035.jpg",
+          "description": "Hỗn hợp thảo mộc khô trung tính trong tách (ảnh minh họa, chưa khẳng định thành phần)",
+          "author": "lil artsy",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/",
+          "source": "Pexels",
+          "sourceUrl": "https://www.pexels.com/photo/white-and-brown-ceramic-bowl-1793035/",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "Pexels License cho phép dùng thương mại và chỉnh sửa, không bắt buộc ghi công; vẫn ghi tác giả/nguồn trong manifest này."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục SIPVY POP (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: giữ nguyên ảnh POP của v4, không chỉnh sửa.",
+      "notes": "Cần chủ shop xác nhận thành phần thảo mộc thật; ảnh là hỗn hợp thảo mộc khô trung tính, không khẳng định thành phần."
+    },
+    {
+      "productId": "tra-tra-thao-moc-35",
+      "productName": "Trà Thảo Mộc · Quà biếu",
+      "style": "NIGHT BREW",
+      "outputFile": "tra-tra-thao-moc-35.webp",
+      "width": 1200,
+      "height": 1200,
+      "fileSizeBytes": 127072,
+      "sources": [
+        {
+          "asset": "pexels-1793035.jpg",
+          "description": "Hỗn hợp thảo mộc khô trung tính trong tách (ảnh minh họa, chưa khẳng định thành phần)",
+          "author": "lil artsy",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/",
+          "source": "Pexels",
+          "sourceUrl": "https://www.pexels.com/photo/white-and-brown-ceramic-bowl-1793035/",
+          "attributionRequired": false,
+          "shareAlikeRequired": false,
+          "attributionNote": "Pexels License cho phép dùng thương mại và chỉnh sửa, không bắt buộc ghi công; vẫn ghi tác giả/nguồn trong manifest này."
+        }
+      ],
+      "changes": "Ghép ảnh trà thô tương ứng lên bố cục NIGHT BREW (Archivo Expanded Black + Plus Jakarta Sans), mã màu theo loại trà, sticker/nhãn dòng, cân màu/nét nhẹ, xuất WebP 1200×1200. Không vẽ hộp/bao bì giả; các vùng chữ tách riêng, không đè nhau. v5: làm sáng rõ rệt — nền nâng từ xanh đen lên xanh ngọc/xanh lá sáng, glow màu nhận diện mạnh hơn, lá trà nâng sáng vùng tối và rõ chi tiết, chữ outline/chữ phụ sáng hơn; vẫn giữ cảm giác night brew cao cấp.",
+      "notes": "Cần chủ shop xác nhận thành phần thảo mộc thật; ảnh là hỗn hợp thảo mộc khô trung tính, không khẳng định thành phần."
+    }
+  ]
+}

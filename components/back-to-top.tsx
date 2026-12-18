@@ -41,7 +41,7 @@ export default function BackToTop() {
         tabIndex={isVisible ? 0 : -1}
         onClick={scrollToTop}
         size="icon"
-        className="h-10 w-10 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 hover:from-orange-500 hover:to-amber-600 text-white shadow-lg transition-all duration-300 hover:shadow-xl transform hover:-translate-y-0.5"
+        className="h-11 w-11 rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-900 hover:shadow-xl"
         aria-label="Lên đầu trang"
       >
         <ArrowUp className="h-5 w-5" />

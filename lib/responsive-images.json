@@ -39,5 +39,175 @@
   "/logo.png": [
     96,
     192
+  ],
+  "/products/goi-thu-o-long.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/goi-thu-shan-tuyet.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/goi-thu-tra-sen.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/goi-thu-tra-xanh.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/hop-kham-pha-4-vi-portrait.webp": [
+    480,
+    800,
+    1000
+  ],
+  "/products/hop-kham-pha-4-vi-wide.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/hop-kham-pha-4-vi.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/hop-qua-bieu-bo-me.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/hop-qua-tang-ban.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/hop-qua-tang-nguoi-thuong.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-o-long-21.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-o-long-22.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-o-long-23.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-sen-29.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-sen-33.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-sen-34.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-shan-tuyet-1.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-shan-tuyet-5.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-shan-tuyet-6.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-thao-moc-35.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-thao-moc-37.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-thao-moc-40.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-xanh-11.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-xanh-12.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/tra-tra-xanh-13.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/products/thumbnails/hop-kham-pha-4-vi.webp": [
+    240,
+    480,
+    800
+  ],
+  "/products/thumbnails/hop-qua-bieu-bo-me.webp": [
+    240,
+    480,
+    800
+  ],
+  "/products/thumbnails/hop-qua-tang-ban.webp": [
+    240,
+    480,
+    800
+  ],
+  "/products/thumbnails/hop-qua-tang-nguoi-thuong.webp": [
+    240,
+    480,
+    800
+  ],
+  "/categories/tra-o-long.webp": [
+    480,
+    800,
+    1000
+  ],
+  "/categories/tra-sen.webp": [
+    480,
+    800,
+    1000
+  ],
+  "/categories/tra-shan-tuyet.webp": [
+    480,
+    800,
+    1000
+  ],
+  "/categories/tra-thao-moc.webp": [
+    480,
+    800,
+    1000
+  ],
+  "/categories/tra-xanh.webp": [
+    480,
+    800,
+    1000
   ]
 }

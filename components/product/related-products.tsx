@@ -139,7 +139,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                     productId={product.id}
                     slug={product.slug}
                     name={product.name}
-                    image={product.images[0]?.url || '/placeholder.svg'}
+                    image={product.thumbnail || product.images[0]?.url || '/placeholder.svg'}
                     inStock={product.inStock}
                     defaultVariant={getDefaultVariant(product)}
                   />

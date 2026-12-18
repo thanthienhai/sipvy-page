@@ -4,10 +4,14 @@ import { findPriceRange, priceInRange, type ProductListQuery } from "@/lib/produ
 
 export interface ProductListItem {
   id: string
+  /** Chỉ có khi sản phẩm có đúng một biến thể bán được (thêm nhanh không sợ sai quy cách). */
+  quickAddVariant: { id: string; sku: string; boxType: string; weight: string; price: number; stockQuantity: number } | null
   slug: string
   name: string
   featured: boolean
   image: string | null
+  /** Ảnh nhỏ cho giỏ hàng khi thêm nhanh; fallback ảnh chính. */
+  thumbnail: string | null
   categoryName: string | null
   /** Giá thấp nhất trong các biến thể. */
   price: number
@@ -38,10 +42,19 @@ export function listAllProducts(query: ProductListQuery): ProductListItem[] {
       index,
       item: {
         id: p.id,
+        quickAddVariant: (() => {
+          const sellable = (p.variants ?? p.weight).filter(
+            (v) => v.status === "ACTIVE" && v.inStock && v.stockQuantity > 0,
+          )
+          if (sellable.length !== 1) return null
+          const [v] = sellable
+          return { id: v.id, sku: v.sku, boxType: v.boxType, weight: v.weight, price: v.price, stockQuantity: v.stockQuantity }
+        })(),
         slug: p.slug,
         name: p.name,
         featured: p.featured,
         image: p.images[0]?.url ?? null,
+        thumbnail: p.thumbnail ?? p.images[0]?.url ?? null,
         categoryName: p.category.name,
         price: p.price,
         maxPrice: p.weight.reduce((max, v) => Math.max(max, v.price), p.price),

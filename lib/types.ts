@@ -11,6 +11,8 @@ export interface Product {
   shelfLife?: string
   storageInstructions?: string
   images: ProductImage[]
+  /** Thumbnail tối giản cho ngữ cảnh ảnh nhỏ (combo); trống thì dùng ảnh chính. */
+  thumbnail?: string
   category: ProductCategory
   weight: ProductWeight[]
   variants?: ProductVariant[]

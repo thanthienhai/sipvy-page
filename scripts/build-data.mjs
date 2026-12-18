@@ -1,16 +1,15 @@
 // Chuyển data/seed-data.json (nguồn gốc từ hệ thống SIPVY) sang data/products.json
 // đúng kiểu `Product` mà giao diện đang dùng. Chạy: npm run build:data
-import { readFileSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync, writeFileSync } from "node:fs"
 
 const seed = JSON.parse(readFileSync(new URL("../data/seed-data.json", import.meta.url), "utf8"))
 // Danh mục chủ đích (chọn, đặt tên, gắn thẻ, thêm sản phẩm mới): xem data/catalog.json.
 const catalog = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"))
 const NOW = "2026-01-01T00:00:00.000Z"
 
-// Ảnh trong dữ liệu seed gốc là ảnh Unsplash mẫu: phần lớn đã chết (404), phần còn sống thì sai chủ đề
-// (ví dụ ảnh nước ép cho trà). Thay bằng ảnh có sẵn của SIPVY trong /public theo danh mục.
-// Khi có ảnh sản phẩm thật: bỏ ảnh vào public/products/ rồi sửa trường images trong data/seed-data.json
-// thành "/products/ten-anh.jpg" (đường dẫn bắt đầu bằng "/" được giữ nguyên).
+// Ảnh sản phẩm đã duyệt nằm trong catalog.productImages (public/products/<slug>.webp) và được ưu tiên
+// hơn ảnh seed/newProducts. FALLBACK_BY_CATEGORY chỉ còn là lưới an toàn cho sản phẩm chưa có ảnh riêng
+// (ví dụ khi thêm slug mới vào keep mà chưa bổ sung productImages).
 const FALLBACK_BY_CATEGORY = {
   "tra-shan-tuyet": "/san-pham-noi-bat/co-thu.jpg",
   "tra-o-long": "/san-pham-noi-bat/o-long.jpg",
@@ -149,10 +148,18 @@ const products = sourceProducts.map((p) => {
     origin: spec(["Xuất xứ"]),
     shelfLife: spec(["Hạn sử dụng", "HSD"]),
     storageInstructions: spec(["Bảo quản"]),
-    images: [...new Set(p.images.map((url) => fixImage(url, p.categoryId)))].map((url, i) => ({
+    // Thumbnail tối giản cho ngữ cảnh ảnh nhỏ (combo); trống thì giao diện fallback ảnh chính.
+    thumbnail: catalog.productThumbnails?.[p.slug],
+    images: [
+      ...new Set(
+        (catalog.productImages?.[p.slug] ? [catalog.productImages[p.slug]] : p.images).map((url) =>
+          fixImage(url, p.categoryId),
+        ),
+      ),
+    ].map((url, i) => ({
       id: `${p.slug}:img${i}`,
       url,
-      alt: cleanName(p.name),
+      alt: `Ảnh minh họa sản phẩm ${cleanName(p.name)}`,
       isPrimary: i === 0,
     })),
     category: catBySlug[p.categoryId],
@@ -190,6 +197,16 @@ const slugs = new Set()
 for (const p of products) {
   if (slugs.has(p.slug)) problems.push(`slug trùng: ${p.slug}`)
   slugs.add(p.slug)
+  const productImage = catalog.productImages?.[p.slug]
+  if (!productImage) {
+    problems.push(`${p.slug}: thiếu ảnh trong catalog.productImages`)
+  } else if (!existsSync(new URL(`../public${productImage}`, import.meta.url))) {
+    problems.push(`${p.slug}: không tìm thấy file ảnh public${productImage}`)
+  }
+  const productThumbnail = catalog.productThumbnails?.[p.slug]
+  if (productThumbnail && !existsSync(new URL(`../public${productThumbnail}`, import.meta.url))) {
+    problems.push(`${p.slug}: không tìm thấy file thumbnail public${productThumbnail}`)
+  }
   // Gói lớn hơn không được đắt hơn theo từng gram so với gói nhỏ hơn (cùng sản phẩm, cùng loại hộp).
   const gramsOf = (v) => parseFloat(String(v.weight).replace(/[^\d.]/g, "")) || 0
   const sized = p.variants.filter((v) => gramsOf(v) > 0 && v.boxType === "standard").sort((a, b) => gramsOf(a) - gramsOf(b))
@@ -203,6 +220,12 @@ for (const p of products) {
       problems.push(`${p.slug} (${v.weight}): giá gạch ${v.originalPrice} không lớn hơn giá bán ${v.price}`)
     }
   }
+}
+for (const slug of Object.keys(catalog.productImages ?? {})) {
+  if (!slugs.has(slug)) problems.push(`catalog.productImages: slug không tồn tại trong danh mục: ${slug}`)
+}
+for (const slug of Object.keys(catalog.productThumbnails ?? {})) {
+  if (!slugs.has(slug)) problems.push(`catalog.productThumbnails: slug không tồn tại trong danh mục: ${slug}`)
 }
 // Hộp khám phá phải rẻ hơn tổng 4 gói thử lẻ (nếu không, mua lẻ có lợi hơn mua hộp).
 {

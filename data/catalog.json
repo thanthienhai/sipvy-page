@@ -66,6 +66,41 @@
     "tra-tra-thao-moc-40": [{ "weight": "50g", "price": 185000 }]
   },
 
+  "_product_images_doc": "Ảnh sản phẩm SIPVY v5 đã duyệt (15 SIPVY POP + 8 NIGHT BREW đã làm sáng), file 1200x1200 trong public/products/, đặt tên theo slug. build-data.mjs ưu tiên map này hơn ảnh trong seed-data.json/newProducts và báo lỗi nếu thiếu file. Nguồn/ghi công chi tiết: public/products/manifest.json và trang /nguon-anh.",
+  "productImages": {
+    "hop-kham-pha-4-vi": "/products/hop-kham-pha-4-vi.webp",
+    "goi-thu-o-long": "/products/goi-thu-o-long.webp",
+    "goi-thu-tra-xanh": "/products/goi-thu-tra-xanh.webp",
+    "goi-thu-shan-tuyet": "/products/goi-thu-shan-tuyet.webp",
+    "goi-thu-tra-sen": "/products/goi-thu-tra-sen.webp",
+    "hop-qua-tang-ban": "/products/hop-qua-tang-ban.webp",
+    "hop-qua-tang-nguoi-thuong": "/products/hop-qua-tang-nguoi-thuong.webp",
+    "hop-qua-bieu-bo-me": "/products/hop-qua-bieu-bo-me.webp",
+    "tra-tra-shan-tuyet-6": "/products/tra-tra-shan-tuyet-6.webp",
+    "tra-tra-shan-tuyet-1": "/products/tra-tra-shan-tuyet-1.webp",
+    "tra-tra-shan-tuyet-5": "/products/tra-tra-shan-tuyet-5.webp",
+    "tra-tra-xanh-11": "/products/tra-tra-xanh-11.webp",
+    "tra-tra-xanh-12": "/products/tra-tra-xanh-12.webp",
+    "tra-tra-xanh-13": "/products/tra-tra-xanh-13.webp",
+    "tra-tra-o-long-21": "/products/tra-tra-o-long-21.webp",
+    "tra-tra-o-long-23": "/products/tra-tra-o-long-23.webp",
+    "tra-tra-o-long-22": "/products/tra-tra-o-long-22.webp",
+    "tra-tra-sen-33": "/products/tra-tra-sen-33.webp",
+    "tra-tra-sen-34": "/products/tra-tra-sen-34.webp",
+    "tra-tra-sen-29": "/products/tra-tra-sen-29.webp",
+    "tra-tra-thao-moc-37": "/products/tra-tra-thao-moc-37.webp",
+    "tra-tra-thao-moc-40": "/products/tra-tra-thao-moc-40.webp",
+    "tra-tra-thao-moc-35": "/products/tra-tra-thao-moc-35.webp"
+  },
+
+  "_product_thumbnails_doc": "Thumbnail tối giản riêng cho 4 combo (chỉ cụm lá trà thành phần lớn, không chữ/nhãn li ti) dùng ở ngữ cảnh ảnh nhỏ: giỏ hàng, Mua kèm, gợi ý nhỏ. Ảnh chính productImages giữ nguyên cho danh mục/trang chi tiết. Sản phẩm không có trong map này tự fallback ảnh chính. Tạo lại bằng scripts/make-combo-thumbnails.py.",
+  "productThumbnails": {
+    "hop-kham-pha-4-vi": "/products/thumbnails/hop-kham-pha-4-vi.webp",
+    "hop-qua-tang-ban": "/products/thumbnails/hop-qua-tang-ban.webp",
+    "hop-qua-tang-nguoi-thuong": "/products/thumbnails/hop-qua-tang-nguoi-thuong.webp",
+    "hop-qua-bieu-bo-me": "/products/thumbnails/hop-qua-bieu-bo-me.webp"
+  },
+
   "newCategories": [
     { "slug": "dung-thu", "name": "Dùng thử" },
     { "slug": "qua-tang", "name": "Hộp quà" }
@@ -79,7 +114,7 @@
       "categoryId": "dung-thu",
       "shortDescription": "4 gói 20g gồm Shan Tuyết, trà xanh, ô long và trà sen, mỗi gói pha được khoảng 2–4 lần. Đủ để bạn nếm qua bốn sắc trà Việt quen thuộc và tìm ra vị uống hợp nhất.",
       "price": 165000,
-      "images": ["/products/hop-kham-pha-4-vi.png"],
+      "images": ["/products/hop-kham-pha-4-vi.webp"],
       "weights": [{ "weight": "1 hộp", "price": 165000 }],
       "specifications": [
         { "label": "Bên trong", "value": "4 gói x 20g: Shan Tuyết · Hằng ngày, Trà Xanh Tân Cương · Hằng ngày, Trà Ô Long · Hằng ngày, Trà Sen · Hằng ngày" },
@@ -95,7 +130,7 @@
       "categoryId": "dung-thu",
       "shortDescription": "Gói trà ô long 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, uống nóng hoặc ủ lạnh.",
       "price": 49000,
-      "images": ["/san-pham-noi-bat/o-long.jpg"],
+      "images": ["/products/goi-thu-o-long.webp"],
       "weights": [{ "weight": "20g", "price": 49000 }],
       "brewFrom": "tra-tra-o-long-21",
       "tags": ["dung-thu", "moi-uong-tra", "genz", "cold-brew"],
@@ -107,7 +142,7 @@
       "categoryId": "dung-thu",
       "shortDescription": "Gói trà xanh 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hợp uống lúc làm việc.",
       "price": 29000,
-      "images": ["/san-pham-noi-bat/tra-lai.jpg"],
+      "images": ["/products/goi-thu-tra-xanh.webp"],
       "weights": [{ "weight": "20g", "price": 29000 }],
       "brewFrom": "tra-tra-xanh-11",
       "tags": ["dung-thu", "moi-uong-tra", "genz"],
@@ -119,7 +154,7 @@
       "categoryId": "dung-thu",
       "shortDescription": "Gói trà Shan Tuyết 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, vị đậm, hậu ngọt.",
       "price": 45000,
-      "images": ["/san-pham-noi-bat/co-thu.jpg"],
+      "images": ["/products/goi-thu-shan-tuyet.webp"],
       "weights": [{ "weight": "20g", "price": 45000 }],
       "brewFrom": "tra-tra-shan-tuyet-6",
       "tags": ["dung-thu", "moi-uong-tra"],
@@ -131,7 +166,7 @@
       "categoryId": "dung-thu",
       "shortDescription": "Gói trà sen 20g để thử trước khi mua gói lớn. Pha được khoảng 2–4 lần, hương sen thanh nhẹ.",
       "price": 55000,
-      "images": ["/san-pham-noi-bat/sen-tay-ho.jpeg"],
+      "images": ["/products/goi-thu-tra-sen.webp"],
       "weights": [{ "weight": "20g", "price": 55000 }],
       "brewFrom": "tra-tra-sen-33",
       "tags": ["dung-thu", "moi-uong-tra"],
@@ -143,7 +178,7 @@
       "categoryId": "qua-tang",
       "shortDescription": "Hai gói ô long và trà xanh 40g dễ pha kèm thiệp lời nhắn, gọn đẹp cho sinh nhật, tân gia hay ngày tốt nghiệp. Món quà nhỏ vừa túi tiền, bạn mở ra là pha uống được ngay.",
       "price": 199000,
-      "images": ["/products/hop-qua-tang-ban.png"],
+      "images": ["/products/hop-qua-tang-ban.webp"],
       "weights": [{ "weight": "1 hộp", "price": 199000 }],
       "specifications": [
         { "label": "Bên trong", "value": "Trà Ô Long · Hằng ngày 40g, Trà Xanh Tân Cương · Hằng ngày 40g, thiệp lời nhắn" },
@@ -160,7 +195,7 @@
       "categoryId": "qua-tang",
       "shortDescription": "Ba gói ô long, trà sen, trà xanh (50g/gói) đóng hộp chỉn chu kèm thiệp riêng để bạn gửi vài dòng nhắn nhủ. Không cần chờ dịp lớn, một hộp trà thơm cũng đủ thay lời quan tâm.",
       "price": 399000,
-      "images": ["/products/hop-qua-tang-nguoi-thuong.png"],
+      "images": ["/products/hop-qua-tang-nguoi-thuong.webp"],
       "weights": [{ "weight": "1 hộp", "price": 399000 }],
       "specifications": [
         { "label": "Bên trong", "value": "Trà Ô Long · Hằng ngày 50g, Trà Sen · Hằng ngày 50g, Trà Xanh Tân Cương · Hằng ngày 50g, thiệp lời nhắn" },
@@ -176,7 +211,7 @@
       "categoryId": "qua-tang",
       "shortDescription": "Gồm Shan Tuyết Tuyển chọn 100g và Trà Sen Quà biếu 50g trong hộp cứng trang nhã, hợp gu trà truyền thống của gia đình. Vị trà quen, hộp đứng dáng, thay bạn gửi lời hỏi thăm chu đáo về nhà.",
       "price": 699000,
-      "images": ["/products/hop-qua-bieu-bo-me.png"],
+      "images": ["/products/hop-qua-bieu-bo-me.webp"],
       "weights": [{ "weight": "1 hộp", "price": 699000 }],
       "specifications": [
         { "label": "Bên trong", "value": "Shan Tuyết Cổ Thụ · Tuyển chọn 100g, Trà Sen · Quà biếu 50g, thiệp lời nhắn" },
